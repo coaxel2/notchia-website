@@ -69,6 +69,7 @@ Si tu changes une feature majeure de l'app :
 2. `index.html` `<script type="application/ld+json">` — featureList du SoftwareApplication
 3. `index.html` FAQ section + FAQPage schema (si nouvelle question)
 4. `llms.txt` — résumé pour les LLM
+4b. `node scripts/build-blog-links.mjs` : après tout ajout d'article, régénère le bloc « À lire aussi » + offre en bas de chaque article (entre `<!-- liens:debut -->` et `<!-- liens:fin -->`, ne pas éditer à la main). Les notes de version s'y enchaînent (précédente, suivante, dernière).
 5. `sitemap.xml` : **généré**, ne pas l'éditer à la main. `node scripts/build-sitemap.mjs` (canonical, hreflang et noindex lus dans chaque page, lastmod tiré de git)
 6. **`scripts/build-i18n-pages.mjs`** — régénérer `/en/ /es/ /de/` (si index/features/pricing touchés)
 7. **`./scripts/build-css.sh`** — régénérer `tailwind.css` (si nouvelles classes Tailwind)
