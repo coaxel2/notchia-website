@@ -1,6 +1,6 @@
 # NotchIA
 
-> NotchIA est une app macOS indépendante (éditeur en France) qui transforme l'encoche du MacBook en centre de contrôle : suivi en direct de Claude Code et ChatGPT Codex (15 états d'activité, jetons, quotas), médias, calendrier, étagère de fichiers, Digest d'actualité résumé par Apple Intelligence sur l'appareil, Concentration. Version actuelle : 2.9.27 « Graceful Swan » (28 octobre 2026). Essentiel gratuit à vie ; Pro à 2,99 €/mois ou 24,99 € à vie.
+> NotchIA est une app macOS indépendante (éditeur en France) qui transforme l'encoche du MacBook en centre de contrôle : suivi en direct de Claude Code et ChatGPT Codex (15 états d'activité, jetons, quotas), médias, calendrier, étagère de fichiers, Digest d'actualité résumé par Apple Intelligence sur l'appareil, Concentration. Version actuelle : 2.9.28 « Playful Fox » (6 décembre 2026). Essentiel gratuit à vie ; Pro à 2,99 €/mois ou 24,99 € à vie, avec un essai gratuit de 3 jours depuis l'app.
 
 Faits clés, vérifiés dans l'app :
 
@@ -42,6 +42,7 @@ Faits clés, vérifiés dans l'app :
 
 ## Notes de version
 
+- [2.9.28 « Playful Fox »](https://notchia.app/blog/playful-fox-2-9-28) : onglet Jeux gratuit (jeux reconnus, parties chronométrées), encoche plus étroite quand on masque des onglets, essai de NotchIA Pro pendant 3 jours.
 - [2.9.27 « Graceful Swan »](https://notchia.app/blog/graceful-swan-2-9-27) : fondu entre les onglets, dépôt de fichiers fiable sur Convertir et Résumé PDF.
 - [2.9.26 « Silky Seal »](https://notchia.app/blog/silky-seal-2-9-26)
 - [Toutes les notes et tous les articles](https://notchia.app/blog/) : un article par version depuis la 2.7.4.

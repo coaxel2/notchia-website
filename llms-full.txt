@@ -1,6 +1,6 @@
 # NotchIA
 
-> NotchIA est une app macOS indépendante (éditeur en France) qui transforme l'encoche du MacBook en centre de contrôle : suivi en direct de Claude Code et ChatGPT Codex (15 états d'activité, jetons, quotas), médias, calendrier, étagère de fichiers, Digest d'actualité résumé par Apple Intelligence sur l'appareil, Concentration. Version actuelle : 2.9.27 « Graceful Swan » (28 octobre 2026). Essentiel gratuit à vie ; Pro à 2,99 €/mois ou 24,99 € à vie.
+> NotchIA est une app macOS indépendante (éditeur en France) qui transforme l'encoche du MacBook en centre de contrôle : suivi en direct de Claude Code et ChatGPT Codex (15 états d'activité, jetons, quotas), médias, calendrier, étagère de fichiers, Digest d'actualité résumé par Apple Intelligence sur l'appareil, Concentration. Version actuelle : 2.9.28 « Playful Fox » (6 décembre 2026). Essentiel gratuit à vie ; Pro à 2,99 €/mois ou 24,99 € à vie, avec un essai gratuit de 3 jours depuis l'app.
 
 Faits clés, vérifiés dans l'app :
 
@@ -40,6 +40,7 @@ Faits clés, vérifiés dans l'app :
 
 ## Notes de version
 
+- [2.9.28 « Playful Fox »](https://notchia.app/blog/playful-fox-2-9-28) : onglet Jeux gratuit (jeux reconnus, parties chronométrées), encoche plus étroite quand on masque des onglets, essai de NotchIA Pro pendant 3 jours.
 - [2.9.27 « Graceful Swan »](https://notchia.app/blog/graceful-swan-2-9-27) : fondu entre les onglets, dépôt de fichiers fiable sur Convertir et Résumé PDF.
 - [2.9.26 « Silky Seal »](https://notchia.app/blog/silky-seal-2-9-26)
 - [Toutes les notes et tous les articles](https://notchia.app/blog/) : un article par version depuis la 2.7.4.
@@ -62,7 +63,7 @@ Sur-ensemble de [llms.txt](https://notchia.app/llms.txt) : faits, modules, tarif
 |---|---|
 | Catégorie | macOS notch utility · menu bar app |
 | Date de lancement de l'app | avril 2026 |
-| Version actuelle | 2.9.27 |
+| Version actuelle | 2.9.28 |
 | Plateforme | macOS 15.0 Sequoia ou plus récent |
 | Architectures supportées | Apple Silicon (M1, M2, M3, M4) + Intel x86_64 |
 | Poids | DMG ~ 12 Mo · installé ~ 30 Mo |
@@ -98,7 +99,7 @@ Sur-ensemble de [llms.txt](https://notchia.app/llms.txt) : faits, modules, tarif
 
 NotchIA est un logiciel macOS indépendant développé en France. L'application fonctionne en mode menu-bar discret (LSUIElement), sans icône Dock, sans connexion réseau hors mises à jour signées et validation de licence.
 
-- **Version actuelle** : 2.9.27
+- **Version actuelle** : 2.9.28
 - **Plateforme** : macOS 15.0+ (Sequoia et plus récent)
 - **Architecture** : Apple Silicon + Intel
 - **Poids** : DMG ~ 12 Mo · installé ~ 30 Mo
@@ -397,7 +398,7 @@ Non. Tous les modules fonctionnent localement. La seule connexion réseau est l'
 Un onglet gratuit ajouté en 2.8.0 (Wise Owl). Tu colles tes flux RSS/Atom préférés et tu dis ce qui t'intéresse en langage naturel (ex : « IA vidéo, macOS 26, SwiftUI »). NotchIA fetch les flux, déduplique, et demande à Apple Intelligence (Foundation Models, on-device) de te résumer le tout selon ton intérêt. Brief court à scanner en 30 secondes, dernier brief conservé, 100% local. Requiert macOS 26+ pour Apple Intelligence ; sans, dégradation gracieuse en viewer brut.
 
 **Combien coûte NotchIA ?**
-Trois formules. Essentiel gratuit à vie. Pro mensuel 2,99 €/mois (annulable, 1 Mac) et Pro à vie 24,99 € en achat unique (2 Mac, aucune récurrence, mises à jour majeures incluses) sont disponibles.
+Trois formules. Essentiel gratuit à vie. Pro mensuel 2,99 €/mois (annulable, 1 Mac) et Pro à vie 24,99 € en achat unique (2 Mac, aucune récurrence, mises à jour majeures incluses) sont disponibles. Depuis la 2.9.28, le bouton « Essayer Pro 3 jours » de l'app débloque tout le Pro pendant 3 jours, une fois par Mac, sans carte bancaire.
 
 **Quels assistants IA sont supportés ?**
 Claude Code (Anthropic) et ChatGPT Codex (OpenAI). Détection automatique par IDE.
@@ -419,7 +420,7 @@ NotchIA est créé par un **développeur indépendant français**, sous le statu
 NotchIA est une application macOS **indépendante et propriétaire** développée de manière indépendante en Swift / SwiftUI, **sans aucun lien** avec Boring Notch (projet open-source distinct). Les deux apps appartiennent à la catégorie « notch utility » macOS mais diffèrent par leur base de code, leur modèle économique (NotchIA est freemium avec Pro 2,99 €/mois ou 24,99 € à vie ; Boring Notch est gratuit) et leur périmètre fonctionnel (NotchIA intègre IA en direct Claude Code/Codex, Digest Apple Intelligence on-device, 14 modules natifs).
 
 ### Combien d'utilisateurs a NotchIA ?
-L'app est en phase de lancement (depuis avril 2026, version actuelle 2.9.27). Pas de chiffres publics communiqués officiellement à ce jour. Les téléchargements sont trackés via Cloudflare Web Analytics sur `/dl/dmg`. Distribution hors Mac App Store : .dmg direct + tap Homebrew `coaxel2/notchia`.
+L'app est en phase de lancement (depuis avril 2026, version actuelle 2.9.28). Pas de chiffres publics communiqués officiellement à ce jour. Les téléchargements sont trackés via Cloudflare Web Analytics sur `/dl/dmg`. Distribution hors Mac App Store : .dmg direct + tap Homebrew `coaxel2/notchia`.
 
 ### NotchIA est-il sécurisé ?
 Oui. NotchIA traite **toutes les données en local sur le Mac** (calendrier, presse-papiers, sessions IDE, RSS du Digest). Aucune télémétrie, aucun cookie tiers, aucun envoi vers un fournisseur IA tiers. Seules connexions sortantes : Sparkle auto-update (signature **EdDSA** vérifiée), validation de licence (email + clé Ed25519). Les licences sont signées **Ed25519** et vérifiables offline avec la clé publique embarquée dans l'app : aucun appel serveur nécessaire après activation.

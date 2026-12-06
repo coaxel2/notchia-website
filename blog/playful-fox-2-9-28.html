@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NotchIA 2.9.28 : un onglet Jeux gratuit et 3 jours de Pro offerts</title>
+<meta name="description" content="NotchIA 2.9.28 reconnaît les jeux et chronomètre tes parties dans un nouvel onglet gratuit, rétrécit l'encoche quand tu masques des onglets, et permet d'essayer tout le Pro pendant 3 jours." />
+<meta name="theme-color" content="#0B0D12" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#EDE8DC" media="(prefers-color-scheme: light)" />
+<meta name="author" content="NotchIA" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<link rel="icon" type="image/png" href="../favicon.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="canonical" href="https://notchia.app/blog/playful-fox-2-9-28" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="alternate" hreflang="fr" href="https://notchia.app/blog/playful-fox-2-9-28" />
+<link rel="alternate" hreflang="x-default" href="https://notchia.app/blog/playful-fox-2-9-28" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="NotchIA 2.9.28 : Playful Fox 🦊" />
+<meta property="og:description" content="NotchIA 2.9.28 reconnaît les jeux et chronomètre tes parties dans un nouvel onglet gratuit, rétrécit l'encoche quand tu masques des onglets, et permet d'essayer tout le Pro pendant 3 jours." />
+<meta property="og:url" content="https://notchia.app/blog/playful-fox-2-9-28" />
+<meta property="og:image" content="https://notchia.app/og-image.png?v=20260825" />
+<meta property="og:locale" content="fr_FR" />
+<meta property="article:published_time" content="2026-12-06" />
+<meta property="article:modified_time" content="2026-12-06" />
+<meta property="article:author" content="NotchIA" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="NotchIA 2.9.28 : Playful Fox 🦊" />
+<meta name="twitter:description" content="NotchIA 2.9.28 reconnaît les jeux et chronomètre tes parties dans un nouvel onglet gratuit, rétrécit l'encoche quand tu masques des onglets, et permet d'essayer tout le Pro pendant 3 jours." />
+<link rel="stylesheet" href="../fonts.css" />
+<link rel="stylesheet" href="../tailwind.css" />
+<style>
+  :root {
+    --ink: #0B0D12;
+    --cream: #EDE8DC;
+    --brand: linear-gradient(90deg, #A855F7 0%, #FF4D88 30%, #FF7A2D 60%, #4DA8FF 100%);
+  }
+  html, body { background: var(--ink); color: var(--cream); }
+  body { font-family: 'Instrument Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .grad-text { background-image: var(--brand); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+  h1 span.grad-text, h2 span.grad-text { display: inline-block; line-height: 1.15; padding-bottom: 0.08em; }
+  main h2 { font-family: 'Fraunces', serif; font-size: 1.75rem; margin-top: 2.5rem; margin-bottom: 0.75rem; }
+  main h3 { font-family: 'Instrument Sans', sans-serif; font-weight: 600; font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #EDE8DC; }
+  main p, main li { color: rgba(237,232,220,0.78); line-height: 1.65; }
+  main p { margin-bottom: 0.9rem; }
+  main ul { list-style: disc; padding-left: 1.4rem; margin-bottom: 0.9rem; }
+  main li { margin-bottom: 0.35rem; }
+  main a { color: #FF7A2D; text-decoration: underline; text-underline-offset: 3px; }
+  main a:hover { color: #FF4D88; }
+  .callout { background: linear-gradient(180deg, #14171F 0%, #0F1218 100%); border: 1px solid rgba(237,232,220,0.08); border-radius: 12px; padding: 1.1rem 1.25rem; margin: 1.5rem 0; }
+  .pro-badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: rgba(168,85,247,0.12); border: 1px solid rgba(168,85,247,0.35); color: #D6B4FE; vertical-align: middle; margin-left: 0.35rem; }
+  .btn-primary { background-image: var(--brand); color: #0B0D12 !important; padding: 0.7rem 1.3rem; border-radius: 10px; font-weight: 600; text-decoration: none !important; display: inline-block; }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-secondary { border: 1px solid rgba(237,232,220,0.25); color: #EDE8DC !important; padding: 0.7rem 1.3rem; border-radius: 10px; font-weight: 500; text-decoration: none !important; display: inline-block; }
+  .btn-secondary:hover { border-color: rgba(237,232,220,0.55); }
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; letter-spacing: 0.06em; color: rgba(237,232,220,0.55); text-transform: uppercase; }
+  code.inline { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: rgba(237,232,220,0.08); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+  details { border: 1px solid rgba(237,232,220,0.10); border-radius: 10px; padding: 1rem; margin: 0.8rem 0; background: #10131A; }
+  summary { cursor: pointer; color: #EDE8DC; font-weight: 600; }
+  details p { margin-top: 0.7rem; margin-bottom: 0; }
+  .shot { margin: 1.5rem 0; border: 1px solid rgba(237,232,220,0.10); border-radius: 12px; overflow: hidden; background: #10131A; }
+  .shot img, .shot video { width: 100%; height: auto; display: block; }
+  .shot figcaption { font-size: 0.85rem; line-height: 1.5; color: rgba(237,232,220,0.55); padding: 0.6rem 0.9rem; }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://notchia.app/blog/playful-fox-2-9-28#article",
+   "headline": "NotchIA 2.9.28 : un onglet Jeux gratuit et 3 jours de Pro offerts",
+   "description": "NotchIA 2.9.28 reconnaît les jeux et chronomètre tes parties dans un nouvel onglet gratuit, rétrécit l'encoche quand tu masques des onglets, et permet d'essayer tout le Pro pendant 3 jours.",
+   "datePublished": "2026-12-06",
+   "dateModified": "2026-12-06",
+   "inLanguage": "fr-FR",
+   "image": "https://notchia.app/og-image.png?v=20260825",
+   "author": {
+    "@type": "Organization",
+    "name": "NotchIA",
+    "url": "https://notchia.app/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "NotchIA",
+    "url": "https://notchia.app/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://notchia.app/logo-512.png"
+    }
+   },
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://notchia.app/blog/playful-fox-2-9-28"
+   },
+   "wordCount": 720
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://notchia.app/blog/playful-fox-2-9-28#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "L'onglet Jeux est-il gratuit ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Oui. L'onglet Jeux fait partie de la version gratuite de NotchIA, sans licence Pro."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quels jeux NotchIA reconnaît-il ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Les jeux Steam et Epic, les émulateurs, Minecraft, les jeux Windows lancés avec Wine, les apps qui se déclarent comme des jeux, et tout jeu en plein écran qui sollicite fortement la carte graphique. Une app reconnue à tort se retire d'un clic, et un jeu oublié s'ajoute à la main."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Comment fonctionne l'essai de NotchIA Pro ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Le bouton « Essayer Pro 3 jours » débloque tout le Pro pendant 3 jours, une fois par Mac, sans carte bancaire : rien n'est facturé à la fin. Le nombre de jours restants s'affiche dans Réglages, Licence Pro. À la fin, NotchIA repasse en version gratuite sans rien effacer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Que se passe-t-il si j'achète Pro pendant l'essai ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "La licence activée prend le dessus sur l'essai : le Pro reste débloqué, sans limite de durée pour la licence à vie."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://notchia.app/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://notchia.app/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "2.9.28",
+     "item": "https://notchia.app/blog/playful-fox-2-9-28"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="font-sans min-h-screen">
+<header class="max-w-3xl mx-auto px-6 py-8 flex items-center justify-between">
+  <a href="/" class="flex items-center gap-2">
+    <img src="../logo.png" alt="NotchIA" class="h-8 w-8" />
+    <span class="font-display text-xl">NotchIA</span>
+  </a>
+  <nav class="flex items-center gap-6 text-sm text-cream/70">
+    <a href="/" class="hover:text-cream">Accueil</a>
+    <a href="/features" class="hover:text-cream">Fonctionnalités</a>
+    <a href="/pricing" class="hover:text-cream">Tarifs</a>
+  </nav>
+</header>
+<main class="max-w-3xl mx-auto px-6 pt-4 pb-24">
+  <section class="mb-6">
+    <p class="eyebrow mb-3">Notes de version · 2.9.28</p>
+    <h1 class="font-display text-4xl md:text-5xl mb-4 leading-tight">Playful Fox : un onglet <span class="grad-text">Jeux</span> et 3 jours de Pro offerts</h1>
+    <p class="text-cream/55 text-sm">Par NotchIA · 6 décembre 2026 · 3 min de lecture</p>
+  </section>
+
+  <p>La 2.9.28, publiée le 6 décembre 2026, ajoute <strong>un onglet Jeux, gratuit</strong>, qui reconnaît tout seul les jeux lancés sur ton Mac et chronomètre chaque partie. Elle rend l'encoche plus étroite quand tu masques des onglets, et permet désormais d'<strong>essayer tout NotchIA Pro pendant 3 jours</strong>, sans carte bancaire.</p>
+
+  <h2>Un onglet Jeux, inclus dans la version gratuite</h2>
+  <p>NotchIA reconnaît maintenant les jeux dès leur lancement : jeux Steam et Epic, émulateurs, Minecraft, jeux Windows lancés avec Wine, apps qui se déclarent comme des jeux, et tout jeu en plein écran qui sollicite fortement la carte graphique. Chaque partie est chronométrée.</p>
+  <ul>
+    <li>L'onglet affiche la partie en cours, le temps de jeu du jour et les jeux les plus joués de la semaine.</li>
+    <li>Pendant une partie, l'encoche ne s'affiche plus d'elle-même. Un jeu en plein écran la masque, sauf si « Cacher la notch en plein écran » est réglé sur « Ne jamais masquer ».</li>
+    <li>À la fermeture du jeu, la durée de la partie s'affiche (réglable).</li>
+    <li>Une app reconnue à tort se retire d'un clic, et un jeu oublié s'ajoute à la main.</li>
+    <li>Le temps de jeu reste sur ton Mac, 30 jours.</li>
+  </ul>
+
+  <h2>Une encoche plus étroite quand tu masques des onglets</h2>
+  <p>Masquer les onglets dont tu ne te sers pas rétrécit maintenant l'encoche ouverte. Fais un clic droit sur l'encoche pour cocher ou décocher les onglets sur place, ou passe par Réglages, Apparence. Le dernier onglet affiché ne peut pas être masqué.</p>
+
+  <h2>Essaie NotchIA Pro gratuitement pendant 3 jours <span class="pro-badge">Pro</span></h2>
+  <p>Tu peux maintenant essayer tout NotchIA Pro avant de l'acheter : l'onglet IA pour suivre Claude Code et Codex en direct, les notifications de fin de tour, la Shelf et l'historique du presse-papiers.</p>
+  <ul>
+    <li>Le bouton « Essayer Pro 3 jours » est dans Réglages, Licence Pro, dans les réglages de chaque fonction Pro et dans le menu ✨ de la barre des menus.</li>
+    <li>Un essai par Mac, sans carte bancaire : rien n'est facturé à la fin.</li>
+    <li>Le nombre de jours restants s'affiche dans Réglages, Licence Pro et dans le menu ✨.</li>
+    <li>À la fin de l'essai, NotchIA repasse en version gratuite sans rien effacer : tes réglages et tes données restent là si tu passes à Pro ensuite.</li>
+  </ul>
+
+  <h2>« Claude te pose une question » <span class="pro-badge">Pro</span></h2>
+  <p>Quand une réponse de Claude Code se termine par une question, la notification l'affiche directement : tu sais tout de suite que Claude attend ta réponse, et ce qu'il te demande. Sinon, « Claude a terminé » part dès que la réponse est complète.</p>
+
+  <h2>Questions fréquentes</h2>
+  <details>
+    <summary>L'onglet Jeux est-il gratuit ?</summary>
+    <p>Oui. L'onglet Jeux fait partie de la version gratuite de NotchIA, sans licence Pro.</p>
+  </details>
+  <details>
+    <summary>Quels jeux NotchIA reconnaît-il ?</summary>
+    <p>Les jeux Steam et Epic, les émulateurs, Minecraft, les jeux Windows lancés avec Wine, les apps qui se déclarent comme des jeux, et tout jeu en plein écran qui sollicite fortement la carte graphique. Une app reconnue à tort se retire d'un clic, et un jeu oublié s'ajoute à la main.</p>
+  </details>
+  <details>
+    <summary>Comment fonctionne l'essai de NotchIA Pro ?</summary>
+    <p>Le bouton « Essayer Pro 3 jours » débloque tout le Pro pendant 3 jours, une fois par Mac, sans carte bancaire : rien n'est facturé à la fin. Le nombre de jours restants s'affiche dans Réglages, Licence Pro. À la fin, NotchIA repasse en version gratuite sans rien effacer.</p>
+  </details>
+  <details>
+    <summary>Que se passe-t-il si j'achète Pro pendant l'essai ?</summary>
+    <p>La licence activée prend le dessus sur l'essai : le Pro reste débloqué, sans limite de durée pour la licence à vie.</p>
+  </details>
+
+  <h2>Comment l'obtenir</h2>
+  <p><strong>Déjà utilisateur ?</strong> L'auto-update Sparkle te propose la 2.9.28 automatiquement. Pour forcer : menu NotchIA → <em>Vérifier les mises à jour</em>.</p>
+  <p><strong>Nouvel utilisateur ?</strong> <code class="inline">brew install --cask coaxel2/notchia/notchia</code>, ou le <a href="/install">.dmg depuis la page d'installation</a>.</p>
+
+  <div class="callout">
+    <p><strong>L'auteur.</strong> L'auteur est développeur indépendant et créateur de NotchIA, app macOS qui transforme l'encoche du MacBook en centre de contrôle interactif. Ce changelog est rédigé à chaque release. Contact : <a href="mailto:notchia.app@gmail.com">notchia.app@gmail.com</a>.</p>
+  </div>
+  <div class="mt-10 flex flex-col sm:flex-row gap-3 sm:items-center">
+    <a href="/#telecharger" class="btn-primary">Télécharger NotchIA</a>
+    <a href="/changelog" class="btn-secondary">Changelog complet</a>
+  </div>
+  <p class="mt-10 text-sm"><a href="/blog/graceful-swan-2-9-27" class="text-cream/55 hover:text-cream">← Version précédente : 2.9.27</a> · <a href="/blog/" class="text-cream/55 hover:text-cream">Tous les articles</a></p>
+  <!-- liens:debut -->
+  <aside class="nia-more" aria-label="À lire aussi">
+    <style>.nia-more{margin-top:3rem;padding-top:1.5rem;border-top:1px solid rgba(237,232,220,.1)}.nia-more h2{font-family:'Fraunces',serif;font-size:1.4rem;margin:0 0 .75rem}.nia-more ul{list-style:disc;padding-left:1.4rem;margin:0 0 1.5rem}.nia-more li{margin-bottom:.4rem;color:rgba(237,232,220,.78)}.nia-more li a{color:#FF7A2D;text-decoration:underline;text-underline-offset:3px}.nia-offer{background:linear-gradient(180deg,#14171F 0%,#0F1218 100%);border:1px solid rgba(168,85,247,.25);border-radius:14px;padding:1.2rem 1.3rem}.nia-offer p{margin:0 0 .9rem;color:rgba(237,232,220,.85)}.nia-offer .nia-btns{display:flex;flex-wrap:wrap;gap:.6rem}.nia-offer a{display:inline-block;padding:.65rem 1.2rem;border-radius:10px;font-weight:600;text-decoration:none!important}.nia-offer a.nia-p{background-image:linear-gradient(90deg,#A855F7 0%,#FF4D88 30%,#FF7A2D 60%,#4DA8FF 100%);color:#0B0D12!important}.nia-offer a.nia-s{border:1px solid rgba(237,232,220,.25);color:#EDE8DC!important}</style>
+    <h2>À lire aussi</h2>
+    <ul>
+      <li><a href="/blog/graceful-swan-2-9-27">Version précédente : NotchIA 2.9.27 : des onglets qui s'enchaînent en douceur</a></li>
+      <li><a href="/blog/suivre-claude-code-encoche-macbook">Suivre Claude Code et Codex depuis l'encoche du Mac</a></li>
+      <li><a href="/blog/meilleure-app-encoche-macbook-2026">Meilleure app pour l'encoche du MacBook en 2026 : comparatif</a></li>
+      <li><a href="/changelog">Journal de toutes les versions</a></li>
+    </ul>
+    <div class="nia-offer">
+      <p>NotchIA est gratuit. Le Pro (IA en direct, fichiers, presse-papiers) coûte 2,99 €/mois ou 24,99 € à vie.</p>
+      <div class="nia-btns"><a class="nia-p" href="/install">Télécharger NotchIA</a><a class="nia-s" href="/pricing">Voir les tarifs</a></div>
+    </div>
+  </aside>
+  <!-- liens:fin -->
+</main>
+<footer class="border-t border-cream/10 mt-12">
+  <div class="max-w-3xl mx-auto px-6 py-10 text-sm text-cream/50 flex flex-col md:flex-row gap-4 md:gap-8 md:items-center md:justify-between">
+    <div>© 2026 NotchIA</div>
+    <nav class="flex flex-wrap gap-x-5 gap-y-2">
+      <a href="/mentions-legales" class="hover:text-cream">Mentions légales</a>
+      <a href="/cgv" class="hover:text-cream">CGV</a>
+      <a href="/privacy" class="hover:text-cream">Confidentialité</a>
+      <a href="/refund" class="hover:text-cream">Remboursement</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
