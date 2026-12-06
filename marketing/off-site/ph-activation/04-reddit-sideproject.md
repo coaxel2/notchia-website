@@ -1,3 +1,5 @@
+> **PÉRIMÉ (6 décembre 2026)** : ce fichier contient des erreurs (Copilot, GPL, chiffres anciens). Utiliser `marketing/off-site/kit-lancement-2026-12.md`.
+
 # Reddit r/SideProject — réveiller le lancement PH
 
 ## Usage

@@ -1,3 +1,5 @@
+> **PÉRIMÉ (6 décembre 2026)** : ce fichier contient des erreurs (Copilot, GPL, chiffres anciens). Utiliser `marketing/off-site/kit-lancement-2026-12.md`.
+
 # Toolify.ai — kit de mise à jour de la fiche NotchIA
 
 **Fiche** : https://www.toolify.ai/tool/notchia (ajoutée le 26 mai 2026, jamais mise à jour)

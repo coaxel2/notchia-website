@@ -1,3 +1,5 @@
+> **PÉRIMÉ (6 décembre 2026)** : ce fichier contient des erreurs (Copilot, GPL, chiffres anciens). Utiliser `marketing/off-site/kit-lancement-2026-12.md`.
+
 # Directory Submissions — NotchIA
 
 > Status: ready-to-paste copy organised per platform. Submit manually from Axel's personal/dev accounts (no agent automation — most directories detect bot submissions). Updated 2026-05-27.

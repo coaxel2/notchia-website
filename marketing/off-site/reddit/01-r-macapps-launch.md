@@ -1,3 +1,5 @@
+> **PÉRIMÉ (6 décembre 2026)** : ce fichier contient des erreurs (Copilot, GPL, chiffres anciens). Utiliser `marketing/off-site/kit-lancement-2026-12.md`.
+
 # r/macapps — NotchIA launch post
 
 Target sub: **r/macapps** (~120k, strict no-self-promo, "Show & Tell" tag tolerated once per dev if content is substantial).

@@ -1,3 +1,5 @@
+> **PÉRIMÉ (6 décembre 2026)** : ce fichier contient des erreurs (Copilot, GPL, chiffres anciens). Utiliser `marketing/off-site/kit-lancement-2026-12.md`.
+
 # PH Activation Kit — checklist
 
 **Objectif** : sortir la page Product Hunt de l'état mort-clinique (1 upvote, 0 comment) en 48-72h.
