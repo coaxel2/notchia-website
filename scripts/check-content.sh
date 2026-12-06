@@ -19,5 +19,8 @@ check "convertisseur : 13 formats, pas 16" '\b16 (formats|formatos|Formate)\b'
 check "presse-papiers : 100 entrées, pas illimité" "presse-papiers illimit|unlimited clipboard|portapapeles ilimitad|unbegrenzte Zwischenablage"
 check "pas de revendication d'exclusivité" "la seule app|the only (macos |mac |notch )*app|la única app|die einzige macos"
 check "pas de promesse Apple Developer payante" "99 ?€ ?/ ?(an|año|jahr)|€99 ?/ ?year"
+check "version actuelle figée sur la 2.8.0" "(Version actuelle|Current version|Versión actual|Aktuelle Version) ?: <strong>2\.8\.|exclusivité 2\.8\.0|2\.8\.0 exclusive"
+check "NotchNook suit aussi Claude Code et Codex (vérifié le 2026-12-06)" "NotchNook ne propose pas ce module|NotchNook does not offer this module|NotchNook propose-t-elle des fonctions IA ?</summary><p>Non"
+check "NotchIA n'existe que depuis 2026" "NotchIA</strong>, (sortie en|released in|lanzada en) 2024"
 if [ "$fail" -ne 0 ]; then echo "check-content : échec"; exit 1; fi
 echo "check-content : OK"

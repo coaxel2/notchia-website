@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Track Claude Code and Codex from your Mac notch</title>
+<meta name="description" content="See live what Claude Code and Codex are doing from the Mac notch: 15 states, tokens, context, quotas, notifications. A step-by-step guide with NotchIA." />
+<meta name="theme-color" content="#0B0D12" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#EDE8DC" media="(prefers-color-scheme: light)" />
+<meta name="author" content="NotchIA" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<link rel="icon" type="image/png" href="../favicon.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="canonical" href="https://notchia.app/blog/track-claude-code-macbook-notch" />
+<link rel="alternate" hreflang="fr" href="https://notchia.app/blog/suivre-claude-code-encoche-macbook" />
+<link rel="alternate" hreflang="en" href="https://notchia.app/blog/track-claude-code-macbook-notch" />
+<link rel="alternate" hreflang="x-default" href="https://notchia.app/blog/suivre-claude-code-encoche-macbook" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Track Claude Code and Codex from your Mac notch" />
+<meta property="og:description" content="See live what Claude Code and Codex are doing from the Mac notch: 15 states, tokens, context, quotas, notifications. A step-by-step guide with NotchIA." />
+<meta property="og:url" content="https://notchia.app/blog/track-claude-code-macbook-notch" />
+<meta property="og:image" content="https://notchia.app/og-image.png?v=20260825" />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-12-06" />
+<meta property="article:modified_time" content="2026-12-06" />
+<meta property="article:author" content="NotchIA" />
+<meta property="article:section" content="Claude Code" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Track Claude Code and Codex from your Mac notch" />
+<meta name="twitter:description" content="See live what Claude Code and Codex are doing from the Mac notch: 15 states, tokens, context, quotas, notifications. A step-by-step guide with NotchIA." />
+<meta name="twitter:image" content="https://notchia.app/og-image.png?v=20260825" />
+
+<link rel="stylesheet" href="../fonts.css" />
+<link rel="stylesheet" href="../tailwind.css" />
+
+<style>
+  :root {
+    --ink: #0B0D12;
+    --cream: #EDE8DC;
+    --brand: linear-gradient(90deg, #A855F7 0%, #FF4D88 30%, #FF7A2D 60%, #4DA8FF 100%);
+  }
+  html, body { background: var(--ink); color: var(--cream); }
+  body { font-family: 'Instrument Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .grad-text { background-image: var(--brand); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+  h1 span.grad-text, h2 span.grad-text { display: inline-block; line-height: 1.15; padding-bottom: 0.08em; }
+  main h2 { font-family: 'Fraunces', serif; font-size: 1.75rem; margin-top: 2.5rem; margin-bottom: 0.75rem; }
+  main h3 { font-family: 'Instrument Sans', sans-serif; font-weight: 600; font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #EDE8DC; }
+  main p, main li { color: rgba(237,232,220,0.78); line-height: 1.65; }
+  main p { margin-bottom: 0.9rem; }
+  main ul { list-style: disc; padding-left: 1.4rem; margin-bottom: 0.9rem; }
+  main li { margin-bottom: 0.35rem; }
+  main a { color: #FF7A2D; text-decoration: underline; text-underline-offset: 3px; }
+  main a:hover { color: #FF4D88; }
+  .callout { background: linear-gradient(180deg, #14171F 0%, #0F1218 100%); border: 1px solid rgba(237,232,220,0.08); border-radius: 12px; padding: 1.1rem 1.25rem; margin: 1.5rem 0; }
+  .app-card { background: linear-gradient(180deg, #14171F 0%, #0F1218 100%); border: 1px solid rgba(237,232,220,0.08); border-radius: 14px; padding: 1.4rem 1.5rem; margin: 1.2rem 0; }
+  .app-card h3 { margin-top: 0.2rem; font-size: 1.35rem; font-family: 'Fraunces', serif; }
+  .app-card .meta { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: rgba(237,232,220,0.5); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem; }
+  .app-card .price { display: inline-block; padding: 0.1rem 0.5rem; background: rgba(168,85,247,0.12); border: 1px solid rgba(168,85,247,0.35); color: #D6B4FE; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; border-radius: 999px; }
+  .app-card .free { background: rgba(157,217,183,0.12); border-color: rgba(157,217,183,0.35); color: #9DD9B7; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 1.5rem 0; }
+  th, td { padding: 0.55rem 0.7rem; text-align: left; border-bottom: 1px solid rgba(237,232,220,0.08); vertical-align: top; }
+  th { color: #EDE8DC; font-weight: 600; }
+  td { color: rgba(237,232,220,0.78); }
+  .btn-primary { background-image: var(--brand); color: #0B0D12 !important; padding: 0.7rem 1.3rem; border-radius: 10px; font-weight: 600; text-decoration: none !important; display: inline-block; }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-secondary { border: 1px solid rgba(237,232,220,0.25); color: #EDE8DC !important; padding: 0.7rem 1.3rem; border-radius: 10px; font-weight: 500; text-decoration: none !important; display: inline-block; }
+  .btn-secondary:hover { border-color: rgba(237,232,220,0.55); }
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; letter-spacing: 0.06em; color: rgba(237,232,220,0.55); text-transform: uppercase; }
+  .tldr { background: linear-gradient(180deg, rgba(168,85,247,0.07) 0%, rgba(255,77,136,0.04) 100%); border: 1px solid rgba(168,85,247,0.18); border-radius: 14px; padding: 1.2rem 1.4rem; margin: 1.5rem 0 2rem; }
+  .tldr p { color: rgba(237,232,220,0.85); margin-bottom: 0.3rem; }
+  .tldr strong { color: #FF7A2D; }
+  .toc { background: #14171F; border-radius: 10px; padding: 1rem 1.2rem; font-size: 0.9rem; }
+  .toc ol { list-style: decimal; padding-left: 1.4rem; }
+  .toc li { margin-bottom: 0.25rem; }
+  .toc a { color: rgba(237,232,220,0.7); text-decoration: none; }
+  .toc a:hover { color: #FF7A2D; text-decoration: underline; }
+  .lang-sw { appearance: none; -webkit-appearance: none; background-color: transparent; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23808998' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>"); background-repeat: no-repeat; background-position: right 10px center; background-size: 9px; border: 1px solid rgba(237,232,220,0.15); color: rgba(237,232,220,0.7); font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 4px 26px 4px 10px; border-radius: 999px; cursor: pointer; }
+  .lang-sw:hover { color: #EDE8DC; }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://notchia.app/blog/track-claude-code-macbook-notch#article",
+      "headline": "Track Claude Code and Codex from your Mac notch",
+      "description": "See live what Claude Code and Codex are doing from the Mac notch: 15 states, tokens, context, quotas, notifications. A step-by-step guide with NotchIA.",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "inLanguage": "en-US",
+      "image": "https://notchia.app/press-kit/screenshots/01.png",
+      "wordCount": 843,
+      "author": {
+        "@type": "Organization",
+        "name": "NotchIA",
+        "url": "https://notchia.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NotchIA",
+        "url": "https://notchia.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://notchia.app/logo-512.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://notchia.app/blog/track-claude-code-macbook-notch"
+      },
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Claude Code"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Codex"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "NotchIA",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "macOS 15+",
+          "url": "https://notchia.app/",
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Essential",
+              "price": "0",
+              "priceCurrency": "EUR"
+            },
+            {
+              "@type": "Offer",
+              "name": "Pro",
+              "price": "2.99",
+              "priceCurrency": "EUR"
+            },
+            {
+              "@type": "Offer",
+              "name": "Pro lifetime",
+              "price": "24.99",
+              "priceCurrency": "EUR"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://notchia.app/blog/track-claude-code-macbook-notch#faq",
+      "inLanguage": "en-US",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does NotchIA work with Claude Code and Codex at the same time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every active Claude Code or Codex session gets its slot in the closed notch. The AI tab shows one assistant at a time, your choice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to install a plugin or hooks in Claude Code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. NotchIA reads the session files Claude Code and Codex already write to disk, in ~/.claude/projects and ~/.codex. Nothing is added to your projects or to Claude Code's configuration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my prompts sent anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Reading happens on your Mac. NotchIA sends no request to Anthropic or OpenAI, and your sessions go through no NotchIA server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Claude Code tracking free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, it is part of Pro: €2.99/month for 1 Mac or €24.99 once for 2 Macs. The free version covers music, calendar, focus, the system HUD and customization."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I approve a permission request from the notch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. NotchIA shows that permission is requested and brings back the session's terminal; you answer in the terminal."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "NotchIA",
+          "item": "https://notchia.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://notchia.app/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Track Claude Code and Codex from your Mac notch",
+          "item": "https://notchia.app/blog/track-claude-code-macbook-notch"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body class="font-sans min-h-screen">
+
+<header class="max-w-3xl mx-auto px-6 py-8 flex items-center justify-between">
+  <a href="/" class="flex items-center gap-2">
+    <img src="../logo.png" alt="NotchIA" class="h-8 w-8" />
+    <span class="font-display text-xl">NotchIA</span>
+  </a>
+  <nav class="flex items-center gap-6 text-sm text-cream/70">
+    <a href="/en/" class="hover:text-cream">Home</a>
+    <a href="/en/features" class="hover:text-cream">Features</a>
+    <a href="/en/pricing" class="hover:text-cream">Pricing</a>
+      <select id="lang-switch" class="lang-sw" aria-label="Language">
+      <option value="fr">FR</option><option value="en">EN</option><option value="es">ES</option><option value="de">DE</option>
+    </select>
+  </nav>
+</header>
+
+<main class="max-w-3xl mx-auto px-6 pt-4 pb-24">
+  <section class="mb-6">
+    <p class="eyebrow mb-3">Guide · Claude Code and Codex · December 2026</p>
+    <h1 class="font-display text-4xl md:text-5xl mb-4 leading-tight">Track Claude Code and Codex <span class="grad-text">from your notch</span></h1>
+    <p class="text-cream/55 text-sm">By NotchIA · December 6, 2026 · 6 min read · NotchIA 2.9.27, macOS 15+</p>
+  </section>
+  <div class="tldr"><p><strong>Short answer.</strong> NotchIA shows in your MacBook notch what Claude Code or Codex is doing while you work elsewhere: the current tool among 15 states, the turn timer, tokens, context usage and 5-hour and 7-day quotas. A notification arrives when Claude is done, and one click brings back the right terminal. Everything is read on your Mac, from the files both tools already write. It is a Pro feature (€2.99/month or €24.99 for life); the rest of the app is free.</p></div>
+  <figure class="my-6"><picture><source srcset="../press-kit/screenshots/01.webp" type="image/webp" /><img src="../press-kit/screenshots/01.png" width="1100" height="321" loading="lazy" decoding="async" alt="NotchIA's AI tab during a Claude Code session: current tool, tokens and context." style="width:100%;height:auto;border-radius:12px" /></picture></figure>
+  <nav class="toc mb-8"><p class="font-medium mb-2">Contents</p>
+    <ol>
+      <li><a href="#why">Why watch the notch instead of the terminal</a></li>
+      <li><a href="#closed-notch">What the closed notch shows</a></li>
+      <li><a href="#ai-tab">What the AI tab shows when the notch is open</a></li>
+      <li><a href="#notifications">Notifications and getting back to the right terminal</a></li>
+      <li><a href="#privacy">What stays on your Mac</a></li>
+      <li><a href="#setup">Setup in three steps</a></li>
+      <li><a href="#limits">Limits to know</a></li>
+      <li><a href="#alternatives">What about alternatives?</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="why">Why watch the notch instead of the terminal</h2>
+  <p>A coding agent often works for several minutes in a row. Meanwhile you switch windows, read docs, answer a message, and go back to the terminal every thirty seconds to see whether it is done or waiting for you. The notch is the only part of the screen that is always visible, above every window: the logical place to show the agent's status without switching windows.</p>
+
+  <h2 id="closed-notch">What the closed notch shows</h2>
+  <p>Each active Claude Code or Codex session gets a slot next to the hardware notch: on the left the project name and the current turn's timer, on the right the status and tokens. With two terminals open, two slots appear, on both sides of the notch (since version 2.9.21).</p>
+  <p>The label is the project name, not the terminal name: two sessions in two Ghostty or Terminal tabs stay distinct.</p>
+
+  <h2 id="ai-tab">What the AI tab shows when the notch is open</h2>
+  <ul><li><strong>The current tool</strong>, among 15 states: Compiling, Terminal, Running, Searching, Exploring, Files, Reading, Editing, Writing, Web search, Web read, Notebook, Web, Planning, Sub-agent.</li><li><strong>Tokens</strong> used and the share served from cache.</li><li><strong>Context</strong>: how much of the context window is already used.</li><li><strong>Quotas</strong> for 5 hours and 7 days, when Claude Code provides them.</li><li><strong>The agent's last reply</strong>, and a "Permission required" card when it waits for your approval.</li><li>A <strong>"Show"</strong> button followed by the app name (Terminal, iTerm2, VS Code, the ChatGPT app…) that brings back the session's window.</li></ul>
+  <p>The AI tab shows one assistant at a time, your choice: Claude Code or Codex.</p>
+
+  <h2 id="notifications">Notifications and getting back to the right terminal</h2>
+  <p>When Claude finishes its turn, NotchIA sends a macOS notification. Clicking it brings the session's terminal or editor to the front (since 2.9.20). In Terminal and iTerm2, the exact tab is selected; clicking the Codex cell of the closed notch does the same for Codex (since 2.9.26).</p>
+  <p>When the agent asks for permission, the notch shows it. You answer in the terminal: NotchIA does not approve requests for you.</p>
+
+  <h2 id="privacy">What stays on your Mac</h2>
+  <p>NotchIA reads the session files Claude Code writes in <code>~/.claude/projects</code> and Codex writes in <code>~/.codex</code>. It installs nothing in your projects, goes through no server and sends no request to Anthropic or OpenAI. Your prompts and the agent's replies never leave your Mac.</p>
+
+  <h2 id="setup">Setup in three steps</h2>
+  <ol><li><strong>Install NotchIA.</strong> With Homebrew: <code>brew install --cask coaxel2/notchia/notchia</code>. Otherwise, download the .dmg from the <a href="/install">install page</a>, drag the app to Applications, then allow it once in System Settings, Privacy &amp; Security, "Open Anyway".</li><li><strong>Activate Pro.</strong> Buy a license on the <a href="/en/pricing">pricing page</a> (€2.99/month for 1 Mac or €24.99 for life for 2 Macs), then paste the key you receive by email into NotchIA's settings, Pro License section.</li><li><strong>Start a session.</strong> Open Claude Code or Codex in your terminal as usual. The session shows up in the notch from its first turn; in the AI tab, pick the assistant to display.</li></ol>
+  <p>Requirements: macOS 15 or later, Apple silicon or Intel. A Mac without a notch works too: NotchIA draws the area at the top of the screen.</p>
+
+  <h2 id="limits">Limits to know</h2>
+  <ul><li>Agent tracking is part of Pro. The free version keeps music, calendar, focus and the rest.</li><li>NotchIA does not approve permission requests from the notch: it shows them and brings back the terminal.</li><li>The AI tab shows one assistant at a time.</li><li>5-hour and 7-day quotas only appear when Claude Code provides them.</li></ul>
+
+  <h2 id="alternatives">What about alternatives?</h2>
+  <p>If you only want an activity indicator for Claude Code, free open-source tools exist; they are compared in <a href="/blog/best-claude-code-notch-companion-2026">our comparison of Claude Code notch companions</a>. If you want to approve requests from the notch, NotchNook can: see <a href="/blog/notchia-vs-notchnook-comparison-2026">NotchIA vs NotchNook</a>. NotchIA is for people who want detailed agent tracking and, in the same app, music, calendar, a file shelf, clipboard history and focus.</p>
+
+  <h2 id="faq">FAQ</h2>
+  <details class="mb-3"><summary class="cursor-pointer font-medium text-cream">Does NotchIA work with Claude Code and Codex at the same time?</summary><p class="mt-2">Yes. Every active Claude Code or Codex session gets its slot in the closed notch. The AI tab shows one assistant at a time, your choice.</p></details>
+  <details class="mb-3"><summary class="cursor-pointer font-medium text-cream">Do I need to install a plugin or hooks in Claude Code?</summary><p class="mt-2">No. NotchIA reads the session files Claude Code and Codex already write to disk, in ~/.claude/projects and ~/.codex. Nothing is added to your projects or to Claude Code's configuration.</p></details>
+  <details class="mb-3"><summary class="cursor-pointer font-medium text-cream">Are my prompts sent anywhere?</summary><p class="mt-2">No. Reading happens on your Mac. NotchIA sends no request to Anthropic or OpenAI, and your sessions go through no NotchIA server.</p></details>
+  <details class="mb-3"><summary class="cursor-pointer font-medium text-cream">Is Claude Code tracking free?</summary><p class="mt-2">No, it is part of Pro: €2.99/month for 1 Mac or €24.99 once for 2 Macs. The free version covers music, calendar, focus, the system HUD and customization.</p></details>
+  <details class="mb-3"><summary class="cursor-pointer font-medium text-cream">Can I approve a permission request from the notch?</summary><p class="mt-2">No. NotchIA shows that permission is requested and brings back the session's terminal; you answer in the terminal.</p></details>
+
+  <div class="callout">
+    <p><strong>About.</strong> Guide written by the creator of NotchIA, based on version 2.9.27 (October 2026). Questions or corrections: <a href="mailto:notchia.app@gmail.com">notchia.app@gmail.com</a>.</p>
+  </div>
+  <p class="mt-10 text-sm"><a href="/blog/" class="text-cream/55 hover:text-cream">← All articles</a></p>
+  <!-- liens:debut -->
+  <aside class="nia-more" aria-label="Read next">
+    <style>.nia-more{margin-top:3rem;padding-top:1.5rem;border-top:1px solid rgba(237,232,220,.1)}.nia-more h2{font-family:'Fraunces',serif;font-size:1.4rem;margin:0 0 .75rem}.nia-more ul{list-style:disc;padding-left:1.4rem;margin:0 0 1.5rem}.nia-more li{margin-bottom:.4rem;color:rgba(237,232,220,.78)}.nia-more li a{color:#FF7A2D;text-decoration:underline;text-underline-offset:3px}.nia-offer{background:linear-gradient(180deg,#14171F 0%,#0F1218 100%);border:1px solid rgba(168,85,247,.25);border-radius:14px;padding:1.2rem 1.3rem}.nia-offer p{margin:0 0 .9rem;color:rgba(237,232,220,.85)}.nia-offer .nia-btns{display:flex;flex-wrap:wrap;gap:.6rem}.nia-offer a{display:inline-block;padding:.65rem 1.2rem;border-radius:10px;font-weight:600;text-decoration:none!important}.nia-offer a.nia-p{background-image:linear-gradient(90deg,#A855F7 0%,#FF4D88 30%,#FF7A2D 60%,#4DA8FF 100%);color:#0B0D12!important}.nia-offer a.nia-s{border:1px solid rgba(237,232,220,.25);color:#EDE8DC!important}</style>
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/blog/best-macbook-notch-app-2026">Best MacBook notch app in 2026: full comparison</a></li>
+      <li><a href="/blog/best-claude-code-notch-companion-2026">Best Claude Code notch companion for Mac (2026)</a></li>
+      <li><a href="/blog/notchia-vs-notchnook-comparison-2026">NotchIA vs NotchNook: an honest comparison (December 2026)</a></li>
+      <li><a href="/blog/customize-macbook-notch-2026">Customize the MacBook Notch: Complete 2026 Guide (NotchIA)</a></li>
+      <li><a href="/blog/notchia-vs-alcove-comparison-2026">NotchIA vs Alcove: 2026 comparison</a></li>
+    </ul>
+    <div class="nia-offer">
+      <p>NotchIA is free. Pro (live AI, files, clipboard) costs €2.99/month or €24.99 for life.</p>
+      <div class="nia-btns"><a class="nia-p" href="/install">Download NotchIA</a><a class="nia-s" href="/en/pricing">See pricing</a></div>
+    </div>
+  </aside>
+  <!-- liens:fin -->
+</main>
+
+<footer class="border-t border-cream/10 mt-12">
+  <div class="max-w-3xl mx-auto px-6 py-10 text-sm text-cream/50 flex flex-col md:flex-row gap-4 md:gap-8 md:items-center md:justify-between">
+    <div>© 2026 NotchIA</div>
+    <nav class="flex flex-wrap gap-x-5 gap-y-2">
+      <a href="/mentions-legales" class="hover:text-cream">Legal notice</a>
+      <a href="/cgv" class="hover:text-cream">Terms</a>
+      <a href="/privacy" class="hover:text-cream">Privacy</a>
+      <a href="/refund" class="hover:text-cream">Refund</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Sélecteur de langue : lit les <link rel="alternate" hreflang="X">
+  // du <head> et navigue vers l'URL équivalente dans la langue cible.
+  (function() {
+    const sel = document.getElementById('lang-switch');
+    if (!sel) return;
+    const currentLang = (document.documentElement.lang || 'fr').toLowerCase().split('-')[0];
+    const altMap = {};
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(l => {
+      const lang = l.getAttribute('hreflang').toLowerCase().split('-')[0];
+      const href = l.getAttribute('href');
+      if (lang && lang !== 'x-default' && href && !altMap[lang]) altMap[lang] = href;
+    });
+    Array.from(sel.options).forEach(opt => {
+      if (!altMap[opt.value]) opt.remove();
+    });
+    sel.value = altMap[currentLang] ? currentLang : sel.options[0]?.value || 'fr';
+    sel.addEventListener('change', (e) => {
+      try { localStorage.setItem('notchia-lang-choice', e.target.value); } catch(_){}
+      const target = altMap[e.target.value];
+      if (target && target !== window.location.href) {
+        window.location.href = target;
+      }
+    });
+  })();
+</script>
+</body>
+</html>

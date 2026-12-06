@@ -190,7 +190,7 @@
   <p>Deux bugs distincts, tous deux sur la reconstruction des durées.</p>
   <p><strong>Chrono figé sur 00:00.</strong> Pour retrouver le début d'un tour, NotchIA relisait les 50 derniers kilo-octets du transcript. Mesuré sur huit sessions réelles, le prompt d'ouverture se trouve entre 46 Ko et 580 Ko de la fin, parce que les résultats d'outils sont énormes : 50 Ko ne représentent qu'une trentaine de lignes. Le début du tour n'était donc jamais trouvé, et la durée du dernier tour restait à zéro. La fenêtre de lecture passe à 2 Mo.</p>
   <p><strong>Chrono remis à zéro en plein travail.</strong> Claude Code journalise ses propres injections (légendes de résultats d'outil, résumés de compaction) comme des messages utilisateur, en les marquant au niveau de l'enveloppe. NotchIA les prenait pour de vrais prompts humains et ouvrait un nouveau cycle à chaque fois : chrono réancré, compteur de jetons remis à zéro.</p>
-  <p><strong>Et une régression qu'ils masquaient.</strong> En retrouvant enfin le prompt d'ouverture, un troisième cas est devenu atteignable : le tour interrompu — échappé, fenêtre fermée, processus tué. Il n'émet jamais sa fin, donc son cycle restait ouvert indéfiniment. Deux sessions affichaient 29:08 et 30:44 qui défilaient alors que leur transcript n'avait pas bougé depuis vingt-deux minutes. Ces tours sont maintenant refermés.</p>
+  <p><strong>Et une régression qu'ils masquaient.</strong> En retrouvant enfin le prompt d'ouverture, un troisième cas est devenu atteignable : le tour interrompu (échappé, fenêtre fermée, processus tué). Il n'émet jamais sa fin, donc son cycle restait ouvert indéfiniment. Deux sessions affichaient 29:08 et 30:44 qui défilaient alors que leur transcript n'avait pas bougé depuis vingt-deux minutes. Ces tours sont maintenant refermés.</p>
 
   <h2>L'œil de repli</h2>
   <p>Quand l'encoche est repliée, une petite languette permet de la retrouver. Elle <strong>s'ouvre au survol, sans clic</strong>, et se fond désormais dans la zone de l'encoche au lieu de former une bande noire isolée sur le côté.</p>
@@ -229,6 +229,24 @@
     <a href="/changelog" class="btn-secondary">Changelog complet</a>
   </div>
   <p class="mt-10 text-sm"><a href="/blog/" class="text-cream/55 hover:text-cream">← Tous les articles</a></p>
+  <!-- liens:debut -->
+  <aside class="nia-more" aria-label="À lire aussi">
+    <style>.nia-more{margin-top:3rem;padding-top:1.5rem;border-top:1px solid rgba(237,232,220,.1)}.nia-more h2{font-family:'Fraunces',serif;font-size:1.4rem;margin:0 0 .75rem}.nia-more ul{list-style:disc;padding-left:1.4rem;margin:0 0 1.5rem}.nia-more li{margin-bottom:.4rem;color:rgba(237,232,220,.78)}.nia-more li a{color:#FF7A2D;text-decoration:underline;text-underline-offset:3px}.nia-offer{background:linear-gradient(180deg,#14171F 0%,#0F1218 100%);border:1px solid rgba(168,85,247,.25);border-radius:14px;padding:1.2rem 1.3rem}.nia-offer p{margin:0 0 .9rem;color:rgba(237,232,220,.85)}.nia-offer .nia-btns{display:flex;flex-wrap:wrap;gap:.6rem}.nia-offer a{display:inline-block;padding:.65rem 1.2rem;border-radius:10px;font-weight:600;text-decoration:none!important}.nia-offer a.nia-p{background-image:linear-gradient(90deg,#A855F7 0%,#FF4D88 30%,#FF7A2D 60%,#4DA8FF 100%);color:#0B0D12!important}.nia-offer a.nia-s{border:1px solid rgba(237,232,220,.25);color:#EDE8DC!important}</style>
+    <h2>À lire aussi</h2>
+    <ul>
+      <li><a href="/blog/homing-pigeon-2-9-20">Version précédente : NotchIA 2.9.20 : sessions IA retrouvées, notifications cliquables</a></li>
+      <li><a href="/blog/poised-heron-2-9-22">Version suivante : NotchIA 2.9.22 : le volume ne barre plus toute l'encoche</a></li>
+      <li><a href="/blog/graceful-swan-2-9-27">Dernière version : NotchIA 2.9.27 : des onglets qui s'enchaînent en douceur</a></li>
+      <li><a href="/blog/suivre-claude-code-encoche-macbook">Suivre Claude Code et Codex depuis l'encoche du Mac</a></li>
+      <li><a href="/blog/meilleure-app-encoche-macbook-2026">Meilleure app pour l'encoche du MacBook en 2026 : comparatif</a></li>
+      <li><a href="/changelog">Journal de toutes les versions</a></li>
+    </ul>
+    <div class="nia-offer">
+      <p>NotchIA est gratuit. Le Pro (IA en direct, fichiers, presse-papiers) coûte 2,99 €/mois ou 24,99 € à vie.</p>
+      <div class="nia-btns"><a class="nia-p" href="/install">Télécharger NotchIA</a><a class="nia-s" href="/pricing">Voir les tarifs</a></div>
+    </div>
+  </aside>
+  <!-- liens:fin -->
 </main>
 <footer class="border-t border-cream/10 mt-12">
   <div class="max-w-3xl mx-auto px-6 py-10 text-sm text-cream/50 flex flex-col md:flex-row gap-4 md:gap-8 md:items-center md:justify-between">

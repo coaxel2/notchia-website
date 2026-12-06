@@ -173,7 +173,7 @@
           "name": "How do I install Homebrew?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Open Terminal and paste: /bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\". The install takes 2–5 minutes depending on your connection. No reboot required. Verify with: brew --version."
+            "text": "Open Terminal and paste: /bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\". The install takes 2-5 minutes depending on your connection. No reboot required. Verify with: brew --version."
           }
         }
       ]
@@ -214,9 +214,9 @@
     <span class="font-display text-xl">NotchIA</span>
   </a>
   <nav class="flex items-center gap-6 text-sm text-cream/70">
-    <a href="/" class="hover:text-cream">Home</a>
-    <a href="/features" class="hover:text-cream">Features</a>
-    <a href="/pricing" class="hover:text-cream">Pricing</a>
+    <a href="/en/" class="hover:text-cream">Home</a>
+    <a href="/en/features" class="hover:text-cream">Features</a>
+    <a href="/en/pricing" class="hover:text-cream">Pricing</a>
       <select id="lang-switch" class="lang-sw" aria-label="Language">
       <option value="fr">FR</option><option value="en">EN</option><option value="es">ES</option><option value="de">DE</option>
     </select>
@@ -269,7 +269,7 @@
   <ul>
     <li><strong>Sandbox blocks system access</strong>: no Accessibility API, no powerful global shortcuts, no system menu bar customization.</li>
     <li><strong>No advanced menu-bar apps</strong>: Raycast, BetterTouchTool, Karabiner-Elements, NotchIA, AltTab: all ineligible.</li>
-    <li><strong>Apple commission 15–30%</strong>: some vendors prefer direct sales to preserve their margin.</li>
+    <li><strong>Apple commission 15-30%</strong>: some vendors prefer direct sales to preserve their margin.</li>
     <li><strong>Slow Apple review</strong>: updates sometimes blocked for days.</li>
     <li><strong>Limited catalog</strong>: ~30,000 apps vs. hundreds of thousands available outside the store.</li>
   </ul>
@@ -316,7 +316,7 @@
       <tr><td><strong>System access</strong></td><td>Sandboxed, limited access</td><td>Full access (Accessibility, global shortcuts)</td></tr>
       <tr><td><strong>Install performance</strong></td><td>Fast Apple CDN download</td><td>Depends on vendor CDN, often comparable</td></tr>
       <tr><td><strong>Catalog</strong></td><td>~30,000 apps</td><td>~7,000 casks + ~7,000 CLI formulae</td></tr>
-      <tr><td><strong>Pricing</strong></td><td>Apple handles payment + 15–30% commission</td><td>Direct vendor payment, no commission</td></tr>
+      <tr><td><strong>Pricing</strong></td><td>Apple handles payment + 15-30% commission</td><td>Direct vendor payment, no commission</td></tr>
       <tr><td><strong>Privacy</strong></td><td>Apple ID required, Apple telemetry</td><td>No account, anonymous opt-out Homebrew telemetry</td></tr>
       <tr><td><strong>Menu-bar / Accessibility apps</strong></td><td>Impossible (sandbox)</td><td>Possible (Raycast, NotchIA, AltTab)</td></tr>
       <tr><td><strong>Uninstallation</strong></td><td>Drag to Trash, clean</td><td><code class="font-mono text-xs">brew uninstall --zap</code></td></tr>
@@ -435,6 +435,24 @@
 
   <p class="mt-10 text-sm"><a href="/" class="text-cream/55 hover:text-cream">← Back to home</a></p>
 
+  <!-- liens:debut -->
+  <aside class="nia-more" aria-label="Read next">
+    <style>.nia-more{margin-top:3rem;padding-top:1.5rem;border-top:1px solid rgba(237,232,220,.1)}.nia-more h2{font-family:'Fraunces',serif;font-size:1.4rem;margin:0 0 .75rem}.nia-more ul{list-style:disc;padding-left:1.4rem;margin:0 0 1.5rem}.nia-more li{margin-bottom:.4rem;color:rgba(237,232,220,.78)}.nia-more li a{color:#FF7A2D;text-decoration:underline;text-underline-offset:3px}.nia-offer{background:linear-gradient(180deg,#14171F 0%,#0F1218 100%);border:1px solid rgba(168,85,247,.25);border-radius:14px;padding:1.2rem 1.3rem}.nia-offer p{margin:0 0 .9rem;color:rgba(237,232,220,.85)}.nia-offer .nia-btns{display:flex;flex-wrap:wrap;gap:.6rem}.nia-offer a{display:inline-block;padding:.65rem 1.2rem;border-radius:10px;font-weight:600;text-decoration:none!important}.nia-offer a.nia-p{background-image:linear-gradient(90deg,#A855F7 0%,#FF4D88 30%,#FF7A2D 60%,#4DA8FF 100%);color:#0B0D12!important}.nia-offer a.nia-s{border:1px solid rgba(237,232,220,.25);color:#EDE8DC!important}</style>
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/blog/best-macbook-notch-app-2026">Best MacBook notch app in 2026: full comparison</a></li>
+      <li><a href="/blog/notchia-vs-notchnook-comparison-2026">NotchIA vs NotchNook: an honest comparison (December 2026)</a></li>
+      <li><a href="/blog/notchia-vs-alcove-comparison-2026">NotchIA vs Alcove: 2026 comparison</a></li>
+      <li><a href="/blog/notchia-vs-mediamate-comparison-2026">NotchIA vs MediaMate: 2026 comparison</a></li>
+      <li><a href="/blog/notchia-vs-topnotch-comparison-2026">NotchIA vs TopNotch: 2026 Comparison</a></li>
+      <li><a href="/blog/boring-notch-vs-notchia-comparison-2026">Boring Notch vs NotchIA: honest comparison 2026</a></li>
+    </ul>
+    <div class="nia-offer">
+      <p>NotchIA is free. Pro (live AI, files, clipboard) costs €2.99/month or €24.99 for life.</p>
+      <div class="nia-btns"><a class="nia-p" href="/install">Download NotchIA</a><a class="nia-s" href="/en/pricing">See pricing</a></div>
+    </div>
+  </aside>
+  <!-- liens:fin -->
 </main>
 
 <footer class="border-t border-cream/10 mt-12">

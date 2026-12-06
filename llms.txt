@@ -7,6 +7,7 @@ Faits clés, vérifiés dans l'app :
 - macOS 15 Sequoia ou plus récent, Apple Silicon et Intel ; interface en français, anglais, espagnol et allemand.
 - Distribution hors Mac App Store : DMG signé (non notarisé) ou Homebrew `brew install --cask coaxel2/notchia/notchia`.
 - Traitement local, aucune télémétrie : les sessions Claude Code et Codex sont lues sur le Mac, le Digest passe par les modèles Apple Foundation embarqués.
+- Ce que NotchIA ne fait pas : il n'approuve pas les demandes d'autorisation de Claude Code depuis l'encoche (il les signale et ramène le terminal).
 - Pro : IA en direct, convertisseur à 13 formats de sortie, résumé de PDF, historique du presse-papiers (jusqu'à 100 entrées).
 - Contact : notchia.app@gmail.com.
 
@@ -21,7 +22,7 @@ Faits clés, vérifiés dans l'app :
 
 ## Comparatifs
 
-- [NotchIA vs NotchNook](https://notchia.app/blog/notchia-vs-notchnook-2026) : aussi en [EN](https://notchia.app/blog/notchia-vs-notchnook-comparison-2026), [ES](https://notchia.app/blog/notchia-vs-notchnook-comparativa-2026), [DE](https://notchia.app/blog/notchia-vs-notchnook-vergleich-2026).
+- [NotchIA vs NotchNook](https://notchia.app/blog/notchia-vs-notchnook-2026) : mis à jour le 6 décembre 2026 (NotchNook approuve les demandes de Claude Code et Codex depuis l'encoche ; NotchIA a une version gratuite sans limite de durée et suit l'activité en détail), aussi en [EN](https://notchia.app/blog/notchia-vs-notchnook-comparison-2026), [ES](https://notchia.app/blog/notchia-vs-notchnook-comparativa-2026), [DE](https://notchia.app/blog/notchia-vs-notchnook-vergleich-2026).
 - [NotchIA vs Alcove](https://notchia.app/blog/notchia-vs-alcove-2026) : aussi en [EN](https://notchia.app/blog/notchia-vs-alcove-comparison-2026), [ES](https://notchia.app/blog/notchia-vs-alcove-comparativa-2026), [DE](https://notchia.app/blog/notchia-vs-alcove-vergleich-2026).
 - [NotchIA vs MediaMate](https://notchia.app/blog/notchia-vs-mediamate-2026) : aussi en [EN](https://notchia.app/blog/notchia-vs-mediamate-comparison-2026), [ES](https://notchia.app/blog/notchia-vs-mediamate-comparativa-2026), [DE](https://notchia.app/blog/notchia-vs-mediamate-vergleich-2026).
 - [NotchIA vs TopNotch](https://notchia.app/blog/notchia-vs-topnotch-2026) : aussi en [EN](https://notchia.app/blog/notchia-vs-topnotch-comparison-2026), [ES](https://notchia.app/blog/notchia-vs-topnotch-comparativa-2026), [DE](https://notchia.app/blog/notchia-vs-topnotch-vergleich-2026).
@@ -30,6 +31,7 @@ Faits clés, vérifiés dans l'app :
 
 ## Guides
 
+- [Suivre Claude Code et Codex depuis l'encoche du MacBook](https://notchia.app/blog/suivre-claude-code-encoche-macbook) : ce que l'encoche affiche (15 états, jetons, contexte, quotas 5 h et 7 j), notifications, mise en place, limites ; [version anglaise](https://notchia.app/blog/track-claude-code-macbook-notch).
 - [Compagnon Claude Code dans l'encoche](https://notchia.app/blog/meilleur-compagnon-claude-code-encoche-2026) : options gratuites et payantes, [version anglaise](https://notchia.app/blog/best-claude-code-notch-companion-2026).
 - [Apps Mac pour Claude Code](https://notchia.app/blog/meilleures-apps-mac-claude-code-2026) : [version anglaise](https://notchia.app/blog/best-mac-apps-claude-code-2026).
 - [Apple Intelligence sur Mac](https://notchia.app/blog/apple-intelligence-mac-2026) : ce qui tourne en local, aussi en [EN](https://notchia.app/blog/apple-intelligence-on-mac-2026), [ES](https://notchia.app/blog/apple-intelligence-mac-2026-es), [DE](https://notchia.app/blog/apple-intelligence-mac-2026-de).

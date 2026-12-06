@@ -214,9 +214,9 @@
     <span class="font-display text-xl">NotchIA</span>
   </a>
   <nav class="flex items-center gap-6 text-sm text-cream/70">
-    <a href="/" class="hover:text-cream">Startseite</a>
-    <a href="/features" class="hover:text-cream">Funktionen</a>
-    <a href="/pricing" class="hover:text-cream">Preise</a>
+    <a href="/de/" class="hover:text-cream">Startseite</a>
+    <a href="/de/features" class="hover:text-cream">Funktionen</a>
+    <a href="/de/pricing" class="hover:text-cream">Preise</a>
       <select id="lang-switch" class="lang-sw" aria-label="Language">
       <option value="fr">FR</option><option value="en">EN</option><option value="es">ES</option><option value="de">DE</option>
     </select>
@@ -269,7 +269,7 @@
   <ul>
     <li><strong>Sandbox blockiert Systemzugriffe</strong>: keine Accessibility-API, keine starken globalen Shortcuts, keine System-Menüleisten-Modifikation.</li>
     <li><strong>Keine fortgeschrittenen Menüleisten-Apps</strong>: Raycast, BetterTouchTool, Karabiner-Elements, NotchIA, AltTab: alle ungeeignet.</li>
-    <li><strong>Apple-Kommission 15–30 %</strong>: einige Anbieter verkaufen lieber direkt, um ihre Marge zu wahren.</li>
+    <li><strong>Apple-Kommission 15-30 %</strong>: einige Anbieter verkaufen lieber direkt, um ihre Marge zu wahren.</li>
     <li><strong>Langes Apple-Review</strong>: Updates manchmal mehrere Tage blockiert.</li>
     <li><strong>Begrenzter Katalog</strong>: ~30 000 Apps gegenüber Hunderttausenden außerhalb des Stores.</li>
   </ul>
@@ -316,7 +316,7 @@
       <tr><td><strong>Systemzugriff</strong></td><td>Sandbox, eingeschränkter Zugriff</td><td>Voller Zugriff (Accessibility, globale Shortcuts)</td></tr>
       <tr><td><strong>Installations-Performance</strong></td><td>Schneller Apple-CDN-Download</td><td>Hängt vom Anbieter-CDN ab, oft vergleichbar</td></tr>
       <tr><td><strong>Katalog</strong></td><td>~30 000 Apps</td><td>~7 000 Casks + ~7 000 CLI-Formulae</td></tr>
-      <tr><td><strong>Preis</strong></td><td>Apple verwaltet Zahlung + 15–30 % Kommission</td><td>Direkte Anbieterzahlung, keine Kommission</td></tr>
+      <tr><td><strong>Preis</strong></td><td>Apple verwaltet Zahlung + 15-30 % Kommission</td><td>Direkte Anbieterzahlung, keine Kommission</td></tr>
       <tr><td><strong>Datenschutz</strong></td><td>Apple ID erforderlich, Apple-Telemetrie</td><td>Kein Konto, anonyme Opt-out-Telemetrie</td></tr>
       <tr><td><strong>Menüleisten- / Accessibility-Apps</strong></td><td>Unmöglich (Sandbox)</td><td>Möglich (Raycast, NotchIA, AltTab)</td></tr>
       <tr><td><strong>Deinstallation</strong></td><td>Drag in Papierkorb, sauber</td><td><code class="font-mono text-xs">brew uninstall --zap</code></td></tr>
@@ -435,6 +435,24 @@
 
   <p class="mt-10 text-sm"><a href="/" class="text-cream/55 hover:text-cream">← Zurück zur Startseite</a></p>
 
+  <!-- liens:debut -->
+  <aside class="nia-more" aria-label="Weiterlesen">
+    <style>.nia-more{margin-top:3rem;padding-top:1.5rem;border-top:1px solid rgba(237,232,220,.1)}.nia-more h2{font-family:'Fraunces',serif;font-size:1.4rem;margin:0 0 .75rem}.nia-more ul{list-style:disc;padding-left:1.4rem;margin:0 0 1.5rem}.nia-more li{margin-bottom:.4rem;color:rgba(237,232,220,.78)}.nia-more li a{color:#FF7A2D;text-decoration:underline;text-underline-offset:3px}.nia-offer{background:linear-gradient(180deg,#14171F 0%,#0F1218 100%);border:1px solid rgba(168,85,247,.25);border-radius:14px;padding:1.2rem 1.3rem}.nia-offer p{margin:0 0 .9rem;color:rgba(237,232,220,.85)}.nia-offer .nia-btns{display:flex;flex-wrap:wrap;gap:.6rem}.nia-offer a{display:inline-block;padding:.65rem 1.2rem;border-radius:10px;font-weight:600;text-decoration:none!important}.nia-offer a.nia-p{background-image:linear-gradient(90deg,#A855F7 0%,#FF4D88 30%,#FF7A2D 60%,#4DA8FF 100%);color:#0B0D12!important}.nia-offer a.nia-s{border:1px solid rgba(237,232,220,.25);color:#EDE8DC!important}</style>
+    <h2>Weiterlesen</h2>
+    <ul>
+      <li><a href="/blog/beste-macbook-notch-app-2026">Beste MacBook-Notch-App 2026: vollständiger Vergleich</a></li>
+      <li><a href="/blog/notchia-vs-notchnook-vergleich-2026">NotchIA vs NotchNook: ehrlicher Vergleich (Dezember 2026)</a></li>
+      <li><a href="/blog/notchia-vs-alcove-vergleich-2026">NotchIA vs Alcove: Vergleich 2026</a></li>
+      <li><a href="/blog/notchia-vs-mediamate-vergleich-2026">NotchIA vs MediaMate: Vergleich 2026</a></li>
+      <li><a href="/blog/notchia-vs-topnotch-vergleich-2026">NotchIA vs TopNotch: Vergleich 2026</a></li>
+      <li><a href="/blog/boring-notch-vs-notchia-vergleich-2026">Boring Notch vs NotchIA: ehrlicher Vergleich 2026</a></li>
+    </ul>
+    <div class="nia-offer">
+      <p>NotchIA ist kostenlos. Pro (Live-KI, Dateien, Zwischenablage) kostet 2,99 €/Monat oder einmalig 24,99 €.</p>
+      <div class="nia-btns"><a class="nia-p" href="/install">NotchIA herunterladen</a><a class="nia-s" href="/de/pricing">Preise ansehen</a></div>
+    </div>
+  </aside>
+  <!-- liens:fin -->
 </main>
 
 <footer class="border-t border-cream/10 mt-12">
