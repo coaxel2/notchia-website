@@ -50,7 +50,7 @@
     background: #14171F;
     border: 1px solid rgba(237,232,220,0.12);
     color: #EDE8DC;
-    font-family: inherit; font-size: 15px;
+    font-family: inherit; font-size: 16px; /* 16px : iOS zoome sinon au focus */
     padding: 10px 14px; border-radius: 10px;
     outline: none;
     transition: border-color .15s ease, box-shadow .15s ease;
@@ -87,7 +87,7 @@
   .alert { padding: 12px 14px; border-radius: 10px; font-size: 14px; line-height: 1.45; }
   .alert.success { background: rgba(157,217,183,0.10); border: 1px solid rgba(157,217,183,0.40); color: #C8EDD8; }
   .alert.error   { background: rgba(255,77,136,0.10); border: 1px solid rgba(255,77,136,0.40); color: #FFB3CC; }
-  .char-count { font-size: 11px; font-family: 'JetBrains Mono', monospace; color: rgba(237,232,220,0.40); text-align: right; margin-top: 4px; }
+  .char-count { font-size: 11px; font-family: 'JetBrains Mono', monospace; color: rgba(237,232,220,0.60); text-align: right; margin-top: 4px; }
   .char-count.warn { color: #FF7A2D; }
   .spinner { width: 14px; height: 14px; border: 2px solid rgba(11,13,18,0.25); border-top-color: #0B0D12; border-radius: 50%; animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -113,7 +113,7 @@
     </picture>
     <span class="font-display text-xl">NotchIA</span>
   </a>
-  <nav class="flex items-center gap-4 sm:gap-6 text-sm text-cream/70">
+  <nav class="flex flex-wrap justify-end items-center gap-3 sm:gap-6 text-sm text-cream/70">
     <a href="/" class="hover:text-cream" data-i18n="nav.home">Accueil</a>
     <a href="/install" class="hover:text-cream" data-i18n="nav.install">Installer</a>
     <select id="lang-switch" class="lang-sw" aria-label="Language">
@@ -162,10 +162,10 @@
       <div class="char-count"><span id="char-count">0</span> / 4000</div>
     </div>
 
-    <div id="alert-zone" class="hidden"></div>
+    <div id="alert-zone" role="status" class="hidden"></div>
 
     <div class="flex items-center justify-between gap-4 flex-wrap">
-      <p class="text-cream/45 text-xs" data-i18n-html="privacy.note">
+      <p class="text-cream/60 text-xs" data-i18n-html="privacy.note">
         En envoyant, tu acceptes que NotchIA traite ton message selon notre
         <a href="/privacy" class="underline">politique de confidentialité</a>.
         Ton email n'est utilisé que pour te répondre.
@@ -179,20 +179,20 @@
   <!-- Alternatives directes -->
   <section class="mt-10 grid sm:grid-cols-2 gap-4">
     <div class="card rounded-xl p-5">
-      <div class="text-[11px] font-mono uppercase tracking-[0.18em] text-cream/45 mb-2" data-i18n="alt.direct">Email direct</div>
+      <div class="text-[11px] font-mono uppercase tracking-[0.18em] text-cream/60 mb-2" data-i18n="alt.direct">Email direct</div>
       <p class="text-sm text-cream/75 mb-3" data-i18n="alt.direct.desc">Si tu préfères, tu peux aussi écrire directement :</p>
       <a href="mailto:notchia.app@gmail.com" class="text-orange text-sm font-mono underline">notchia.app@gmail.com</a>
     </div>
     <div class="card rounded-xl p-5">
-      <div class="text-[11px] font-mono uppercase tracking-[0.18em] text-cream/45 mb-2" data-i18n="alt.chat">Chat IA</div>
-      <p class="text-sm text-cream/75" data-i18n-html="alt.chat.desc">Pour une question rapide sur NotchIA, utilise le <strong>bouton chat</strong> en bas à droite : réponse instantanée.</p>
+      <div class="text-[11px] font-mono uppercase tracking-[0.18em] text-cream/60 mb-2" data-i18n="alt.chat">Chat IA</div>
+      <p class="text-sm text-cream/75" data-i18n-html="alt.chat.desc">Pour une question rapide sur NotchIA, utilise le <strong>bouton chat</strong> de la <a href="/" class="underline">page d'accueil</a>, en bas à droite : réponse instantanée.</p>
     </div>
   </section>
 
 </main>
 
 <footer class="border-t border-cream/10 mt-12">
-  <div class="max-w-3xl mx-auto px-6 py-10 text-sm text-cream/50 flex flex-col md:flex-row gap-4 md:gap-8 md:items-center md:justify-between">
+  <div class="max-w-3xl mx-auto px-6 py-10 text-sm text-cream/60 flex flex-col md:flex-row gap-4 md:gap-8 md:items-center md:justify-between">
     <div>© 2026 NotchIA</div>
     <nav class="flex flex-wrap gap-x-5 gap-y-2">
       <a href="/mentions-legales" class="hover:text-cream" data-i18n="ft.legal">Mentions légales</a>
@@ -223,13 +223,13 @@
       'privacy.note':'En envoyant, tu acceptes que NotchIA traite ton message selon notre <a href="/privacy" class="underline">politique de confidentialité</a>. Ton email n\'est utilisé que pour te répondre.',
       'cta.send':'Envoyer','cta.sending':'Envoi…',
       'alt.direct':'Email direct','alt.direct.desc':'Si tu préfères, tu peux aussi écrire directement :',
-      'alt.chat':'Chat IA','alt.chat.desc':'Pour une question rapide sur NotchIA, utilise le <strong>bouton chat</strong> en bas à droite : réponse instantanée.',
+      'alt.chat':'Chat IA','alt.chat.desc':'Pour une question rapide sur NotchIA, utilise le <strong>bouton chat</strong> de la <a href="/" class="underline">page d\'accueil</a>, en bas à droite : réponse instantanée.',
       'ft.legal':'Mentions légales','ft.tos':'CGV','ft.privacy':'Confidentialité','ft.refund':'Remboursement',
       'ok':'Message envoyé. On te répond sous 48h ouvrées à l\'adresse fournie. Merci 👋',
       'err.generic':'Envoi impossible. Réessaie dans un moment ou écris à notchia.app@gmail.com.',
       'err.network':'Connexion impossible. Vérifie ta connexion internet.',
       'err.invalid':'Vérifie les champs : nom, email valide, message d\'au moins 10 caractères.',
-      'err.rate':'Trop d\'envois récents. Réessaie dans {n} secondes.',
+      'err.rate':'Trop d\'envois récents. Réessaie dans {n}.',
     },
     en: {
       'nav.home':'Home','nav.install':'Install',
@@ -249,13 +249,13 @@
       'privacy.note':'By sending, you agree that NotchIA processes your message according to our <a href="/privacy" class="underline">privacy policy</a>. Your email is only used to reply to you.',
       'cta.send':'Send','cta.sending':'Sending…',
       'alt.direct':'Direct email','alt.direct.desc':'If you prefer, you can also write directly to:',
-      'alt.chat':'AI chat','alt.chat.desc':'For a quick question about NotchIA, use the <strong>chat button</strong> in the bottom right: instant reply.',
+      'alt.chat':'AI chat','alt.chat.desc':'For a quick question about NotchIA, use the <strong>chat button</strong> on the <a href="/en/" class="underline">home page</a>, bottom right: instant reply.',
       'ft.legal':'Legal notice','ft.tos':'Terms','ft.privacy':'Privacy','ft.refund':'Refund',
       'ok':'Message sent. We reply within 48 business hours at the email you provided. Thanks 👋',
       'err.generic':'Send failed. Try again later or email notchia.app@gmail.com.',
       'err.network':'Connection failed. Check your internet connection.',
       'err.invalid':'Check the fields: name, valid email, message of at least 10 characters.',
-      'err.rate':'Too many recent submissions. Try again in {n} seconds.',
+      'err.rate':'Too many recent submissions. Try again in {n}.',
     },
     es: {
       'nav.home':'Inicio','nav.install':'Instalar',
@@ -275,13 +275,13 @@
       'privacy.note':'Al enviar, aceptas que NotchIA trate tu mensaje según nuestra <a href="/privacy" class="underline">política de privacidad</a>. Tu email solo se usa para responderte.',
       'cta.send':'Enviar','cta.sending':'Enviando…',
       'alt.direct':'Email directo','alt.direct.desc':'Si prefieres, también puedes escribir directamente:',
-      'alt.chat':'Chat IA','alt.chat.desc':'Para una pregunta rápida sobre NotchIA, usa el <strong>botón chat</strong> abajo a la derecha: respuesta instantánea.',
+      'alt.chat':'Chat IA','alt.chat.desc':'Para una pregunta rápida sobre NotchIA, usa el <strong>botón chat</strong> de la <a href="/es/" class="underline">página de inicio</a>, abajo a la derecha: respuesta instantánea.',
       'ft.legal':'Aviso legal','ft.tos':'CGV','ft.privacy':'Privacidad','ft.refund':'Reembolso',
       'ok':'Mensaje enviado. Respondemos en 48h laborables al email indicado. Gracias 👋',
       'err.generic':'Envío imposible. Inténtalo más tarde o escribe a notchia.app@gmail.com.',
       'err.network':'Conexión imposible. Comprueba tu conexión a internet.',
       'err.invalid':'Verifica los campos: nombre, email válido, mensaje de al menos 10 caracteres.',
-      'err.rate':'Demasiados envíos recientes. Inténtalo en {n} segundos.',
+      'err.rate':'Demasiados envíos recientes. Inténtalo en {n}.',
     },
     de: {
       'nav.home':'Startseite','nav.install':'Installieren',
@@ -301,13 +301,13 @@
       'privacy.note':'Mit dem Senden akzeptierst du, dass NotchIA deine Nachricht gemäß unserer <a href="/privacy" class="underline">Datenschutzerklärung</a> verarbeitet. Deine E-Mail wird nur zur Antwort verwendet.',
       'cta.send':'Senden','cta.sending':'Senden…',
       'alt.direct':'Direkte E-Mail','alt.direct.desc':'Falls du möchtest, kannst du auch direkt schreiben:',
-      'alt.chat':'KI-Chat','alt.chat.desc':'Für eine schnelle Frage zu NotchIA, nutze den <strong>Chat-Button</strong> unten rechts: sofortige Antwort.',
+      'alt.chat':'KI-Chat','alt.chat.desc':'Für eine schnelle Frage zu NotchIA, nutze den <strong>Chat-Button</strong> auf der <a href="/de/" class="underline">Startseite</a>, unten rechts: sofortige Antwort.',
       'ft.legal':'Impressum','ft.tos':'AGB','ft.privacy':'Datenschutz','ft.refund':'Rückerstattung',
       'ok':'Nachricht gesendet. Wir antworten innerhalb von 48 Werktagsstunden an die angegebene E-Mail. Danke 👋',
       'err.generic':'Senden fehlgeschlagen. Versuche es später oder schreib an notchia.app@gmail.com.',
       'err.network':'Verbindung fehlgeschlagen. Überprüfe deine Internetverbindung.',
       'err.invalid':'Felder überprüfen: Name, gültige E-Mail, Nachricht mit mindestens 10 Zeichen.',
-      'err.rate':'Zu viele kürzliche Sendungen. Versuche es in {n} Sekunden erneut.',
+      'err.rate':'Zu viele kürzliche Sendungen. Versuche es in {n} erneut.',
     },
   };
 
@@ -326,10 +326,13 @@
     document.querySelectorAll('[data-i18n-html]').forEach(el => { const v = dict[el.dataset.i18nHtml]; if (v != null) el.innerHTML = v; });
     document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const v = dict[el.dataset.i18nPlaceholder]; if (v != null) el.placeholder = v; });
     const sel = document.getElementById('lang-switch'); if (sel) sel.value = lang;
-    try { localStorage.setItem('notchia-lang-choice', lang); } catch (e) {}
   }
   applyLang(currentLang);
-  document.getElementById('lang-switch')?.addEventListener('change', e => applyLang(e.target.value));
+  document.getElementById('lang-switch')?.addEventListener('change', e => {
+    // Mémorisée seulement sur choix explicite : la langue du navigateur n'est pas un choix.
+    try { localStorage.setItem('notchia-lang-choice', e.target.value); } catch (_) {}
+    applyLang(e.target.value);
+  });
 
   // Char count
   const msg = document.getElementById('message');
@@ -351,6 +354,8 @@
     alertZone.className = 'alert ' + kind;
     alertZone.textContent = text;
   }
+
+  const waitLabel = s => s < 60 ? s + ' s' : s < 3600 ? Math.ceil(s / 60) + ' min' : Math.ceil(s / 3600) + ' h';
 
   let cooldown = false;
   function lockSubmit(label) {
@@ -400,16 +405,16 @@
         unlockSubmit();
       } else if (res.status === 429 && data.retryAfter) {
         let remaining = data.retryAfter;
-        setAlert('error', dict['err.rate'].replace('{n}', remaining));
+        setAlert('error', dict['err.rate'].replace('{n}', waitLabel(remaining)));
         const tick = () => {
           remaining--;
           if (remaining <= 0) { setAlert('', null); unlockSubmit(); return; }
-          setAlert('error', dict['err.rate'].replace('{n}', remaining));
+          setAlert('error', dict['err.rate'].replace('{n}', waitLabel(remaining)));
           setTimeout(tick, 1000);
         };
         setTimeout(tick, 1000);
       } else {
-        setAlert('error', data.error || dict['err.generic']);
+        setAlert('error', dict[res.status === 400 ? 'err.invalid' : 'err.generic']);
         unlockSubmit();
       }
     } catch (e) {

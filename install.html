@@ -167,7 +167,7 @@
       </div>
     </div>
     <div class="relative">
-      <pre class="cmd" id="cli-cmd">brew install --cask coaxel2/notchia/notchia</pre>
+      <pre tabindex="0" class="cmd" id="cli-cmd">brew install --cask coaxel2/notchia/notchia</pre>
       <button type="button" id="copy-cli" class="absolute top-2 right-2 px-3 py-1 rounded-md text-xs font-mono bg-cream/10 hover:bg-cream/15 text-cream/80 transition" data-i18n="cli.copy">Copier</button>
     </div>
     <p class="text-cream/55 text-xs" data-i18n-html="cli.note">Pas Homebrew ? Installe-le d'abord en une commande : <code class="inline">/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code> : ou utilise le .dmg ci-dessous.</p>
@@ -192,11 +192,11 @@
           </svg>
           <span data-i18n="dmg.cta">Télécharger NotchIA.dmg</span>
         </a>
-        <p class="text-cream/50 text-xs mt-2.5 font-mono text-center" data-i18n="dmg.format">~ 12 Mo · NotchIA.dmg · macOS Sequoia 15+</p>
+        <p class="text-cream/60 text-xs mt-2.5 font-mono text-center" data-i18n="dmg.format">~ 12 Mo · NotchIA.dmg · macOS Sequoia 15+</p>
       </div>
 
       <div class="space-y-3.5 pt-4 border-t border-cream/[0.08]">
-        <p class="text-[11px] font-mono uppercase tracking-[0.18em] text-cream/45" data-i18n="dmg.steps.title">Procédure</p>
+        <p class="text-[11px] font-mono uppercase tracking-[0.18em] text-cream/60" data-i18n="dmg.steps.title">Procédure</p>
 
         <div class="flex items-start gap-3">
           <div class="step-badge">1</div>
@@ -248,11 +248,11 @@
           </svg>
           <span data-i18n="brew.cta">Télécharger l'installateur</span>
         </a>
-        <p class="text-cream/50 text-xs mt-2.5 font-mono text-center" data-i18n="brew.format">~ 2 Ko · NotchIA-Installer.zip</p>
+        <p class="text-cream/60 text-xs mt-2.5 font-mono text-center" data-i18n="brew.format">~ 2 Ko · NotchIA-Installer.zip</p>
       </div>
 
       <div class="space-y-3.5 pt-4 border-t border-cream/[0.08]">
-        <p class="text-[11px] font-mono uppercase tracking-[0.18em] text-cream/45" data-i18n="brew.steps.title">Procédure</p>
+        <p class="text-[11px] font-mono uppercase tracking-[0.18em] text-cream/60" data-i18n="brew.steps.title">Procédure</p>
 
         <div class="flex items-start gap-3">
           <div class="step-badge-soft">1</div>
@@ -280,9 +280,9 @@
       </div>
 
       <div class="pt-4 border-t border-cream/[0.08] space-y-2">
-        <p class="text-[11px] font-mono uppercase tracking-[0.18em] text-cream/45" data-i18n="brew.cli.title">Ou en CLI direct</p>
+        <p class="text-[11px] font-mono uppercase tracking-[0.18em] text-cream/60" data-i18n="brew.cli.title">Ou en CLI direct</p>
         <p class="text-cream/60 text-sm" data-i18n-html="brew.cli.desc">Si tu as déjà <a href="https://brew.sh" class="underline">Homebrew</a> :</p>
-        <pre class="cmd">brew install --cask coaxel2/notchia/notchia</pre>
+        <pre tabindex="0" class="cmd">brew install --cask coaxel2/notchia/notchia</pre>
       </div>
     </article>
 
@@ -301,7 +301,7 @@
       <p class="text-sm font-semibold mb-2"><span class="text-orange">A.</span> <span data-i18n="gate.optA.title">Fix instant Terminal (recommandé) : 5 secondes</span></p>
       <p class="text-cream/60 text-sm mb-2.5" data-i18n="gate.optA.desc">Ouvre Terminal (⌘+Espace → Terminal), copie-colle :</p>
       <div class="relative">
-        <pre class="cmd" id="xattr-cmd">xattr -d com.apple.quarantine /Applications/NotchIA.app &amp;&amp; open /Applications/NotchIA.app</pre>
+        <pre tabindex="0" class="cmd" id="xattr-cmd">xattr -d com.apple.quarantine /Applications/NotchIA.app &amp;&amp; open /Applications/NotchIA.app</pre>
         <button type="button" id="copy-xattr" class="absolute top-2 right-2 px-3 py-1 rounded-md text-xs font-mono bg-cream/10 hover:bg-cream/15 text-cream/80 transition" data-i18n="cli.copy">Copier</button>
       </div>
       <p class="text-cream/55 text-xs mt-2" data-i18n="gate.optA.note">Cette commande retire l'attribut « téléchargée d'internet » que macOS a ajouté, puis lance l'app. À faire une seule fois.</p>
@@ -321,7 +321,7 @@
       <p class="text-cream/55 text-xs pt-2" data-i18n="gate.note">Tu n'auras à le faire qu'une seule fois. macOS approuve ensuite l'app définitivement.</p>
     </div>
 
-    <p class="text-cream/45 text-[11px] pt-2 border-t border-cream/[0.08]" data-i18n-html="gate.legal">NotchIA est signée mais non notarisée Apple, distribuée hors App Store. C'est normal et inoffensif.</p>
+    <p class="text-cream/60 text-[11px] pt-2 border-t border-cream/[0.08]" data-i18n-html="gate.legal">NotchIA est signée mais non notarisée Apple, distribuée hors App Store. C'est normal et inoffensif.</p>
   </section>
 
   <!-- ── ACCESSIBILITÉ : DÉBLOQUER TOUTES LES FONCTIONNALITÉS ── -->
@@ -344,7 +344,7 @@
     <h2 class="font-display text-xl" data-i18n="uninstall.title">Désinstaller NotchIA</h2>
 
     <div class="space-y-2">
-      <p class="text-[11px] font-mono uppercase tracking-[0.18em] text-cream/45" data-i18n="uninstall.dmg.title">Si installée via .dmg</p>
+      <p class="text-[11px] font-mono uppercase tracking-[0.18em] text-cream/60" data-i18n="uninstall.dmg.title">Si installée via .dmg</p>
       <ol class="list-decimal list-inside text-cream/75 text-sm space-y-1 pl-2">
         <li data-i18n="uninstall.dmg.li1">Quitte NotchIA depuis la barre de menu</li>
         <li data-i18n-html="uninstall.dmg.li2">Glisse <strong>NotchIA.app</strong> dans la corbeille</li>
@@ -353,14 +353,14 @@
     </div>
 
     <div class="space-y-2 pt-2 border-t border-cream/[0.08]">
-      <p class="text-[11px] font-mono uppercase tracking-[0.18em] text-cream/45" data-i18n="uninstall.brew.title">Si installée via Homebrew</p>
+      <p class="text-[11px] font-mono uppercase tracking-[0.18em] text-cream/60" data-i18n="uninstall.brew.title">Si installée via Homebrew</p>
       <p class="text-cream/75 text-sm" data-i18n="uninstall.brew.intro">Ouvre Terminal et tape :</p>
-      <pre class="cmd">brew uninstall --cask --zap notchia</pre>
+      <pre tabindex="0" class="cmd">brew uninstall --cask --zap notchia</pre>
       <p class="text-cream/55 text-xs" data-i18n-html="uninstall.brew.note">L'option <code class="inline">--zap</code> supprime aussi tes préférences NotchIA. Sans elle, elles sont conservées (au cas où tu réinstalles plus tard).</p>
     </div>
   </section>
 
-  <p class="text-center text-cream/40 text-xs pt-4" data-i18n-html="support.line">
+  <p class="text-center text-cream/60 text-xs pt-4" data-i18n-html="support.line">
     Une question ? <a href="/contact" class="underline">Contacte-nous</a>
   </p>
 
@@ -723,11 +723,14 @@
     if (metaDesc && dict['meta.description']) metaDesc.content = dict['meta.description'];
     const sel = document.getElementById('lang-switch');
     if (sel) sel.value = lang;
-    try { localStorage.setItem('notchia-lang-choice', lang); } catch (e) {}
   }
 
   applyLang(detectLang());
-  document.getElementById('lang-switch')?.addEventListener('change', e => applyLang(e.target.value));
+  document.getElementById('lang-switch')?.addEventListener('change', e => {
+    // Mémorisée seulement sur choix explicite : la langue du navigateur n'est pas un choix.
+    try { localStorage.setItem('notchia-lang-choice', e.target.value); } catch (_) {}
+    applyLang(e.target.value);
+  });
 
   // Boutons "Copier" — copient le contenu de leur <pre> associé dans le presse-papiers
   function wireCopy(btnId, preId) {

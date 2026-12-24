@@ -128,14 +128,13 @@
     document.getElementById('fallback-text').textContent = t.fb;
     document.getElementById('manual-label').textContent = t.manual;
     document.querySelectorAll('#lang-row button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
-    try { localStorage.setItem('notchia-lang-choice', lang); } catch(e) {}
   }
 
   let currentLang = detectLang();
   applyLang(currentLang);
 
   document.querySelectorAll('#lang-row button').forEach(b => {
-    b.addEventListener('click', () => { currentLang = b.dataset.lang; applyLang(currentLang); });
+    b.addEventListener('click', () => { currentLang = b.dataset.lang; try { localStorage.setItem('notchia-lang-choice', currentLang); } catch(e) {} applyLang(currentLang); });
   });
 
   // Déclenche le download via lien invisible (plus fiable que meta refresh

@@ -100,9 +100,10 @@
     /* persistance uniquement sur choix explicite */
   }
   // Détection : localStorage > navigator.language > fr
-  let initLang = 'fr';
+  let initLang = null;
   try { const s = localStorage.getItem('notchia-lang-choice'); if (s && I[s]) initLang = s; } catch(_){}
-  if (initLang === 'fr') {
+  if (!initLang) {
+    initLang = 'fr';
     const nav = (navigator.language || 'fr').toLowerCase().slice(0, 2);
     if (['fr','en','es','de'].includes(nav)) initLang = nav;
   }

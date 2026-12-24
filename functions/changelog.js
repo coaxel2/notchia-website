@@ -19,7 +19,7 @@
  *
  * i18n : libellés UI traduits FR/EN/ES/DE côté client (data-i18n + applyLang,
  * cohérent avec le reste du site). Les notes de version restent dans leur
- * langue d'origine (anglais) avec un label "(notes en anglais)".
+ * langue d'origine (français), signalée par un libellé.
  */
 
 const REPO = "coaxel2/NotchIA";
@@ -220,7 +220,7 @@ body{font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:a
 .rel::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:999px;background:var(--brand)}
 .rel-head{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:.35rem}
 .ver{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:600;color:#EDE8DC}
-.rel-head time{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:rgba(237,232,220,.5)}
+.rel-head time{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:rgba(237,232,220,.6)}
 .badge-latest{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#0B0D12;font-weight:600}
 .badge-latest{background:var(--brand)}
 .rel-title{font-family:'Fraunces',serif;font-size:1.35rem;line-height:1.25;margin:.1rem 0 .6rem}
@@ -242,7 +242,7 @@ body{font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:a
     <picture><source srcset="logo.avif" type="image/avif" /><img src="logo.png" alt="NotchIA" class="h-8 w-8 rounded-md" width="32" height="32" /></picture>
     <span class="font-display text-xl">NotchIA</span>
   </a>
-  <nav class="flex items-center gap-4 sm:gap-6 text-sm text-cream/70">
+  <nav class="flex flex-wrap justify-end items-center gap-3 sm:gap-6 text-sm text-cream/70">
     <a href="/" class="hover:text-cream" data-i18n="navHome">Accueil</a>
     <a href="/install" class="hover:text-cream" data-i18n="navInstall">Installer</a>
     <a href="/pricing" class="hover:text-cream" data-i18n="navPricing">Tarifs</a>
@@ -260,24 +260,24 @@ body{font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:a
 
   ${ok ? `<div class="current-card p-6 mb-12 flex items-center justify-between gap-4 flex-wrap">
     <div>
-      <div class="text-cream/50 text-xs font-mono uppercase tracking-wider mb-1" data-i18n="current">Version actuelle</div>
+      <div class="text-cream/60 text-xs font-mono uppercase tracking-wider mb-1" data-i18n="current">Version actuelle</div>
       <div class="font-display text-3xl">${escapeHtml(current)}</div>
     </div>
     <a class="btn-dl" href="https://notchia.app/dl/dmg" rel="noopener"><span data-i18n="dlApp">Télécharger NotchIA</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
     </a>
   </div>
-  <p class="text-cream/40 text-xs mb-6" data-i18n="notesLang">Les notes de version sont en anglais.</p>` : ""}
+  <p class="text-cream/60 text-xs mb-6" data-i18n="notesLang">Les notes de version sont en français.</p>` : ""}
 
   <div id="releases">${ok ? itemsHtml : fallback}</div>
 
-  <p class="text-center text-cream/40 text-xs mt-12">
+  <p class="text-center text-cream/60 text-xs mt-12">
     <a href="${LATEST_DL}" class="underline hover:text-cream/70" rel="noopener" data-i18n="allGithub">Toutes les versions sur GitHub</a>
   </p>
 </main>
 
 <footer class="border-t border-white/10 mt-8">
-  <div class="max-w-3xl mx-auto px-6 py-8 text-xs text-cream/40 font-mono flex flex-wrap items-center justify-between gap-3">
+  <div class="max-w-3xl mx-auto px-6 py-8 text-xs text-cream/60 font-mono flex flex-wrap items-center justify-between gap-3">
     <span>© 2026 NotchIA</span>
     <span><a href="/press" class="hover:text-cream/70">Press</a> · <a href="/contact" class="hover:text-cream/70" data-i18n="navContact">Contact</a> · <a href="/" class="hover:text-cream/70">notchia.app</a></span>
   </div>
@@ -285,10 +285,10 @@ body{font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:a
 
 <script>
   const I18N = {
-    fr: { navHome:'Accueil',navInstall:'Installer',navPricing:'Tarifs',navContact:'Contact',title:'Nouveautés',lead:'Toutes les mises à jour de NotchIA, de la plus récente à la plus ancienne.',current:'Version actuelle',dlApp:'Télécharger NotchIA',dlThis:'Télécharger cette version',latest:'Dernière version',notesLang:'Les notes de version sont en anglais.',allGithub:'Toutes les versions sur GitHub',viewGithub:'Voir les versions sur GitHub',fallback:'Impossible de charger les versions pour le moment.' },
-    en: { navHome:'Home',navInstall:'Install',navPricing:'Pricing',navContact:'Contact',title:"What's New",lead:'Every NotchIA update, newest first.',current:'Current version',dlApp:'Download NotchIA',dlThis:'Download this version',latest:'Latest',notesLang:'Release notes are in English.',allGithub:'All releases on GitHub',viewGithub:'View releases on GitHub',fallback:'Could not load releases right now.' },
-    es: { navHome:'Inicio',navInstall:'Instalar',navPricing:'Precios',navContact:'Contacto',title:'Novedades',lead:'Todas las actualizaciones de NotchIA, de la más reciente a la más antigua.',current:'Versión actual',dlApp:'Descargar NotchIA',dlThis:'Descargar esta versión',latest:'Última versión',notesLang:'Las notas de versión están en inglés.',allGithub:'Todas las versiones en GitHub',viewGithub:'Ver versiones en GitHub',fallback:'No se pudieron cargar las versiones por ahora.' },
-    de: { navHome:'Start',navInstall:'Installieren',navPricing:'Preise',navContact:'Kontakt',title:'Neuigkeiten',lead:'Alle NotchIA-Updates, neueste zuerst.',current:'Aktuelle Version',dlApp:'NotchIA herunterladen',dlThis:'Diese Version herunterladen',latest:'Neueste Version',notesLang:'Die Versionshinweise sind auf Englisch.',allGithub:'Alle Versionen auf GitHub',viewGithub:'Versionen auf GitHub ansehen',fallback:'Versionen konnten momentan nicht geladen werden.' },
+    fr: { navHome:'Accueil',navInstall:'Installer',navPricing:'Tarifs',navContact:'Contact',title:'Nouveautés',lead:'Toutes les mises à jour de NotchIA, de la plus récente à la plus ancienne.',current:'Version actuelle',dlApp:'Télécharger NotchIA',dlThis:'Télécharger cette version',latest:'Dernière version',notesLang:'Les notes de version sont en français.',allGithub:'Toutes les versions sur GitHub',viewGithub:'Voir les versions sur GitHub',fallback:'Impossible de charger les versions pour le moment.' },
+    en: { navHome:'Home',navInstall:'Install',navPricing:'Pricing',navContact:'Contact',title:"What's New",lead:'Every NotchIA update, newest first.',current:'Current version',dlApp:'Download NotchIA',dlThis:'Download this version',latest:'Latest',notesLang:'Release notes are in French.',allGithub:'All releases on GitHub',viewGithub:'View releases on GitHub',fallback:'Could not load releases right now.' },
+    es: { navHome:'Inicio',navInstall:'Instalar',navPricing:'Precios',navContact:'Contacto',title:'Novedades',lead:'Todas las actualizaciones de NotchIA, de la más reciente a la más antigua.',current:'Versión actual',dlApp:'Descargar NotchIA',dlThis:'Descargar esta versión',latest:'Última versión',notesLang:'Las notas de versión están en francés.',allGithub:'Todas las versiones en GitHub',viewGithub:'Ver versiones en GitHub',fallback:'No se pudieron cargar las versiones por ahora.' },
+    de: { navHome:'Start',navInstall:'Installieren',navPricing:'Preise',navContact:'Kontakt',title:'Neuigkeiten',lead:'Alle NotchIA-Updates, neueste zuerst.',current:'Aktuelle Version',dlApp:'NotchIA herunterladen',dlThis:'Diese Version herunterladen',latest:'Neueste Version',notesLang:'Die Versionshinweise sind auf Französisch.',allGithub:'Alle Versionen auf GitHub',viewGithub:'Versionen auf GitHub ansehen',fallback:'Versionen konnten momentan nicht geladen werden.' },
   };
   const LOCALE = { fr:'fr-FR', en:'en-US', es:'es-ES', de:'de-DE' };
   function applyLang(lang){
@@ -300,12 +300,11 @@ body{font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:a
     const fmt=new Intl.DateTimeFormat(LOCALE[lang]||'en-US',{year:'numeric',month:'long',day:'numeric'});
     document.querySelectorAll('time[data-date]').forEach(t=>{const iso=t.getAttribute('data-date');if(iso){const dt=new Date(iso);if(!isNaN(dt))t.textContent=fmt.format(dt);}});
     const sel=document.getElementById('lang-switch');if(sel)sel.value=lang;
-    try{localStorage.setItem('notchia-lang',lang);}catch(e){}
   }
   let lang='fr';
-  try{const s=localStorage.getItem('notchia-lang');if(s)lang=s;else if(navigator.language)lang=navigator.language.slice(0,2);}catch(e){}
+  try{const s=localStorage.getItem('notchia-lang-choice');if(s)lang=s;else if(navigator.language)lang=navigator.language.slice(0,2);}catch(e){}
   applyLang(lang);
-  document.getElementById('lang-switch')?.addEventListener('change',e=>applyLang(e.target.value));
+  document.getElementById('lang-switch')?.addEventListener('change',e=>{try{localStorage.setItem('notchia-lang-choice',e.target.value);}catch(_){}applyLang(e.target.value);});
 </script>
 </body>
 </html>`;
