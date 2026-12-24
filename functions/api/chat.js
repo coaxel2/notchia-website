@@ -47,7 +47,7 @@ function originAllowed(request) {
     const h = new URL(o).hostname;
     return (
       h === "notchia.app" || h === "www.notchia.app" ||
-      h.endsWith(".notchia.pages.dev") || h.endsWith(".pages.dev") ||
+      h === "notchia-website.pages.dev" || h.endsWith(".notchia-website.pages.dev") ||
       h === "localhost" || h === "127.0.0.1"
     );
   } catch {

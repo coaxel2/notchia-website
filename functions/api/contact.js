@@ -68,10 +68,12 @@ export async function onRequestPost(context) {
     return json({ error: "Requête invalide." }, 400);
   }
 
-  const name = (payload?.name || "").trim();
-  const email = (payload?.email || "").trim();
-  const category = (payload?.category || "other").trim();
-  const message = (payload?.message || "").trim();
+  // Un champ non textuel (nombre, objet) faisait planter .trim() : 500 au lieu de 400.
+  const text = (v) => (typeof v === "string" ? v.trim() : "");
+  const name = text(payload?.name).replace(/[\u0000-\u001f\u007f]+/g, " "); // repris dans l'objet du mail
+  const email = text(payload?.email);
+  const category = text(payload?.category) || "other";
+  const message = text(payload?.message);
   const lang = ["fr", "en", "es", "de"].includes(payload?.lang) ? payload.lang : "fr";
 
   if (!name || name.length > MAX_NAME) {
@@ -111,13 +113,6 @@ export async function onRequestPost(context) {
   const ua = request.headers.get("User-Agent") || "unknown";
   // Nettoie la clé Resend (retire un éventuel "❯ " ou espace collé depuis un prompt)
   const resendKey = (() => { const s = String(env.RESEND_API_KEY).trim(); const i = s.indexOf("re_"); return i >= 0 ? s.slice(i) : s; })();
-
-  // Mode test : ?test=1 → renvoie ok sans appeler Resend.
-  // Permet d'isoler les bugs Resend vs bugs function (routing, env, etc.).
-  const url = new URL(request.url);
-  if (url.searchParams.get("test") === "1") {
-    return json({ ok: true, test: true, would_send: { from, to, subject: `[NotchIA · ${category}] ${name}` } });
-  }
 
   // 4. Envoi via Resend avec timeout strict
   const subject = `[NotchIA · ${category}] ${name}`;
