@@ -607,6 +607,16 @@
   .notch::before { left: -14px; transform: scaleX(-1); }
   .notch::after  { right: -14px; }
   .notch.is-large { width: clamp(240px, 70vw, 360px); height: 40px; border-radius: 0 0 24px 24px; }
+  /* très petits écrans : le bouton du menu sortait de l'écran, les longs mots allemands aussi */
+  @media (max-width: 359px) {
+    #nav > div { padding-left: 10px; padding-right: 10px; }
+    #nav picture { flex-shrink: 0; }
+    #nav picture + span { display: none; } /* le logo suffit, le lien garde son aria-label */
+    #nav .btn-grad { padding-left: 10px; padding-right: 10px; }
+    #nav #lang-switch { padding-left: 8px; padding-right: 22px; background-position: right 8px center !important; }
+    h1, h2, .display { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+    .display .grad-text { max-width: 100%; white-space: normal !important; }
+  }
   .notch.is-large::before, .notch.is-large::after { width: 18px; height: 18px; }
   .notch.is-large::before { left: -18px; }
   .notch.is-large::after  { right: -18px; }
