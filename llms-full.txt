@@ -264,7 +264,7 @@ Affichage rotatif périodique de mini-widgets dans l'encoche fermée : musique, 
 Trois formules (modèle freemium) :
 
 **Essentiel · 0 €, gratuit à vie, sans limitation**
-Inclut : médias multi-source (Apple Music, Spotify, YouTube), paroles synchronisées, visualizer, calendrier + Rappels, HUD système (volume, luminosité, clavier), Sneak Peek Engine, détections automatiques (appels, focus mode, capture d'écran), Concentration complet (statistiques quotidiennes + sons), personnalisation visuelle.
+Inclut : médias multi-source (Apple Music, Spotify, YouTube), paroles synchronisées, visualizer, calendrier + Rappels, Digest IA, onglet Jeux (depuis la 2.9.28), HUD système (volume, luminosité, clavier), Sneak Peek Engine, détections automatiques (appels, focus mode, capture d'écran), Concentration complet (statistiques quotidiennes + sons), personnalisation visuelle.
 
 **Pro mensuel · 2,99 €/mois, annulable à tout moment, 1 Mac**
 Tout l'Essentiel, plus les trois modules Pro :
@@ -289,6 +289,7 @@ Paiement Pro disponible (Stripe Checkout, clé de licence livrée par email imm�
 | Détections automatiques | ✓ | ✓ |
 | Concentration complet (statistiques + sons) | ✓ | ✓ |
 | **Digest IA on-device (RSS résumé par Apple Intelligence)** | ✓ | ✓ |
+| Onglet Jeux (parties reconnues et chronométrées) | ✓ | ✓ |
 | Personnalisation visuelle | ✓ | ✓ |
 | **IA en direct (Claude Code, Codex)** | ✗ | ✓ |
 | **Shelf · Convertisseur · Quick Share · QuickLook** | ✗ | ✓ |

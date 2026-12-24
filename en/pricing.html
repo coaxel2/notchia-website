@@ -79,7 +79,7 @@
   .plans-table tbody th { text-align: left; font-weight: 400; color: rgba(237,232,220,.8); }
   .plans-table td { color: rgba(237,232,220,.75); }
   .plans-table td.ok { color: #4ade80; }
-  .plans-table td.no { color: rgba(237,232,220,.35); }
+  .plans-table td.no { color: rgba(237,232,220,.6); }
   .plans-table tbody tr:last-child th, .plans-table tbody tr:last-child td { border-bottom: 0; }
 </style>
 <script type="application/ld+json">{
@@ -215,7 +215,7 @@
      "name": "What is free in NotchIA?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Essential, free forever: multi-source media with lyrics, calendar and reminders, system HUD, Sneak Peek, detections, full Concentration and visual customization. No payment or account required."
+      "text": "Essential, free forever: multi-source media with lyrics, calendar and reminders, AI Digest, Games tab, system HUD, Sneak Peek, detections, full Concentration and visual customization. No payment or account required."
      }
     },
     {
@@ -293,12 +293,12 @@
     <article class="card rounded-2xl p-8 flex flex-col">
       <div class="flex items-baseline gap-2 mb-2">
         <h2 class="font-display text-2xl" data-i18n="monthly.title">Monthly</h2>
-        <span class="text-xs text-cream/50 font-mono uppercase tracking-wider" data-i18n="monthly.tag">flexible</span>
+        <span class="text-xs text-cream/60 font-mono uppercase tracking-wider" data-i18n="monthly.tag">flexible</span>
       </div>
       <p class="text-cream/60 mb-6 text-sm" data-i18n="monthly.sub">Cancel anytime, no commitment.</p>
       <div class="mb-8">
         <span class="font-display text-5xl font-medium">2,99&nbsp;€</span>
-        <span class="text-cream/50 text-sm" data-i18n="monthly.per"> / month</span>
+        <span class="text-cream/60 text-sm" data-i18n="monthly.per"> / month</span>
       </div>
       <ul class="space-y-3 text-sm mb-8 flex-1">
         <li class="flex gap-2"><span class="check">✓</span><span data-i18n="monthly.b1">Live AI · Claude Code and Codex</span></li>
@@ -320,12 +320,12 @@
       </div>
       <div class="flex items-baseline gap-2 mb-2">
         <h2 class="font-display text-2xl" data-i18n-html="lifetime.title"><span class="grad-text">Lifetime</span></h2>
-        <span class="text-xs text-cream/50 font-mono uppercase tracking-wider" data-i18n="lifetime.tag">one-time purchase</span>
+        <span class="text-xs text-cream/60 font-mono uppercase tracking-wider" data-i18n="lifetime.tag">one-time purchase</span>
       </div>
       <p class="text-cream/60 mb-6 text-sm" data-i18n="lifetime.sub">One payment. All future versions included.</p>
       <div class="mb-8">
         <span class="font-display text-5xl font-medium">24,99&nbsp;€</span>
-        <span class="text-cream/50 text-sm" data-i18n="lifetime.per"> one-time</span>
+        <span class="text-cream/60 text-sm" data-i18n="lifetime.per"> one-time</span>
       </div>
       <ul class="space-y-3 text-sm mb-8 flex-1">
         <li class="flex gap-2"><span class="check">✓</span><span data-i18n-html="lifetime.b1"><strong>Everything in Monthly</strong></span></li>
@@ -340,15 +340,16 @@
 
   <!-- Les trois formules, réponse directe + tableau (GEO : citable tel quel) -->
   <section class="max-w-3xl mx-auto mb-16" id="formules">
-    <h2 class="font-display text-2xl text-center mb-4" data-i18n="plans.title">What each plan includes</h2>
-    <p class="text-cream/70 text-sm leading-relaxed mb-6" data-i18n="plans.lead">NotchIA has three plans. Essential is free forever: media, calendar, system HUD, Sneak Peek, Concentration and customization. Pro adds live AI (Claude Code, Codex), file management and clipboard history, for €2.99 a month on 1 Mac or €24.99 once for 2 Macs.</p>
-    <div class="plans-wrap">
+    <h2 id="plans-title" class="font-display text-2xl text-center mb-4" data-i18n="plans.title">What each plan includes</h2>
+    <p class="text-cream/70 text-sm leading-relaxed mb-6" data-i18n="plans.lead">NotchIA has three plans. Essential is free forever: media, calendar, AI Digest, games, system HUD, Sneak Peek, Concentration and customization. Pro adds live AI (Claude Code, Codex), file management and clipboard history, for €2.99 a month on 1 Mac or €24.99 once for 2 Macs.</p>
+    <div class="plans-wrap" tabindex="0" role="region" aria-labelledby="plans-title">
       <table class="plans-table">
         <thead><tr><th scope="col" data-i18n="plans.col.feature">Feature</th><th scope="col" data-i18n="plans.col.free">Essential</th><th scope="col" data-i18n="plans.col.monthly">Pro monthly</th><th scope="col" data-i18n="plans.col.lifetime">Pro lifetime</th></tr></thead>
         <tbody>
           <tr><th scope="row" data-i18n="plans.r.price">Price</th><td data-i18n="plans.r.price.free">€0, forever</td><td data-i18n="plans.r.price.monthly">€2.99 / month</td><td data-i18n="plans.r.price.lifetime">€24.99 once</td></tr>
           <tr><th scope="row" data-i18n="plans.r.macs">Macs covered</th><td data-i18n="plans.r.macs.free">no license</td><td>1</td><td>2</td></tr>
           <tr><th scope="row" data-i18n="plans.r.media">Media, lyrics, calendar, reminders</th><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td></tr>
+          <tr><th scope="row" data-i18n="plans.r.games">AI Digest, Games tab</th><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td></tr>
           <tr><th scope="row" data-i18n="plans.r.hud">System HUD, Sneak Peek, detections</th><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td></tr>
           <tr><th scope="row" data-i18n="plans.r.focus">Full Concentration, customization</th><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td></tr>
           <tr><th scope="row" data-i18n="plans.r.ai">Live AI: Claude Code, Codex, 15 states</th><td class="no">—</td><td class="ok">✓</td><td class="ok">✓</td></tr>
@@ -360,7 +361,7 @@
   </section>
 
   <!-- Status banner (si redirection ?status=cancel ou erreur checkout) -->
-  <div id="status" class="hidden text-center text-sm py-3 px-5 rounded-xl mb-8"></div>
+  <div id="status" role="alert" class="hidden text-center text-sm py-3 px-5 rounded-xl mb-8"></div>
 
   <!-- FAQ légère -->
   <section class="space-y-4 max-w-2xl mx-auto">
@@ -368,7 +369,7 @@
 
     <details class="card rounded-xl px-5 py-4">
       <summary class="cursor-pointer font-medium" data-i18n="faq.q5">What is free in NotchIA?</summary>
-      <p class="text-cream/70 text-sm mt-3" data-i18n="faq.a5">Essential, free forever: multi-source media with lyrics, calendar and reminders, system HUD, Sneak Peek, detections, full Concentration and visual customization. No payment or account required.</p>
+      <p class="text-cream/70 text-sm mt-3" data-i18n="faq.a5">Essential, free forever: multi-source media with lyrics, calendar and reminders, AI Digest, Games tab, system HUD, Sneak Peek, detections, full Concentration and visual customization. No payment or account required.</p>
     </details>
     <details class="card rounded-xl px-5 py-4">
       <summary class="cursor-pointer font-medium" data-i18n="faq.q6">Can I try Pro before buying?</summary>
@@ -395,9 +396,9 @@
     </details>
   </section>
 
-  <p class="text-center text-cream/40 text-xs mt-12" data-i18n-html="footnote">Secure payment via Stripe. See our <a href="/refund" class="underline">refund policy</a>, our <a href="/cgv" class="underline">terms of sale</a> and our <a href="/privacy" class="underline">privacy policy</a>.</p>
+  <p class="text-center text-cream/60 text-xs mt-12" data-i18n-html="footnote">Secure payment via Stripe. See our <a href="/refund" class="underline">refund policy</a>, our <a href="/cgv" class="underline">terms of sale</a> and our <a href="/privacy" class="underline">privacy policy</a>.</p>
 
-  <nav class="mt-14 flex items-center justify-center gap-3 text-xs text-cream/45 font-mono" aria-label="Langues">
+  <nav class="mt-14 flex items-center justify-center gap-3 text-xs text-cream/60 font-mono" aria-label="Langues">
     <a href="/pricing" data-no-lang-rewrite="" class="hover:text-cream">FR</a><span>·</span><a href="/en/pricing" data-no-lang-rewrite="" class="hover:text-cream">EN</a><span>·</span><a href="/es/pricing" data-no-lang-rewrite="" class="hover:text-cream">ES</a><span>·</span><a href="/de/pricing" data-no-lang-rewrite="" class="hover:text-cream">DE</a>
   </nav>
 </main>
@@ -428,7 +429,7 @@
       'faq.q4':"J'ai perdu ma clé de licence. Que faire ?",'faq.a4':'La page <a href="/account" class="underline">/account</a> permet de retrouver une clé depuis l\'email d\'achat.',
       'monthly.b8':"Historique du presse-papiers · jusqu'à 100 entrées",
       'plans.title':"Ce que comprend chaque formule",
-      'plans.lead':"NotchIA a trois formules. L'Essentiel est gratuit à vie : médias, calendrier, HUD système, Sneak Peek, Concentration et personnalisation. Le Pro ajoute l'IA en direct (Claude Code, Codex), la gestion de fichiers et l'historique du presse-papiers, pour 2,99 € par mois sur 1 Mac ou 24,99 € une seule fois pour 2 Mac.",
+      'plans.lead':"NotchIA a trois formules. L'Essentiel est gratuit à vie : médias, calendrier, Digest IA, jeux, HUD système, Sneak Peek, Concentration et personnalisation. Le Pro ajoute l'IA en direct (Claude Code, Codex), la gestion de fichiers et l'historique du presse-papiers, pour 2,99 € par mois sur 1 Mac ou 24,99 € une seule fois pour 2 Mac.",
       'plans.col.feature':"Fonction",
       'plans.col.free':"Essentiel",
       'plans.col.monthly':"Pro mensuel",
@@ -440,13 +441,14 @@
       'plans.r.macs':"Mac couverts",
       'plans.r.macs.free':"sans licence",
       'plans.r.media':"Médias, paroles, calendrier, rappels",
+      'plans.r.games':"Digest IA, onglet Jeux",
       'plans.r.hud':"HUD système, Sneak Peek, détections",
       'plans.r.focus':"Concentration complet, personnalisation",
       'plans.r.ai':"IA en direct : Claude Code, Codex, 15 états",
       'plans.r.files':"Fichiers : Shelf, convertisseur 13 formats, résumé de PDF",
       'plans.r.clip':"Historique du presse-papiers (100 entrées)",
       'faq.q5':"Qu'est-ce qui est gratuit dans NotchIA ?",
-      'faq.a5':"L'Essentiel, gratuit à vie : médias multi-source avec paroles, calendrier et rappels, HUD système, Sneak Peek, détections, Concentration complet et personnalisation visuelle. Aucun paiement ni compte n'est demandé.",
+      'faq.a5':"L'Essentiel, gratuit à vie : médias multi-source avec paroles, calendrier et rappels, Digest IA, onglet Jeux, HUD système, Sneak Peek, détections, Concentration complet et personnalisation visuelle. Aucun paiement ni compte n'est demandé.",
       'footnote':'Paiement sécurisé via Stripe. Voir notre <a href="/refund" class="underline">politique de remboursement</a>, nos <a href="/cgv" class="underline">CGV</a> et notre <a href="/privacy" class="underline">politique de confidentialité</a>.',
     },
     en: {'langhint.msg':'This page is also available in English.','langhint.go':'Read in English','langhint.close':'Close',
@@ -473,7 +475,7 @@
       'faq.q4':'I lost my license key. What now?','faq.a4':'The <a href="/account" class="underline">/account</a> page lets you retrieve a key from the purchase email.',
       'monthly.b8':"Clipboard history · up to 100 entries",
       'plans.title':"What each plan includes",
-      'plans.lead':"NotchIA has three plans. Essential is free forever: media, calendar, system HUD, Sneak Peek, Concentration and customization. Pro adds live AI (Claude Code, Codex), file management and clipboard history, for €2.99 a month on 1 Mac or €24.99 once for 2 Macs.",
+      'plans.lead':"NotchIA has three plans. Essential is free forever: media, calendar, AI Digest, games, system HUD, Sneak Peek, Concentration and customization. Pro adds live AI (Claude Code, Codex), file management and clipboard history, for €2.99 a month on 1 Mac or €24.99 once for 2 Macs.",
       'plans.col.feature':"Feature",
       'plans.col.free':"Essential",
       'plans.col.monthly':"Pro monthly",
@@ -485,13 +487,14 @@
       'plans.r.macs':"Macs covered",
       'plans.r.macs.free':"no license",
       'plans.r.media':"Media, lyrics, calendar, reminders",
+      'plans.r.games':"AI Digest, Games tab",
       'plans.r.hud':"System HUD, Sneak Peek, detections",
       'plans.r.focus':"Full Concentration, customization",
       'plans.r.ai':"Live AI: Claude Code, Codex, 15 states",
       'plans.r.files':"Files: Shelf, 13-format converter, PDF summary",
       'plans.r.clip':"Clipboard history (100 entries)",
       'faq.q5':"What is free in NotchIA?",
-      'faq.a5':"Essential, free forever: multi-source media with lyrics, calendar and reminders, system HUD, Sneak Peek, detections, full Concentration and visual customization. No payment or account required.",
+      'faq.a5':"Essential, free forever: multi-source media with lyrics, calendar and reminders, AI Digest, Games tab, system HUD, Sneak Peek, detections, full Concentration and visual customization. No payment or account required.",
       'footnote':'Secure payment via Stripe. See our <a href="/refund" class="underline">refund policy</a>, our <a href="/cgv" class="underline">terms of sale</a> and our <a href="/privacy" class="underline">privacy policy</a>.',
     },
     es: {'langhint.msg':'Esta página también está disponible en español.','langhint.go':'Leer en español','langhint.close':'Cerrar',
@@ -518,7 +521,7 @@
       'faq.q4':'Perdí mi clave de licencia. ¿Qué hago?','faq.a4':'La página <a href="/account" class="underline">/account</a> permite recuperar una clave desde el email de compra.',
       'monthly.b8':"Historial del portapapeles · hasta 100 entradas",
       'plans.title':"Qué incluye cada plan",
-      'plans.lead':"NotchIA tiene tres planes. Esencial es gratis para siempre: medios, calendario, HUD del sistema, Sneak Peek, Concentration y personalización. Pro añade la IA en directo (Claude Code, Codex), la gestión de archivos y el historial del portapapeles, por 2,99 € al mes en 1 Mac o 24,99 € una sola vez para 2 Mac.",
+      'plans.lead':"NotchIA tiene tres planes. Esencial es gratis para siempre: medios, calendario, Digest IA, juegos, HUD del sistema, Sneak Peek, Concentration y personalización. Pro añade la IA en directo (Claude Code, Codex), la gestión de archivos y el historial del portapapeles, por 2,99 € al mes en 1 Mac o 24,99 € una sola vez para 2 Mac.",
       'plans.col.feature':"Función",
       'plans.col.free':"Esencial",
       'plans.col.monthly':"Pro mensual",
@@ -530,13 +533,14 @@
       'plans.r.macs':"Mac cubiertos",
       'plans.r.macs.free':"sin licencia",
       'plans.r.media':"Medios, letras, calendario, recordatorios",
+      'plans.r.games':"Digest IA, pestaña Juegos",
       'plans.r.hud':"HUD del sistema, Sneak Peek, detecciones",
       'plans.r.focus':"Concentration completo, personalización",
       'plans.r.ai':"IA en directo: Claude Code, Codex, 15 estados",
       'plans.r.files':"Archivos: Shelf, conversor de 13 formatos, resumen de PDF",
       'plans.r.clip':"Historial del portapapeles (100 entradas)",
       'faq.q5':"¿Qué es gratis en NotchIA?",
-      'faq.a5':"Esencial, gratis para siempre: medios multifuente con letras, calendario y recordatorios, HUD del sistema, Sneak Peek, detecciones, Concentration completo y personalización visual. No se pide pago ni cuenta.",
+      'faq.a5':"Esencial, gratis para siempre: medios multifuente con letras, calendario y recordatorios, Digest IA, pestaña Juegos, HUD del sistema, Sneak Peek, detecciones, Concentration completo y personalización visual. No se pide pago ni cuenta.",
       'footnote':'Pago seguro vía Stripe. Ver nuestra <a href="/refund" class="underline">política de reembolso</a>, nuestras <a href="/cgv" class="underline">CGV</a> y nuestra <a href="/privacy" class="underline">política de privacidad</a>.',
     },
     de: {'langhint.msg':'Diese Seite gibt es auch auf Deutsch.','langhint.go':'Auf Deutsch lesen','langhint.close':'Schließen',
@@ -563,7 +567,7 @@
       'faq.q4':'Ich habe meinen Lizenzschlüssel verloren. Was nun?','faq.a4':'Auf der Seite <a href="/account" class="underline">/account</a> kannst du einen Schlüssel über die Kauf-E-Mail wiederfinden.',
       'monthly.b8':"Zwischenablage-Verlauf · bis zu 100 Einträge",
       'plans.title':"Was jeder Plan enthält",
-      'plans.lead':"NotchIA hat drei Pläne. Essential ist dauerhaft kostenlos: Medien, Kalender, System-HUD, Sneak Peek, Concentration und Anpassung. Pro ergänzt Live-KI (Claude Code, Codex), Dateiverwaltung und Zwischenablage-Verlauf, für 2,99 € im Monat auf 1 Mac oder einmalig 24,99 € für 2 Macs.",
+      'plans.lead':"NotchIA hat drei Pläne. Essential ist dauerhaft kostenlos: Medien, Kalender, KI-Digest, Spiele, System-HUD, Sneak Peek, Concentration und Anpassung. Pro ergänzt Live-KI (Claude Code, Codex), Dateiverwaltung und Zwischenablage-Verlauf, für 2,99 € im Monat auf 1 Mac oder einmalig 24,99 € für 2 Macs.",
       'plans.col.feature':"Funktion",
       'plans.col.free':"Essential",
       'plans.col.monthly':"Pro monatlich",
@@ -575,13 +579,14 @@
       'plans.r.macs':"Abgedeckte Macs",
       'plans.r.macs.free':"ohne Lizenz",
       'plans.r.media':"Medien, Songtexte, Kalender, Erinnerungen",
+      'plans.r.games':"KI-Digest, Spiele-Tab",
       'plans.r.hud':"System-HUD, Sneak Peek, Erkennungen",
       'plans.r.focus':"Vollständiger Concentration, Anpassung",
       'plans.r.ai':"Live-KI: Claude Code, Codex, 15 Zustände",
       'plans.r.files':"Dateien: Shelf, 13-Format-Konverter, PDF-Zusammenfassung",
       'plans.r.clip':"Zwischenablage-Verlauf (100 Einträge)",
       'faq.q5':"Was ist an NotchIA kostenlos?",
-      'faq.a5':"Essential, dauerhaft kostenlos: Multi-Source-Medien mit Songtexten, Kalender und Erinnerungen, System-HUD, Sneak Peek, Erkennungen, vollständiger Concentration und visuelle Anpassung. Keine Zahlung, kein Konto nötig.",
+      'faq.a5':"Essential, dauerhaft kostenlos: Multi-Source-Medien mit Songtexten, Kalender und Erinnerungen, KI-Digest, Spiele-Tab, System-HUD, Sneak Peek, Erkennungen, vollständiger Concentration und visuelle Anpassung. Keine Zahlung, kein Konto nötig.",
       'footnote':'Sichere Zahlung über Stripe. Siehe unsere <a href="/refund" class="underline">Rückerstattungs-Richtlinie</a>, unsere <a href="/cgv" class="underline">AGB</a> und unsere <a href="/privacy" class="underline">Datenschutzerklärung</a>.',
     },
   };
@@ -613,6 +618,7 @@
         banner.style.color = "#FFB58A";
         banner.style.border = "1px solid rgba(255,122,45,0.35)";
         banner.classList.remove('hidden');
+        requestAnimationFrame(() => banner.scrollIntoView({ block: 'center' }));
       } else {
         banner.classList.add('hidden');
       }
@@ -692,11 +698,12 @@
         // Erreur côté serveur (Stripe non configuré, etc.)
         const banner = document.getElementById('status');
         if (banner) {
-          banner.textContent = (data.error || dict['cta.error']);
+          banner.textContent = dict['cta.error'];
           banner.style.background = "rgba(255,77,136,0.10)";
           banner.style.color = "#FFB3CC";
           banner.style.border = "1px solid rgba(255,77,136,0.35)";
           banner.classList.remove('hidden');
+          banner.scrollIntoView({ block: 'center' });
         }
       } catch (e) {
         const banner = document.getElementById('status');
@@ -705,6 +712,7 @@
           banner.style.background = "rgba(255,77,136,0.10)";
           banner.style.color = "#FFB3CC";
           banner.classList.remove('hidden');
+          banner.scrollIntoView({ block: 'center' });
         }
       } finally {
         btn.disabled = false;
