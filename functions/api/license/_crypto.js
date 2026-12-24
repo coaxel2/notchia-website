@@ -96,6 +96,11 @@ export async function generateLicenseKey(payload, privateKeyB64) {
   return PREFIX + payloadB64 + "." + sigB64;
 }
 
+/** Charge utile d'une clé que NOUS avons émise (lue en base), sans vérifier sa signature. */
+export function decodeLicensePayload(licenseKey) {
+  return JSON.parse(new TextDecoder().decode(b64urlDecode(licenseKey.slice(PREFIX.length).split(".")[0])));
+}
+
 /**
  * Vérifie une clé de licence.
  *
@@ -141,7 +146,8 @@ export async function verifyLicenseKey(licenseKey, publicKeyB64) {
     );
     if (!ok) return { valid: false, reason: "signature" };
   } catch (e) {
-    return { valid: false, reason: "verify_error:" + (e?.message || "") };
+    console.error("license verify", e?.message);
+    return { valid: false, reason: "verify_error" };
   }
 
   // Vérif expiration
@@ -164,10 +170,11 @@ export async function verifyLicenseKey(licenseKey, publicKeyB64) {
  */
 export async function verifyStripeSignature(payload, sigHeader, secret, toleranceSec = 300) {
   if (!sigHeader || !secret) return false;
-  const parts = Object.fromEntries(sigHeader.split(",").map(p => p.split("=")));
-  const t = parseInt(parts.t, 10);
-  const v1 = parts.v1;
-  if (!t || !v1) return false;
+  const parts = sigHeader.split(",").map(p => p.trim().split("="));
+  const t = parseInt(parts.find(([k]) => k === "t")?.[1], 10);
+  // Plusieurs v1 pendant la rotation du secret : Stripe signe avec les deux.
+  const signatures = parts.filter(([k, v]) => k === "v1" && v).map(([, v]) => v);
+  if (!t || !signatures.length) return false;
   if (Math.abs(Date.now() / 1000 - t) > toleranceSec) return false;
 
   const signedPayload = `${t}.${payload}`;
@@ -183,10 +190,12 @@ export async function verifyStripeSignature(payload, sigHeader, secret, toleranc
   const hex = Array.from(new Uint8Array(sigBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
 
   // Comparison constant-time
-  if (hex.length !== v1.length) return false;
-  let diff = 0;
-  for (let i = 0; i < hex.length; i++) diff |= hex.charCodeAt(i) ^ v1.charCodeAt(i);
-  return diff === 0;
+  return signatures.some((v1) => {
+    if (hex.length !== v1.length) return false;
+    let diff = 0;
+    for (let i = 0; i < hex.length; i++) diff |= hex.charCodeAt(i) ^ v1.charCodeAt(i);
+    return diff === 0;
+  });
 }
 
 /**

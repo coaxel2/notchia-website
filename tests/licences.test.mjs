@@ -1,0 +1,256 @@
+/**
+ * Banc du paiement et des licences : vraies Functions, vraie base SQLite au
+ * schéma du dépôt, faux Stripe et faux Resend. Aucun appel réseau.
+ *   node --test tests/licences.test.mjs
+ */
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
+import { createHmac, generateKeyPairSync } from "node:crypto";
+import { onRequestPost as webhook } from "../functions/api/stripe/webhook.js";
+import { onRequestPost as validate } from "../functions/api/license/validate.js";
+import { onRequestPost as resend } from "../functions/api/license/resend.js";
+import { onRequestPost as checkout } from "../functions/api/stripe/checkout.js";
+import { onRequestPost as portalRequest } from "../functions/api/stripe/portal/request.js";
+import { _resetRate } from "../functions/api/_ratelimit.js";
+
+const schema = readFileSync(new URL("../schema.sql", import.meta.url), "utf8");
+const { privateKey, publicKey } = generateKeyPairSync("ed25519");
+const SECRET = "whsec_factice";
+const DAY = 86400;
+const now = () => Math.floor(Date.now() / 1000);
+
+const latence = () => new Promise((ok) => setTimeout(ok, 1)); // D1 est distant
+
+function d1() {
+  const db = new DatabaseSync(":memory:");
+  db.exec(schema);
+  const stmt = (sql, args = []) => ({
+    bind: (...a) => stmt(sql, a),
+    first: async () => (await latence(), db.prepare(sql).get(...args) ?? null),
+    all: async () => ({ results: db.prepare(sql).all(...args) }),
+    run: async () => (await latence(), { meta: { changes: Number(db.prepare(sql).run(...args).changes) } }),
+  });
+  return { prepare: (sql) => stmt(sql), raw: db };
+}
+
+function bench({ resend = () => 200, stripe = () => ({ data: [] }) } = {}) {
+  _resetRate();
+  const mails = [];
+  const seen = new Set();
+  const calls = [];
+  globalThis.fetch = async (url, init = {}) => {
+    url = String(url);
+    calls.push(url);
+    if (url.startsWith("https://api.resend.com")) {
+      const status = resend(mails.length);
+      if (status !== 200) return new Response("{}", { status });
+      const id = init.headers["Idempotency-Key"];
+      if (id && seen.has(id)) return Response.json({ id: "rejoue" });
+      if (id) seen.add(id);
+      mails.push(JSON.parse(init.body));
+      return Response.json({ id: "m" });
+    }
+    const r = stripe(url);
+    return r instanceof Response ? r : Response.json(r);
+  };
+  const env = {
+    DB: d1(),
+    STRIPE_WEBHOOK_SECRET: SECRET,
+    STRIPE_SECRET_KEY: "sk_factice",
+    STRIPE_PRICE_MONTHLY: "price_m",
+    STRIPE_PRICE_LIFETIME: "price_l",
+    PORTAL_TOKEN_SECRET: "0".repeat(64),
+    RESEND_API_KEY: "re_factice",
+    LICENSE_PRIVATE_KEY: privateKey.export({ type: "pkcs8", format: "der" }).toString("base64"),
+    LICENSE_PUBLIC_KEY: publicKey.export({ type: "spki", format: "der" }).toString("base64"),
+  };
+  const pending = [];
+  const ctx = (request) => ({ request, env, waitUntil: (p) => pending.push(p) });
+  const post = async (fn, body, headers = {}) => {
+    const raw = typeof body === "string" ? body : JSON.stringify(body);
+    const res = await fn(ctx(new Request("https://notchia.app/x", { method: "POST", body: raw, headers })));
+    return { status: res.status, body: await res.json().catch(() => null) };
+  };
+  const event = (type, object, id = "evt_" + type, sign = signature) => {
+    const raw = JSON.stringify({ id, type, data: { object } });
+    return post(webhook, raw, { "Stripe-Signature": sign(raw) });
+  };
+  const row = () => env.DB.raw.prepare("SELECT * FROM licenses").get();
+  const flush = () => Promise.all(pending.splice(0));
+  return { env, mails, calls, post, event, row, flush, ctx };
+}
+const hmac = (t, raw, s = SECRET) => createHmac("sha256", s).update(`${t}.${raw}`).digest("hex");
+const signature = (raw) => `t=${now()},v1=${hmac(now(), raw)}`;
+const session = (plan, extra = {}) => ({
+  id: "cs_1", created: now(), payment_status: "paid", metadata: { plan, lang: "fr" },
+  customer_details: { email: "Client@example.invalid" }, customer: "cus_1",
+  subscription: plan === "monthly" ? "sub_1" : null, ...extra,
+});
+const keyIn = (mail) => mail.html.match(/nia_live_[\w-]+\.[\w-]+/)[0];
+const payloadOf = (key) => JSON.parse(Buffer.from(key.slice(9).split(".")[0], "base64url"));
+
+test("achat à vie : une licence, un email, clé valide", async () => {
+  const b = bench();
+  assert.equal((await b.event("checkout.session.completed", session("lifetime"))).status, 200);
+  assert.equal(b.mails.length, 1);
+  const r = await b.post(validate, { key: keyIn(b.mails[0]), device_id: "mac-1" });
+  assert.equal(r.body.valid, true);
+});
+
+test("signature : fausse, périmée, puis double pendant une rotation de secret", async () => {
+  const b = bench();
+  const s = session("lifetime");
+  assert.equal((await b.event("checkout.session.completed", s, "e1", (r) => `t=${now()},v1=${hmac(now(), r, "autre")}`)).status, 400);
+  assert.equal((await b.event("checkout.session.completed", s, "e1", (r) => `t=${now() - 900},v1=${hmac(now() - 900, r)}`)).status, 400);
+  assert.equal(b.row(), undefined);
+  const deux = (r) => `t=${now()},v1=${hmac(now(), r)},v1=${hmac(now(), r, "nouveau")}`;
+  assert.equal((await b.event("checkout.session.completed", s, "e1", deux)).status, 200);
+});
+
+test("rejeu du même événement : ni doublon ni second email", async () => {
+  const b = bench();
+  await b.event("checkout.session.completed", session("lifetime"));
+  await b.event("checkout.session.completed", session("lifetime"));
+  await b.event("checkout.session.completed", session("lifetime"), "evt_autre");
+  assert.equal(b.env.DB.raw.prepare("SELECT count(*) n FROM licenses").get().n, 1);
+  assert.equal(b.mails.length, 1);
+});
+
+test("email en panne : Stripe réessaie et la clé finit par partir", async () => {
+  let panne = true;
+  const b = bench({ resend: () => (panne ? 500 : 200) });
+  assert.equal((await b.event("checkout.session.completed", session("lifetime"))).status, 500);
+  panne = false;
+  assert.equal((await b.event("checkout.session.completed", session("lifetime"))).status, 200);
+  assert.equal(b.mails.length, 1);
+});
+
+test("paiement différé : pas de licence avant l'encaissement", async () => {
+  const b = bench();
+  await b.event("checkout.session.completed", session("lifetime", { payment_status: "unpaid" }));
+  assert.equal(b.row(), undefined);
+  await b.event("checkout.session.async_payment_succeeded", session("lifetime"));
+  assert.equal(b.mails.length, 1);
+});
+
+test("échec de prélèvement : l'événement passe et la licence reste active", async () => {
+  const b = bench();
+  await b.event("checkout.session.completed", session("monthly"));
+  assert.equal((await b.event("invoice.payment_failed", { subscription: "sub_1" })).status, 200);
+  assert.equal((await b.post(validate, { key: keyIn(b.mails[0]), device_id: "m" })).body.valid, true);
+});
+
+for (const [nom, lien] of [
+  ["ancienne API", { subscription: "sub_1" }],
+  ["API basil", { parent: { subscription_details: { subscription: "sub_1", metadata: { lang: "de" } } } }],
+]) {
+  test(`renouvellement (${nom}) : nouvelle clé utilisable, même licence, même Mac`, async () => {
+    const b = bench();
+    const debut = now() - 32 * DAY;
+    await b.event("checkout.session.completed", session("monthly", { created: debut }));
+    const fin = now() + 28 * DAY;
+    await b.event("invoice.payment_succeeded", {
+      id: "in_2", billing_reason: "subscription_cycle", ...lien, lines: { data: [{ period: { end: fin } }] },
+    });
+    assert.equal(b.mails.length, 2, "la nouvelle clé doit partir par email");
+    const k2 = keyIn(b.mails[1]);
+    assert.ok(payloadOf(k2).exp >= fin);
+    assert.equal(payloadOf(k2).jti, payloadOf(keyIn(b.mails[0])).jti);
+    const r = await b.post(validate, { key: k2, device_id: "mac-1" });
+    assert.equal(r.body.valid, true);
+    assert.equal((await b.post(validate, { key: k2, device_id: "mac-2" })).body.reason, "device_limit");
+    await b.event("customer.subscription.deleted", { id: "sub_1" });
+    assert.equal((await b.post(validate, { key: k2 })).body.reason, "status_cancelled");
+  });
+}
+
+test("facture livrée en retard : ne réactive pas une licence résiliée", async () => {
+  const b = bench();
+  await b.event("checkout.session.completed", session("monthly"));
+  await b.event("customer.subscription.deleted", { id: "sub_1" });
+  await b.event("invoice.payment_succeeded", { id: "in_1", subscription: "sub_1", billing_reason: "subscription_cycle" });
+  assert.equal(b.row().status, "cancelled");
+  assert.equal(b.mails.length, 1);
+});
+
+const refund = { id: "ch_1", amount: 2499, amount_refunded: 2499, refunded: true, payment_intent: "pi_1" };
+test("remboursement : total révoque, partiel non, panne de Stripe réessayée", async () => {
+  let panne = true;
+  const b = bench({ stripe: () => (panne ? new Response("{}", { status: 503 }) : { data: [{ id: "cs_1" }] }) });
+  await b.event("checkout.session.completed", session("lifetime"));
+  assert.equal((await b.event("charge.refunded", { ...refund, refunded: false, amount_refunded: 500 }, "e0")).status, 200);
+  assert.equal(b.row().status, "active");
+  assert.equal((await b.event("charge.refunded", refund)).status, 500);
+  panne = false;
+  assert.equal((await b.event("charge.refunded", refund)).status, 200);
+  assert.equal((await b.post(validate, { key: keyIn(b.mails[0]) })).body.reason, "status_refunded");
+});
+
+test("litige perdu : la licence est révoquée ; gagné : non", async () => {
+  const b = bench({ stripe: () => ({ data: [{ id: "cs_1" }] }) });
+  await b.event("checkout.session.completed", session("lifetime"));
+  await b.event("charge.dispute.closed", { id: "dp_1", status: "won", payment_intent: "pi_1" }, "e1");
+  assert.equal(b.row().status, "active");
+  await b.event("charge.dispute.closed", { id: "dp_1", status: "lost", payment_intent: "pi_1" }, "e2");
+  assert.equal(b.row().status, "refunded");
+});
+
+test("quota de Mac tenu même avec des activations simultanées", async () => {
+  const b = bench();
+  await b.event("checkout.session.completed", session("lifetime"));
+  const key = keyIn(b.mails[0]);
+  const rs = await Promise.all(["a", "b", "c", "d"].map((device_id) => b.post(validate, { key, device_id })));
+  assert.equal(rs.filter((r) => r.body.valid).length, 2);
+  assert.equal(JSON.parse(b.row().activation_log).length, 2);
+});
+
+test("entrées mal typées : 400, jamais une exception", async () => {
+  const b = bench();
+  for (const [fn, body] of [[validate, { key: 5 }], [checkout, { plan: 5 }], [portalRequest, { email: {} }], [validate, "null"]]) {
+    assert.equal((await b.post(fn, body)).status, 400);
+  }
+});
+
+test("checkout : le détail d'une erreur Stripe ne sort pas", async () => {
+  const b = bench({ stripe: () => Response.json({ error: { message: "Invalid API Key provided: sk_li***" } }, { status: 401 }) });
+  const r = await b.post(checkout, { plan: "monthly" });
+  assert.equal(r.status, 502);
+  assert.doesNotMatch(r.body.error, /API Key/);
+});
+
+test("portail : limité par adresse, réponse sans attendre Stripe", async () => {
+  const b = bench({ stripe: () => ({ data: [{ id: "cus_1" }] }) });
+  const statuts = [];
+  for (let i = 0; i < 12; i++) statuts.push((await b.post(portalRequest, { email: "victime@example.invalid" }, { "CF-Connecting-IP": "192.0.2." + i })).status);
+  await b.flush();
+  assert.ok(b.mails.length <= 3, `${b.mails.length} emails envoyés à la même personne`);
+  assert.equal(statuts.at(-1), 429);
+  let debloque;
+  const lent = bench({ stripe: () => ({ data: [] }) });
+  const f = globalThis.fetch;
+  globalThis.fetch = (...a) => new Promise((ok) => { debloque = () => ok(f(...a)); });
+  const course = await Promise.race([lent.post(portalRequest, { email: "x@example.invalid" }), new Promise((ok) => setTimeout(ok, 300, "attend"))]);
+  debloque?.();
+  assert.notEqual(course, "attend", "le temps de réponse trahit l'existence du compte");
+});
+
+test("clé perdue : renvoyée à l'adresse d'achat, renouvelée, sans révéler les comptes", async () => {
+  const b = bench();
+  await b.event("checkout.session.completed", session("monthly", { created: now() - 20 * DAY }));
+  await b.event("invoice.payment_succeeded", { id: "in_1", subscription: "sub_1", billing_reason: "subscription_create", lines: { data: [{ period: { end: now() + 40 * DAY } }] } });
+  const connu = await b.post(resend, { email: "client@example.invalid", lang: "de" });
+  const inconnu = await b.post(resend, { email: "personne@example.invalid" });
+  assert.deepEqual(connu, inconnu);
+  await b.flush();
+  assert.equal(b.mails.length, 2);
+  assert.deepEqual(b.mails[1].to, ["Client@example.invalid"]);
+  assert.equal((await b.post(validate, { key: keyIn(b.mails[1]) })).body.valid, true);
+  assert.ok(payloadOf(keyIn(b.mails[1])).exp > now() + 39 * DAY);
+  await b.event("customer.subscription.deleted", { id: "sub_1" });
+  await b.post(resend, { email: "client@example.invalid" });
+  await b.flush();
+  assert.equal(b.mails.length, 2, "rien pour une licence résiliée");
+  assert.equal((await b.post(resend, { email: "client@example.invalid" })).status, 429);
+});

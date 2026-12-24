@@ -20,6 +20,13 @@
  */
 
 import { signPortalToken } from "../_portal-token.js";
+import { checkRateD1, HOUR, DAY } from "../../_ratelimit.js";
+import { shortHash } from "../../license/_crypto.js";
+
+// Sans limite, n'importe qui pouvait inonder la boîte d'un client et vider le
+// quota Resend (100 mails/jour) dont dépend aussi la livraison des clés.
+const IP_LIMITS = [{ ms: HOUR, max: 5 }, { ms: DAY, max: 15 }];
+const EMAIL_LIMITS = [{ ms: HOUR, max: 3 }, { ms: DAY, max: 6 }];
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "https://notchia.app",
@@ -49,7 +56,7 @@ export const onRequestPut = methodNotAllowed;
 export const onRequestDelete = methodNotAllowed;
 export const onRequestPatch = methodNotAllowed;
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   // On répond toujours { ok: true } côté client pour éviter
   // l'énumération d'emails. On ne signale que les vraies erreurs de
   // config service (503) — pas liées à l'existence d'un compte.
@@ -65,7 +72,7 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "JSON invalide." }, 400);
   }
 
-  const email = (payload?.email || "").trim().toLowerCase();
+  const email = typeof payload?.email === "string" ? payload.email.trim().toLowerCase() : "";
   if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return json({ error: "Email invalide." }, 400);
   }
@@ -74,6 +81,19 @@ export async function onRequestPost({ request, env }) {
   let lang = (payload?.lang || "").toString().toLowerCase();
   if (!allowedLangs.includes(lang)) lang = "fr";
 
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  let rate = await checkRateD1(env.DB, "portal-ip", ip, IP_LIMITS);
+  if (!rate.limited) rate = await checkRateD1(env.DB, "portal-email", await shortHash(email), EMAIL_LIMITS);
+  if (rate.limited) return json({ error: "Trop de demandes.", retryAfter: rate.retryAfter }, 429);
+
+  // Après la réponse : attendre Stripe puis l'envoi rendait la réponse plus
+  // lente quand le compte existait, ce qui le révélait.
+  waitUntil(sendLink(env, email, lang));
+  return json({ ok: true });
+}
+
+async function sendLink(env, email, lang) {
+  const allowedLangs = ["fr", "en", "es", "de"];
   // Lookup Stripe Customer par email. On NE révèle JAMAIS le résultat.
   let customerId = null;
   try {
@@ -113,9 +133,6 @@ export async function onRequestPost({ request, env }) {
       console.error("portal/request: sign/send failed", e?.message);
     }
   }
-
-  // Réponse générique systématique.
-  return json({ ok: true });
 }
 
 // ────────────────────────────────────────────────────────────────────────
@@ -158,7 +175,7 @@ const BODY_TEXTS = {
 
 function plainTextBody(link, lang) {
   const t = BODY_TEXTS[lang] || BODY_TEXTS.en;
-  return `${t.intro}\n\n${link}\n\n${t.expires}\n\n${t.ignore}\n\n— NotchIA`;
+  return `${t.intro}\n\n${link}\n\n${t.expires}\n\n${t.ignore}\n\nNotchIA`;
 }
 
 function htmlBody(link, lang) {

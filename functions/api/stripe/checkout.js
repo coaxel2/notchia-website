@@ -12,7 +12,10 @@
  *   STRIPE_PRICE_LIFETIME = price_xxx (Pro à vie 24,99 € one-time)
  */
 
+import { checkRateD1, MINUTE, HOUR } from "../_ratelimit.js";
+
 const ALLOWED_PLANS = ["monthly", "lifetime"];
+const LIMITS = [{ ms: MINUTE, max: 8 }, { ms: HOUR, max: 40 }];
 
 function corsHeaders() {
   return {
@@ -46,17 +49,21 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Requête invalide." }, 400);
   }
 
-  const plan = (payload?.plan || "").trim();
-  const email = (payload?.email || "").trim();
+  const plan = typeof payload?.plan === "string" ? payload.plan.trim() : "";
+  const email = typeof payload?.email === "string" ? payload.email.trim() : "";
   const lang = ["fr", "en", "es", "de"].includes(payload?.lang) ? payload.lang : "fr";
 
   if (!ALLOWED_PLANS.includes(plan)) {
     return json({ error: "Plan invalide. Attendu : 'monthly' ou 'lifetime'." }, 400);
   }
 
+  const rate = await checkRateD1(env.DB, "checkout", request.headers.get("CF-Connecting-IP") || "unknown", LIMITS);
+  if (rate.limited) return json({ error: "Trop de tentatives.", retryAfter: rate.retryAfter }, 429);
+
   const priceId = plan === "monthly" ? env.STRIPE_PRICE_MONTHLY : env.STRIPE_PRICE_LIFETIME;
   if (!priceId) {
-    return json({ error: `Price ID manquant pour le plan ${plan}.` }, 503);
+    console.error("checkout: price id manquant", plan);
+    return json({ error: "Stripe non configuré côté serveur." }, 503);
   }
 
   const origin = new URL(request.url).origin;
@@ -120,7 +127,7 @@ export async function onRequestPost({ request, env }) {
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       console.log("Stripe checkout error", res.status, JSON.stringify(data).slice(0, 500));
-      return json({ error: data?.error?.message || "Stripe a refusé la session." }, 502);
+      return json({ error: "Stripe a refusé la session." }, 502);
     }
     return json({ url: data.url, id: data.id });
   } catch (e) {
