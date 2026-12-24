@@ -13,6 +13,7 @@ import { onRequestPost as validate } from "../functions/api/license/validate.js"
 import { onRequestPost as resend } from "../functions/api/license/resend.js";
 import { onRequestPost as checkout } from "../functions/api/stripe/checkout.js";
 import { onRequestPost as portalRequest } from "../functions/api/stripe/portal/request.js";
+import { generateLicenseKey } from "../functions/api/license/_crypto.js";
 import { _resetRate } from "../functions/api/_ratelimit.js";
 
 const schema = readFileSync(new URL("../schema.sql", import.meta.url), "utf8");
@@ -253,4 +254,61 @@ test("clé perdue : renvoyée à l'adresse d'achat, renouvelée, sans révéler 
   await b.flush();
   assert.equal(b.mails.length, 2, "rien pour une licence résiliée");
   assert.equal((await b.post(resend, { email: "client@example.invalid" })).status, 429);
+});
+
+/** Abonné dont la première clé est périmée depuis plusieurs jours. */
+async function abonnePerime() {
+  const b = bench();
+  await b.event("checkout.session.completed", session("monthly", { created: now() - 40 * DAY }));
+  const key = keyIn(b.mails[0]);
+  assert.ok(payloadOf(key).exp < now());
+  const renouveler = () => b.event("invoice.payment_succeeded", {
+    id: "in_2", subscription: "sub_1", billing_reason: "subscription_cycle", lines: { data: [{ period: { end: now() + 20 * DAY } }] },
+  });
+  return { b, key, renouveler, valider: async (k = key, device_id = "mac-1") => (await b.post(validate, { key: k, device_id })).body };
+}
+
+test("clé d'origine périmée, abonnement renouvelé : acceptée, échéance en secondes, quota tenu", async () => {
+  const { valider, renouveler, b } = await abonnePerime();
+  await renouveler();
+  const r = await valider();
+  assert.equal(r.valid, true);
+  assert.equal(r.expires_at, b.row().expires_at);
+  assert.ok(Number.isInteger(r.expires_at) && r.expires_at > now() + 19 * DAY && r.expires_at < now() + 30 * DAY);
+  assert.equal((await valider(undefined, "mac-2")).reason, "device_limit");
+});
+
+test("clé d'origine périmée, non renouvelée : refusée, sans consommer de Mac", async () => {
+  const { valider, b } = await abonnePerime();
+  assert.deepEqual([(await valider()).valid, (await valider()).reason], [false, "expired"]);
+  assert.equal(b.row().active_devices, 0);
+  b.env.DB.raw.exec("UPDATE licenses SET expires_at = NULL");
+  assert.equal((await valider()).reason, "expired");
+  b.env.DB.raw.exec("DELETE FROM licenses");
+  assert.equal((await valider()).reason, "expired");
+});
+
+test("clé d'origine périmée, renouvelée puis résiliée ou remboursée : refusée", async () => {
+  for (const statut of ["cancelled", "refunded"]) {
+    const { valider, renouveler, b } = await abonnePerime();
+    await renouveler();
+    b.env.DB.raw.exec(`UPDATE licenses SET status = '${statut}'`);
+    assert.deepEqual([(await valider()).valid, (await valider()).reason], [false, `status_${statut}`]);
+  }
+});
+
+test("clé périmée falsifiée : refusée même si l'abonnement est renouvelé", async () => {
+  const { valider, renouveler, key } = await abonnePerime();
+  await renouveler();
+  const [, sig] = key.split(".");
+  const faux = "nia_live_" + Buffer.from(JSON.stringify({ ...payloadOf(key), max: 9 })).toString("base64url") + "." + sig;
+  for (const k of [faux, key.slice(0, -6) + (key.endsWith("AAAAAA") ? "BBBBBB" : "AAAAAA")]) {
+    assert.deepEqual([(await valider(k)).valid, (await valider(k)).reason], [false, "signature"]);
+  }
+});
+
+test("clé à vie portant une échéance dépassée : toujours refusée", async () => {
+  const b = bench();
+  const key = await generateLicenseKey({ sub: "a@example.invalid", plan: "lifetime", iat: 1, jti: "x", max: 2, exp: 2 }, b.env.LICENSE_PRIVATE_KEY);
+  assert.equal((await b.post(validate, { key })).body.reason, "expired");
 });

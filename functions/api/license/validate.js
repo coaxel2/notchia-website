@@ -52,7 +52,10 @@ export async function onRequestPost({ request, env }) {
 
   // 1. Vérif signature Ed25519
   const sigCheck = await verifyLicenseKey(key, env.LICENSE_PUBLIC_KEY);
-  if (!sigCheck.valid) {
+  // Une clé mensuelle garde sa première échéance après un renouvellement : si
+  // elle est authentique et seulement périmée, c'est la base qui décide.
+  const keyExpired = sigCheck.reason === "expired" && sigCheck.payload?.plan === "monthly";
+  if (!sigCheck.valid && !keyExpired) {
     return json({ valid: false, reason: sigCheck.reason });
   }
 
@@ -60,6 +63,7 @@ export async function onRequestPost({ request, env }) {
   let row = await findLicense(env.DB, key, sigCheck.payload);
 
   if (!row) {
+    if (keyExpired) return json({ valid: false, reason: "expired" });
     return json({ valid: false, reason: "not_found" }, 404);
   }
   // 'past_due' reste valide tant que expires_at n'est pas dépassé : c'est le
@@ -69,7 +73,8 @@ export async function onRequestPost({ request, env }) {
   if (row.status !== "active" && row.status !== "past_due") {
     return json({ valid: false, reason: `status_${row.status}`, status: row.status });
   }
-  if (row.expires_at && Math.floor(Date.now() / 1000) > row.expires_at) {
+  // Sans échéance en base, rien ne prouve qu'une clé périmée a été renouvelée.
+  if (row.expires_at ? Math.floor(Date.now() / 1000) > row.expires_at : keyExpired) {
     return json({ valid: false, reason: "expired", expires_at: row.expires_at });
   }
 
