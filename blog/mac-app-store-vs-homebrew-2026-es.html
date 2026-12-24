@@ -213,7 +213,7 @@
     <img src="../logo.png" alt="NotchIA" class="h-8 w-8" />
     <span class="font-display text-xl">NotchIA</span>
   </a>
-  <nav class="flex items-center gap-6 text-sm text-cream/70">
+  <nav class="flex flex-wrap justify-end items-center gap-3 sm:gap-6 text-sm text-cream/70">
     <a href="/es/" class="hover:text-cream">Inicio</a>
     <a href="/es/features" class="hover:text-cream">Funciones</a>
     <a href="/es/pricing" class="hover:text-cream">Precios</a>
@@ -302,7 +302,7 @@
 
   <h2 id="comparativa">Tabla comparativa <span class="grad-text">en 10 criterios</span></h2>
 
-  <table>
+  <div class="overflow-x-auto" tabindex="0"><table>
     <thead>
       <tr>
         <th>Criterio</th>
@@ -322,7 +322,7 @@
       <tr><td><strong>Desinstalación</strong></td><td>Arrastrar a Papelera, limpio</td><td><code class="font-mono text-xs">brew uninstall --zap</code></td></tr>
       <tr><td><strong>Público objetivo</strong></td><td>Gran público, principiantes</td><td>Power users, devs, sysadmins</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h2 id="cuando-mas">Cuándo elegir <span class="grad-text">el Mac App Store</span></h2>
 
@@ -380,16 +380,16 @@
 
   <p>Un solo comando para pegar en Terminal:</p>
 
-  <pre class="cmd">/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</pre>
+  <pre tabindex="0" class="cmd">/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</pre>
 
   <p>El script descarga Homebrew, instala las Command Line Tools de Xcode si es necesario, y configura el PATH. Duración: 2 a 5 minutos según la conexión. No requiere reinicio. Verificación:</p>
 
-  <pre class="cmd">brew --version
+  <pre tabindex="0" class="cmd">brew --version
 # Homebrew 4.x.x</pre>
 
   <p>Primer uso, por ejemplo instalar NotchIA:</p>
 
-  <pre class="cmd">brew install --cask coaxel2/notchia/notchia</pre>
+  <pre tabindex="0" class="cmd">brew install --cask coaxel2/notchia/notchia</pre>
 
   <p>Para comparar o elegir otro método de instalación, consulta <a href="/install">los métodos de instalación de NotchIA</a>.</p>
 
