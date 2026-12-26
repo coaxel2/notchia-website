@@ -62,7 +62,10 @@ export async function onRequestPost({ request, env }) {
   const existing = await env.DB
     .prepare("SELECT id, processed FROM webhook_events WHERE id = ?")
     .bind(event.id).first();
-  if (existing && existing.processed === 1) {
+  // Sauf une facture payée : la traiter deux fois ne change rien, et c'est ainsi
+  // qu'on rattrape, en la renvoyant depuis Stripe, celles que l'ancien code a
+  // acquittées sans prolonger l'abonnement.
+  if (existing && existing.processed === 1 && event.type !== "invoice.payment_succeeded") {
     return json({ ok: true, duplicate: true });
   }
   await env.DB

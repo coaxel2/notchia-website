@@ -23,6 +23,7 @@
 
 import { verifyLicenseKey } from "./_crypto.js";
 import { findLicense } from "./_licences.js";
+import { activeDevices, isBarred, readLog, reread, saveLog } from "./_appareils.js";
 
 function corsHeaders() {
   return {
@@ -81,29 +82,37 @@ export async function onRequestPost({ request, env }) {
   // 3. Gestion des devices : si device_id fourni et inconnu, on l'enregistre.
   // L'écriture ne passe que si la ligne n'a pas bougé depuis la lecture : deux
   // Mac activés au même instant ne peuvent pas dépasser le quota.
-  let activeDevices = row.active_devices;
   for (let essai = 0; deviceId; essai++) {
-    let log = [];
-    try { log = JSON.parse(row.activation_log || "[]"); } catch {}
-    activeDevices = row.active_devices;
-    if (log.some(e => e.device_id === deviceId)) break;
-    if (activeDevices >= row.max_devices) {
+    const now = Math.floor(Date.now() / 1000);
+    const log = readLog(row);
+    const entry = log.find(e => e.device_id === deviceId);
+    if (entry && !entry.removed_at) {
+      // « Vu le » aide le client à reconnaître ses Mac. Une fois par jour suffit,
+      // et perdre une course n'a pas d'importance.
+      if (now - (entry.last_seen || 0) > 86400) {
+        entry.last_seen = now;
+        await saveLog(env.DB, row, log, now);
+      }
+      break;
+    }
+    // Mac retiré par le titulaire (voir _appareils.js), ou quota plein.
+    const active = activeDevices(log).length;
+    if (isBarred(entry, now) || active >= row.max_devices) {
       return json({
         valid: false,
         reason: "device_limit",
-        active_devices: activeDevices,
+        active_devices: active,
         max_devices: row.max_devices,
       });
     }
     if (essai === 5) return json({ valid: false, reason: "busy" }, 503);
-    const now = Math.floor(Date.now() / 1000);
-    log.push({ device_id: deviceId, first_seen: now });
-    const res = await env.DB
-      .prepare("UPDATE licenses SET active_devices = active_devices + 1, activation_log = ?, updated_at = ? WHERE key = ? AND active_devices = ?")
-      .bind(JSON.stringify(log.slice(-5)), now, row.key, activeDevices)
-      .run();
-    if (res.meta.changes === 1) { activeDevices += 1; break; }
-    row = await env.DB.prepare("SELECT * FROM licenses WHERE key = ?").bind(row.key).first();
+    const others = log.filter(e => e !== entry);
+    const added = [...others, { device_id: deviceId, first_seen: now, last_seen: now }];
+    if (await saveLog(env.DB, row, added, now)) {
+      row = { ...row, activation_log: JSON.stringify(added) };
+      break;
+    }
+    row = await reread(env.DB, row);
   }
 
   return json({
@@ -111,7 +120,7 @@ export async function onRequestPost({ request, env }) {
     email: row.email,
     plan: row.plan,
     status: row.status,
-    active_devices: activeDevices,
+    active_devices: activeDevices(readLog(row)).length,
     max_devices: row.max_devices,
     expires_at: row.expires_at || null,
   });

@@ -11,6 +11,10 @@ import { createHmac, generateKeyPairSync } from "node:crypto";
 import { onRequestPost as webhook } from "../functions/api/stripe/webhook.js";
 import { onRequestPost as validate } from "../functions/api/license/validate.js";
 import { onRequestPost as resend } from "../functions/api/license/resend.js";
+import { onRequestPost as macs } from "../functions/api/license/devices.js";
+import { onRequestPost as macsRequest } from "../functions/api/license/devices/request.js";
+import { onRequestGet as portalOpen } from "../functions/api/stripe/portal.js";
+import { signPortalToken, signToken } from "../functions/api/stripe/_portal-token.js";
 import { onRequestPost as checkout } from "../functions/api/stripe/checkout.js";
 import { onRequestPost as portalRequest } from "../functions/api/stripe/portal/request.js";
 import { generateLicenseKey } from "../functions/api/license/_crypto.js";
@@ -139,13 +143,13 @@ test("paiement différé : pas de licence avant l'encaissement", async () => {
 test("échec de prélèvement : l'événement passe et la licence reste active", async () => {
   const b = bench();
   await b.event("checkout.session.completed", session("monthly"));
-  assert.equal((await b.event("invoice.payment_failed", { subscription: "sub_1" })).status, 200);
+  assert.equal((await b.event("invoice.payment_failed", { parent: { type: "subscription_details", subscription_details: { subscription: "sub_1", metadata: { lang: "fr" } } } })).status, 200);
   assert.equal((await b.post(validate, { key: keyIn(b.mails[0]), device_id: "m" })).body.valid, true);
 });
 
 for (const [nom, lien] of [
   ["ancienne API", { subscription: "sub_1" }],
-  ["API basil", { parent: { subscription_details: { subscription: "sub_1", metadata: { lang: "de" } } } }],
+  ["API 2026-03-25.dahlia, celle du webhook", { parent: { type: "subscription_details", subscription_details: { subscription: "sub_1", metadata: { lang: "de" } } } }],
 ]) {
   test(`renouvellement (${nom}) : nouvelle clé utilisable, même licence, même Mac`, async () => {
     const b = bench();
@@ -171,7 +175,7 @@ test("facture livrée en retard : ne réactive pas une licence résiliée", asyn
   const b = bench();
   await b.event("checkout.session.completed", session("monthly"));
   await b.event("customer.subscription.deleted", { id: "sub_1" });
-  await b.event("invoice.payment_succeeded", { id: "in_1", subscription: "sub_1", billing_reason: "subscription_cycle" });
+  await b.event("invoice.payment_succeeded", { id: "in_1", parent: { type: "subscription_details", subscription_details: { subscription: "sub_1", metadata: { lang: "fr" } } }, billing_reason: "subscription_cycle" });
   assert.equal(b.row().status, "cancelled");
   assert.equal(b.mails.length, 1);
 });
@@ -240,7 +244,7 @@ test("portail : limité par adresse, réponse sans attendre Stripe", async () =>
 test("clé perdue : renvoyée à l'adresse d'achat, renouvelée, sans révéler les comptes", async () => {
   const b = bench();
   await b.event("checkout.session.completed", session("monthly", { created: now() - 20 * DAY }));
-  await b.event("invoice.payment_succeeded", { id: "in_1", subscription: "sub_1", billing_reason: "subscription_create", lines: { data: [{ period: { end: now() + 40 * DAY } }] } });
+  await b.event("invoice.payment_succeeded", { id: "in_1", parent: { type: "subscription_details", subscription_details: { subscription: "sub_1", metadata: { lang: "fr" } } }, billing_reason: "subscription_create", lines: { data: [{ period: { end: now() + 40 * DAY } }] } });
   const connu = await b.post(resend, { email: "client@example.invalid", lang: "de" });
   const inconnu = await b.post(resend, { email: "personne@example.invalid" });
   assert.deepEqual(connu, inconnu);
@@ -253,6 +257,7 @@ test("clé perdue : renvoyée à l'adresse d'achat, renouvelée, sans révéler 
   await b.post(resend, { email: "client@example.invalid" });
   await b.flush();
   assert.equal(b.mails.length, 2, "rien pour une licence résiliée");
+  await b.post(resend, { email: "client@example.invalid" });
   assert.equal((await b.post(resend, { email: "client@example.invalid" })).status, 429);
 });
 
@@ -263,7 +268,7 @@ async function abonnePerime() {
   const key = keyIn(b.mails[0]);
   assert.ok(payloadOf(key).exp < now());
   const renouveler = () => b.event("invoice.payment_succeeded", {
-    id: "in_2", subscription: "sub_1", billing_reason: "subscription_cycle", lines: { data: [{ period: { end: now() + 20 * DAY } }] },
+    id: "in_2", parent: { type: "subscription_details", subscription_details: { subscription: "sub_1", metadata: { lang: "fr" } } }, billing_reason: "subscription_cycle", lines: { data: [{ period: { end: now() + 20 * DAY } }] },
   });
   return { b, key, renouveler, valider: async (k = key, device_id = "mac-1") => (await b.post(validate, { key: k, device_id })).body };
 }
@@ -311,4 +316,167 @@ test("clé à vie portant une échéance dépassée : toujours refusée", async 
   const b = bench();
   const key = await generateLicenseKey({ sub: "a@example.invalid", plan: "lifetime", iat: 1, jti: "x", max: 2, exp: 2 }, b.env.LICENSE_PRIVATE_KEY);
   assert.equal((await b.post(validate, { key })).body.reason, "expired");
+});
+
+test("facture acquittée par l'ancien code : la renvoyer depuis Stripe rattrape l'abonné", async () => {
+  const { b, renouveler, valider } = await abonnePerime();
+  b.env.DB.raw.exec("INSERT INTO webhook_events VALUES ('evt_invoice.payment_succeeded', 'invoice.payment_succeeded', 1, 1)");
+  await renouveler();
+  assert.equal((await valider()).valid, true);
+  await renouveler();
+  assert.equal(b.mails.length, 2, "renvoyée deux fois : un seul email");
+});
+
+// ── Retirer un Mac ──────────────────────────────────────────────────────
+
+/** Client avec deux Mac actifs et le jeton reçu par email. */
+async function clientMacs(plan = "lifetime", noms = ["ancien", "bureau"]) {
+  const b = bench();
+  await b.event("checkout.session.completed", session(plan));
+  const key = keyIn(b.mails[0]);
+  const check = async (device_id) => (await b.post(validate, { key, device_id })).body;
+  for (const n of noms) assert.equal((await check(n)).valid, true);
+  assert.deepEqual((await b.post(macsRequest, { email: "client@example.invalid", lang: "de" })).body, { ok: true });
+  await b.flush();
+  const token = b.mails.at(-1).text.match(/account#mac=(\S+)/)[1];
+  const call = (extra = {}) => b.post(macs, { token, ...extra });
+  const agir = async (action, i) => {
+    const l = (await call()).body.licenses[0];
+    return call({ action, license: l.id, device: l.devices[i].id });
+  };
+  const vieillir = (jours) => { // recule tout le journal dans le temps
+    const log = JSON.parse(b.row().activation_log);
+    for (const e of log) {
+      for (const k of ["first_seen", "last_seen", "removed_at"]) if (e[k]) e[k] -= jours * DAY;
+      if (e.removals) e.removals = e.removals.map((x) => x - jours * DAY);
+    }
+    b.env.DB.raw.prepare("UPDATE licenses SET activation_log = ?").run(JSON.stringify(log));
+  };
+  return { b, key, token, check, call, agir, vieillir };
+}
+
+test("Mac remplacé : l'ancien est retiré, coupé, et ne reprend pas la place avant le nouveau", async () => {
+  for (const [plan, noms] of [["monthly", ["ancien"]], ["lifetime", ["ancien", "bureau"]]]) {
+    const { b, check, agir } = await clientMacs(plan, noms);
+    assert.equal((await check("neuf")).reason, "device_limit");
+    const r = await agir("remove", 0);
+    assert.equal(r.status, 200);
+    assert.equal(r.body.licenses[0].removals_left, 1);
+    assert.equal((await check("ancien")).reason, "device_limit", "l'ancien se représente en premier");
+    assert.equal((await check("neuf")).valid, true);
+    assert.equal((await check("ancien")).reason, "device_limit");
+    assert.equal(b.row().active_devices, noms.length);
+  }
+});
+
+test("partage de clé : deux retraits par 30 jours, puis la date du prochain", async () => {
+  const { check, agir, call, vieillir } = await clientMacs();
+  await agir("remove", 0);
+  await check("c");
+  await agir("remove", 1);
+  await check("d");
+  const l = (await call()).body.licenses[0];
+  assert.equal(l.removals_left, 0);
+  const actif = l.devices.find((d) => !d.removed_at);
+  const r = await call({ action: "remove", license: l.id, device: actif.id });
+  assert.equal(r.status, 409);
+  assert.equal(r.body.error, "limit");
+  assert.ok(Math.abs(r.body.next - (now() + 30 * DAY)) < 5);
+  assert.equal((await check("e")).reason, "device_limit");
+  vieillir(31);
+  assert.equal((await call({ action: "remove", license: l.id, device: actif.id })).status, 200);
+});
+
+test("erreur de Mac : rétabli tant qu'il reste une place, sans effacer le retrait du compte", async () => {
+  const { check, agir } = await clientMacs();
+  await agir("remove", 0);
+  const r = await agir("restore", 0);
+  assert.equal(r.status, 200);
+  assert.equal(r.body.licenses[0].removals_left, 1);
+  assert.equal((await check("ancien")).valid, true);
+  await agir("remove", 0);
+  await check("neuf");
+  const plein = await agir("restore", 0);
+  assert.deepEqual([plein.status, plein.body.error], [409, "full"]);
+});
+
+test("après 30 jours, un Mac retiré revient de lui-même s'il reste une place", async () => {
+  const { check, agir, vieillir } = await clientMacs();
+  await agir("remove", 0);
+  vieillir(31);
+  assert.equal((await check("ancien")).valid, true);
+});
+
+test("double clic et retraits simultanés : un seul compté, quota juste", async () => {
+  const { b, call } = await clientMacs();
+  const l = (await call()).body.licenses[0];
+  const ordre = { action: "remove", license: l.id, device: l.devices[0].id };
+  const rs = await Promise.all([call(ordre), call(ordre), call({ ...ordre, device: l.devices[1].id })]);
+  assert.deepEqual(rs.map((r) => r.status), [200, 200, 200]);
+  assert.equal(b.row().active_devices, 0);
+  assert.equal((await call()).body.licenses[0].removals_left, 0);
+});
+
+test("jeton : faux, périmé, du portail, ou clé de licence à la place : refusés", async () => {
+  const { b, token, key } = await clientMacs();
+  const S = b.env.PORTAL_TOKEN_SECRET;
+  const [p, s] = token.split(".");
+  const autre = Buffer.from(JSON.stringify({ mac: "victime@example.invalid", exp: Date.now() + 9e5 })).toString("base64url");
+  for (const [t, erreur] of [
+    [undefined, "invalid"], [5, "invalid"], [key, "invalid"], [`${p}.${s.slice(0, -2)}xx`, "invalid"], [`${autre}.${s}`, "invalid"],
+    [await signPortalToken("cus_1", S), "invalid"], [await signToken({ mac: "client@example.invalid" }, S, -1), "expired"],
+  ]) {
+    const r = await b.post(macs, { token: t });
+    assert.deepEqual([r.status, r.body], [401, { error: erreur }]);
+  }
+  const portail = await portalOpen({ request: new Request("https://notchia.app/api/stripe/portal?token=" + token), env: b.env });
+  assert.match(portail.headers.get("location"), /portal=invalid/);
+});
+
+test("un client ne voit ni ne touche la licence d'un autre", async () => {
+  const { b, call, check } = await clientMacs();
+  const l = (await call()).body.licenses[0];
+  const intrus = await signToken({ mac: "intrus@example.invalid" }, b.env.PORTAL_TOKEN_SECRET);
+  assert.deepEqual((await b.post(macs, { token: intrus })).body, { licenses: [] });
+  const r = await b.post(macs, { token: intrus, action: "remove", license: l.id, device: l.devices[0].id });
+  assert.deepEqual([r.status, r.body], [404, { error: "not_found" }]);
+  assert.equal((await check("ancien")).valid, true);
+});
+
+test("la réponse ne contient ni clé, ni email, ni identifiant réel d'un Mac", async () => {
+  const { call, key } = await clientMacs();
+  const brut = JSON.stringify((await call()).body);
+  for (const secret of [key, "example.invalid", "ancien", "bureau", "cus_1", "cs_1"]) assert.ok(!brut.includes(secret), secret);
+});
+
+test("licence résiliée entre-temps : le lien ne montre plus rien", async () => {
+  const { b, call } = await clientMacs("monthly", ["ancien"]);
+  await b.event("customer.subscription.deleted", { id: "sub_1" });
+  assert.deepEqual((await call()).body, { licenses: [] });
+});
+
+test("demande de lien : même réponse sans licence, aucun email, débit limité", async () => {
+  const b = bench();
+  const statuts = [];
+  for (let i = 0; i < 5; i++) statuts.push((await b.post(macsRequest, { email: "personne@example.invalid" }, { "CF-Connecting-IP": "192.0.2." + i })).status);
+  await b.flush();
+  assert.deepEqual(statuts, [200, 200, 200, 429, 429]);
+  assert.equal(b.mails.length, 0);
+});
+
+test("ancien journal (sans « vu le ») : lisible, et daté à la vérification suivante", async () => {
+  const { b, check, call } = await clientMacs("monthly", ["ancien"]);
+  b.env.DB.raw.prepare("UPDATE licenses SET activation_log = ?").run(JSON.stringify([{ device_id: "ancien", first_seen: 1750000000 }]));
+  assert.equal((await call()).body.licenses[0].devices[0].last_seen, null);
+  assert.equal((await check("ancien")).valid, true);
+  assert.ok(now() - (await call()).body.licenses[0].devices[0].last_seen < 5);
+});
+
+test("portail : l'abonnement en cours passe avant le dernier client Stripe", async () => {
+  const b = bench({ stripe: () => ({ data: [{ id: "cus_autre" }] }) });
+  await b.event("checkout.session.completed", session("monthly"));
+  await b.post(portalRequest, { email: "client@example.invalid" });
+  await b.flush();
+  const jeton = b.mails.at(-1).text.match(/token=([^\s]+)/)[1];
+  assert.equal(JSON.parse(Buffer.from(decodeURIComponent(jeton).split(".")[0], "base64url")).cid, "cus_1");
 });

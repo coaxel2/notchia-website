@@ -76,10 +76,15 @@ export async function signPortalToken(customerId, secret, ttlMs = TOKEN_TTL_MS) 
   if (!customerId || typeof customerId !== "string") {
     throw new Error("signPortalToken: customerId required");
   }
+  return signToken({ cid: customerId }, secret, ttlMs);
+}
+
+/** Même format, autre usage : le champ porté (`cid`, `mac`) dit à quoi sert le jeton. */
+export async function signToken(fields, secret, ttlMs = TOKEN_TTL_MS) {
   if (!secret || typeof secret !== "string" || secret.length < 32) {
-    throw new Error("signPortalToken: secret missing or too short");
+    throw new Error("signToken: secret missing or too short");
   }
-  const payload = { cid: customerId, exp: Date.now() + ttlMs };
+  const payload = { ...fields, exp: Date.now() + ttlMs };
   const payloadJson = JSON.stringify(payload);
   const payloadB64 = b64urlEncode(new TextEncoder().encode(payloadJson));
   const sig = await hmacSign(secret, payloadB64);
@@ -97,6 +102,14 @@ export async function signPortalToken(customerId, secret, ttlMs = TOKEN_TTL_MS) 
  * @returns {Promise<{valid: boolean, customerId?: string, reason?: string}>}
  */
 export async function verifyPortalToken(token, secret) {
+  const opened = await openToken(token, secret);
+  if (!opened.valid) return opened;
+  if (typeof opened.payload.cid !== "string") return { valid: false, reason: "payload_shape" };
+  return { valid: true, customerId: opened.payload.cid };
+}
+
+/** Signature et échéance. À l'appelant de vérifier que le champ attendu est là. */
+export async function openToken(token, secret) {
   if (!token || typeof token !== "string") return { valid: false, reason: "format" };
   if (!secret || typeof secret !== "string") return { valid: false, reason: "secret_missing" };
 
@@ -127,11 +140,11 @@ export async function verifyPortalToken(token, secret) {
   } catch {
     return { valid: false, reason: "payload_decode" };
   }
-  if (!payload || typeof payload.cid !== "string" || typeof payload.exp !== "number") {
+  if (!payload || typeof payload.exp !== "number") {
     return { valid: false, reason: "payload_shape" };
   }
   if (Date.now() > payload.exp) {
     return { valid: false, reason: "expired" };
   }
-  return { valid: true, customerId: payload.cid };
+  return { valid: true, payload };
 }

@@ -6,8 +6,8 @@
 #  - `/install.html` redirige 308 vers `/install` (canonicalisation)
 # Donc on n'ajoute PAS de règles `/path → /path.html` (causent une boucle 308).
 #
-# On garde uniquement le catch-all 404 pour empêcher le soft-404 (avant ce fix
-# tout chemin inexistant retournait 200 avec la homepage).
+# Pas de catch-all 404 non plus : un code 404 est refusé ici (règle ignorée), et
+# Cloudflare sert déjà 404.html avec un vrai 404 pour tout chemin inexistant.
 
 # Pas de regle /press → /press.html : le dossier press/ a ete renomme en
 # press-kit/ donc plus d'ambiguite. Cloudflare sert press.html naturellement
@@ -55,4 +55,3 @@
 /blog/best-mac-notch-app-2026  /blog/best-macbook-notch-app-2026  301
 /blog/best-mac-notch-app-2026.html  /blog/best-macbook-notch-app-2026  301
 
-/*  /404.html  404
