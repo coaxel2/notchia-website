@@ -212,7 +212,7 @@
     <h1 class="font-display text-4xl md:text-6xl mb-5 leading-tight" data-i18n-html="hero.title">Alle <span class="grad-text">Funktionen</span></h1>
     <p class="text-cream/75 text-lg md:text-xl max-w-3xl mb-3" data-i18n-html="hero.lead1">Die Aussparung deines Macs wird zum echten Assistenten. Musik, Kalender, KI-News-Digest, Fokus und alle Live-Erkennungen sind <strong class="text-cream">kostenlos</strong>.</p>
     <p class="text-cream/75 text-lg md:text-xl max-w-3xl mb-5" data-i18n-html="hero.lead2">Werde Pro <span class="badge-pro">💎 Pro</span>, um die Shelf (universelles Drag-Drop + KI-Datei-Zusammenfassung), das Echtzeit-Tracking deines Code-Assistenten und den Zwischenablage-Verlauf freizuschalten.</p>
-    <p class="meta-line" data-i18n="hero.meta">v2.9.28 · macOS 15+ · Apple Silicon oder Intel</p>
+    <p class="meta-line" data-i18n="hero.meta">v2.9.29 · macOS 15+ · Apple Silicon oder Intel</p>
   </section>
 
   <div class="callout">
@@ -529,6 +529,7 @@
         <li data-i18n-html="iacode.b4_1">NotchIA liest die Sitzungen aus <code class="font-mono text-xs">~/.claude/projects/*/jsonl</code>, <code class="font-mono text-xs">~/.codex/sessions/*.sqlite</code>.</li>
         <li data-i18n="iacode.b4_2">Keine Netzwerkanfrage an Anthropic, OpenAI oder GitHub von NotchIA aus.</li>
         <li data-i18n="iacode.b4_3">Deine Prompts und Antworten passieren niemals unsere Server.</li>
+        <li data-i18n="iacode.b4_4">Mit deiner Zustimmung fügt NotchIA eine Statuszeile zu Claude Code hinzu, um den genau belegten Platz jeder Sitzung anzuzeigen. Ohne sie läuft die Verfolgung mit einer Schätzung weiter.</li>
       </ul>
     </div>
   </div>
@@ -550,7 +551,8 @@
     <div class="callout">
       <h3 data-i18n="clip.h2">Sicherheit standardmäßig</h3>
       <ul>
-        <li data-i18n="clip.b2_1">Auto-Clear erkannter sensibler Inhalte (Passwörter, Kartennummern).</li>
+        <li data-i18n="clip.b2_5">Was dein Passwortmanager als vertraulich markiert, bleibt aus dem Verlauf heraus.</li>
+        <li data-i18n="clip.b2_1">Auto-Clear erkannter sensibler Inhalte, etwa Kartennummern.</li>
         <li data-i18n="clip.b2_2">Wiederherstellung eines früheren Eintrags mit einem Klick.</li>
         <li data-i18n="clip.b2_3">Nichts verlässt deinen Mac.</li>
         <li data-i18n="clip.b2_4">Inhaltstyp erkannt: Links sind anklickbar, Farben werden vorschaubar.</li>
@@ -633,7 +635,7 @@
       'hero.title':'Toutes les <span class="grad-text">fonctionnalités</span>',
       'hero.lead1':"L'encoche de ton Mac devient un véritable assistant. Musique, calendrier, digest d'actualité IA, concentration et toutes les détections live sont <strong class=\"text-cream\">gratuits</strong>.",
       'hero.lead2':'Passe Pro <span class="badge-pro">💎 Pro</span> pour débloquer la Shelf (drag-drop universel + résumé IA de fichiers), le suivi temps réel de ton assistant de code et l\'historique presse-papier.',
-      'hero.meta':'v2.9.28 · macOS 15+ · Apple Silicon ou Intel',
+      'hero.meta':'v2.9.29 · macOS 15+ · Apple Silicon ou Intel',
       'hero.callout':"L'encoche pense maintenant. Sept onglets, des dizaines de détections, et toute l'intelligence reste sur ton Mac : aucun flux, aucun fichier, aucun token n'est envoyé à nos serveurs.",
       'free.eyebrow':'Inclus dans la version gratuite',
       'music.title':'Onglet <span class="grad-text">Musique</span> <span class="badge-free">Gratuit</span>',
@@ -789,6 +791,7 @@
       'iacode.b4_1':'NotchIA lit les sessions depuis <code class="font-mono text-xs">~/.claude/projects/*/jsonl</code>, <code class="font-mono text-xs">~/.codex/sessions/*.sqlite</code>.',
       'iacode.b4_2':'Aucune requête réseau vers Anthropic, OpenAI ou GitHub depuis NotchIA.',
       'iacode.b4_3':'Tes prompts et réponses ne transitent jamais par nos serveurs.',
+      'iacode.b4_4':'Avec ton accord, NotchIA ajoute une ligne de statut à Claude Code pour afficher la place exacte utilisée par chaque session. Sans elle, le suivi continue avec une estimation.',
       'clip.title':'Onglet <span class="grad-text">Presse-papier</span> <span class="badge-pro">💎 Pro</span>',
       'clip.lede':'Tout ce que tu as copié, retrouvable instantanément.',
       'clip.h1':'Historique intelligent',
@@ -798,7 +801,8 @@
       'clip.b1_3':'Groupement par app source : Safari, VSCode, Slack, etc.',
       'clip.b1_4':"Raccourci d'ouverture : ⇧⌘C.",
       'clip.h2':'Sécurité par défaut',
-      'clip.b2_1':'Auto-clear du contenu sensible détecté (mots de passe, numéros de carte).',
+      'clip.b2_5':'Ce que ton gestionnaire de mots de passe signale comme confidentiel reste hors de l\'historique.',
+      'clip.b2_1':'Auto-clear du contenu sensible détecté, comme les numéros de carte.',
       'clip.b2_4':'Type de contenu détecté : les liens sont cliquables, les couleurs prévisualisées.',
       'clip.b2_2':"Restauration en un clic d'une entrée passée.",
       'clip.b2_3':'Rien ne sort de ton Mac.',
@@ -832,7 +836,7 @@
       'hero.title':'All the <span class="grad-text">features</span>',
       'hero.lead1':'Your Mac\'s notch becomes a real assistant. Music, calendar, AI news digest, focus and all live detections are <strong class="text-cream">free</strong>.',
       'hero.lead2':'Go Pro <span class="badge-pro">💎 Pro</span> to unlock the Shelf (universal drag-drop + AI file summaries), real-time tracking of your code assistant, and clipboard history.',
-      'hero.meta':'v2.9.28 · macOS 15+ · Apple Silicon or Intel',
+      'hero.meta':'v2.9.29 · macOS 15+ · Apple Silicon or Intel',
       'hero.callout':'The notch thinks now. Seven tabs, dozens of detections, and all the intelligence stays on your Mac: no stream, no file, no token is sent to our servers.',
       'free.eyebrow':'Included in the free version',
       'music.title':'<span class="grad-text">Music</span> tab <span class="badge-free">Free</span>',
@@ -988,6 +992,7 @@
       'iacode.b4_1':'NotchIA reads sessions from <code class="font-mono text-xs">~/.claude/projects/*/jsonl</code>, <code class="font-mono text-xs">~/.codex/sessions/*.sqlite</code>.',
       'iacode.b4_2':'No network request to Anthropic, OpenAI or GitHub from NotchIA.',
       'iacode.b4_3':'Your prompts and responses never pass through our servers.',
+      'iacode.b4_4':'With your permission, NotchIA adds a status line to Claude Code to show the exact context used by each session. Without it, tracking continues with an estimate.',
       'clip.title':'<span class="grad-text">Clipboard</span> tab <span class="badge-pro">💎 Pro</span>',
       'clip.lede':'Everything you\'ve copied, instantly retrievable.',
       'clip.h1':'Smart history',
@@ -997,7 +1002,8 @@
       'clip.b1_3':'Grouping by source app: Safari, VSCode, Slack, etc.',
       'clip.b1_4':'Open shortcut: ⇧⌘C.',
       'clip.h2':'Security by default',
-      'clip.b2_1':'Auto-clear of detected sensitive content (passwords, card numbers).',
+      'clip.b2_5':'Whatever your password manager marks as confidential stays out of the history.',
+      'clip.b2_1':'Auto-clear of detected sensitive content, such as card numbers.',
       'clip.b2_4':'Content type detected: links are clickable, colours previewed.',
       'clip.b2_2':'One-click restore of a past entry.',
       'clip.b2_3':'Nothing leaves your Mac.',
@@ -1031,7 +1037,7 @@
       'hero.title':'Todas las <span class="grad-text">funcionalidades</span>',
       'hero.lead1':'La muesca de tu Mac se convierte en un verdadero asistente. Música, calendario, resumen de actualidad IA, concentración y todas las detecciones en vivo son <strong class="text-cream">gratis</strong>.',
       'hero.lead2':'Pasa a Pro <span class="badge-pro">💎 Pro</span> para desbloquear el Shelf (drag-drop universal + resumen IA de archivos), el seguimiento en tiempo real de tu asistente de código y el historial del portapapeles.',
-      'hero.meta':'v2.9.28 · macOS 15+ · Apple Silicon o Intel',
+      'hero.meta':'v2.9.29 · macOS 15+ · Apple Silicon o Intel',
       'hero.callout':'La muesca ahora piensa. Siete pestañas, decenas de detecciones, y toda la inteligencia se queda en tu Mac: ningún flujo, ningún archivo, ningún token se envía a nuestros servidores.',
       'free.eyebrow':'Incluido en la versión gratuita',
       'music.title':'Pestaña <span class="grad-text">Música</span> <span class="badge-free">Gratis</span>',
@@ -1187,6 +1193,7 @@
       'iacode.b4_1':'NotchIA lee las sesiones desde <code class="font-mono text-xs">~/.claude/projects/*/jsonl</code>, <code class="font-mono text-xs">~/.codex/sessions/*.sqlite</code>.',
       'iacode.b4_2':'Ninguna petición de red hacia Anthropic, OpenAI o GitHub desde NotchIA.',
       'iacode.b4_3':'Tus prompts y respuestas nunca pasan por nuestros servidores.',
+      'iacode.b4_4':'Con tu permiso, NotchIA añade una línea de estado a Claude Code para mostrar el espacio exacto que usa cada sesión. Sin ella, el seguimiento continúa con una estimación.',
       'clip.title':'Pestaña <span class="grad-text">Portapapeles</span> <span class="badge-pro">💎 Pro</span>',
       'clip.lede':'Todo lo que has copiado, recuperable al instante.',
       'clip.h1':'Historial inteligente',
@@ -1196,7 +1203,8 @@
       'clip.b1_3':'Agrupación por app origen: Safari, VSCode, Slack, etc.',
       'clip.b1_4':'Atajo de apertura: ⇧⌘C.',
       'clip.h2':'Seguridad por defecto',
-      'clip.b2_1':'Auto-clear del contenido sensible detectado (contraseñas, números de tarjeta).',
+      'clip.b2_5':'Lo que tu gestor de contraseñas marca como confidencial se queda fuera del historial.',
+      'clip.b2_1':'Auto-clear del contenido sensible detectado, como los números de tarjeta.',
       'clip.b2_4':'Tipo de contenido detectado: los enlaces son clicables, los colores previsualizados.',
       'clip.b2_2':'Restauración con un clic de una entrada pasada.',
       'clip.b2_3':'Nada sale de tu Mac.',
@@ -1230,7 +1238,7 @@
       'hero.title':'Alle <span class="grad-text">Funktionen</span>',
       'hero.lead1':'Die Aussparung deines Macs wird zum echten Assistenten. Musik, Kalender, KI-News-Digest, Fokus und alle Live-Erkennungen sind <strong class="text-cream">kostenlos</strong>.',
       'hero.lead2':'Werde Pro <span class="badge-pro">💎 Pro</span>, um die Shelf (universelles Drag-Drop + KI-Datei-Zusammenfassung), das Echtzeit-Tracking deines Code-Assistenten und den Zwischenablage-Verlauf freizuschalten.',
-      'hero.meta':'v2.9.28 · macOS 15+ · Apple Silicon oder Intel',
+      'hero.meta':'v2.9.29 · macOS 15+ · Apple Silicon oder Intel',
       'hero.callout':'Die Aussparung denkt jetzt. Sieben Tabs, dutzende Erkennungen, und die ganze Intelligenz bleibt auf deinem Mac: kein Stream, keine Datei, kein Token wird an unsere Server gesendet.',
       'free.eyebrow':'In der kostenlosen Version enthalten',
       'music.title':'<span class="grad-text">Musik</span>-Tab <span class="badge-free">Kostenlos</span>',
@@ -1386,6 +1394,7 @@
       'iacode.b4_1':'NotchIA liest die Sitzungen aus <code class="font-mono text-xs">~/.claude/projects/*/jsonl</code>, <code class="font-mono text-xs">~/.codex/sessions/*.sqlite</code>.',
       'iacode.b4_2':'Keine Netzwerkanfrage an Anthropic, OpenAI oder GitHub von NotchIA aus.',
       'iacode.b4_3':'Deine Prompts und Antworten passieren niemals unsere Server.',
+      'iacode.b4_4':'Mit deiner Zustimmung fügt NotchIA eine Statuszeile zu Claude Code hinzu, um den genau belegten Platz jeder Sitzung anzuzeigen. Ohne sie läuft die Verfolgung mit einer Schätzung weiter.',
       'clip.title':'<span class="grad-text">Zwischenablage</span>-Tab <span class="badge-pro">💎 Pro</span>',
       'clip.lede':'Alles, was du kopiert hast, sofort wiederfindbar.',
       'clip.h1':'Intelligenter Verlauf',
@@ -1395,7 +1404,8 @@
       'clip.b1_3':'Gruppierung nach Quell-App: Safari, VSCode, Slack usw.',
       'clip.b1_4':'Öffnungs-Shortcut: ⇧⌘C.',
       'clip.h2':'Sicherheit standardmäßig',
-      'clip.b2_1':'Auto-Clear erkannter sensibler Inhalte (Passwörter, Kartennummern).',
+      'clip.b2_5':'Was dein Passwortmanager als vertraulich markiert, bleibt aus dem Verlauf heraus.',
+      'clip.b2_1':'Auto-Clear erkannter sensibler Inhalte, etwa Kartennummern.',
       'clip.b2_4':'Inhaltstyp erkannt: Links sind anklickbar, Farben werden vorschaubar.',
       'clip.b2_2':'Wiederherstellung eines früheren Eintrags mit einem Klick.',
       'clip.b2_3':'Nichts verlässt deinen Mac.',
