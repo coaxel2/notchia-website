@@ -67,7 +67,7 @@ Sur-ensemble de [llms.txt](https://notchia.app/llms.txt) : faits, modules, tarif
 | Version actuelle | 2.9.29 |
 | Plateforme | macOS 15.0 Sequoia ou plus récent |
 | Architectures supportées | Apple Silicon (M1, M2, M3, M4) + Intel x86_64 |
-| Poids | DMG ~ 12 Mo · installé ~ 30 Mo |
+| Poids | DMG ~ 14 Mo · installé ~ 30 Mo |
 | Modules natifs | 14 |
 | Affichage multi-écran | oui : la notch s'affiche sur tous les écrans branchés (par défaut depuis la 2.9.11) |
 | États IA détectés | 15 (Compilation, Terminal, Recherche, Lecture, Modification, Web, Écriture, Sous-agent, Planification, Exécution, Exploration, Fichiers, Recherche Web, Lecture Web, Notebook) |
@@ -103,7 +103,7 @@ NotchIA est un logiciel macOS indépendant développé en France. L'application 
 - **Version actuelle** : 2.9.29
 - **Plateforme** : macOS 15.0+ (Sequoia et plus récent)
 - **Architecture** : Apple Silicon + Intel
-- **Poids** : DMG ~ 12 Mo · installé ~ 30 Mo
+- **Poids** : DMG ~ 14 Mo · installé ~ 30 Mo
 - **Langues** : français, anglais, allemand, espagnol
 - **Confidentialité** : aucune télémétrie, aucun cookie tiers, traitement local
 - **Distribution** : pas de Mac App Store, pas d'Apple Developer ID requis ; signature gérée par Homebrew
@@ -118,7 +118,7 @@ Deux méthodes de téléchargement, toutes deux gratuites, hors Mac App Store, s
 
 ### Méthode 1 : Téléchargement direct .dmg (recommandé)
 
-URL : [github.com/coaxel2/NotchIA/releases/latest/download/NotchIA.dmg](https://github.com/coaxel2/NotchIA/releases/latest/download/NotchIA.dmg) (~ 12 Mo, dernière version stable)
+URL : [github.com/coaxel2/NotchIA/releases/latest/download/NotchIA.dmg](https://github.com/coaxel2/NotchIA/releases/latest/download/NotchIA.dmg) (~ 14 Mo, dernière version stable)
 
 1. Télécharger `NotchIA.dmg`
 2. Double-cliquer le DMG pour le monter
@@ -640,7 +640,7 @@ Le site notchia.app est conçu pour l'optimisation **GEO (Generative Engine Opti
 - Robots.txt autorise explicitement GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot, anthropic-ai, Claude-Web, PerplexityBot, Google-Extended, Amazonbot, Applebot-Extended, Meta-ExternalAgent, Bytespider, CCBot, cohere-ai, DuckAssistBot, YouBot.
 - Schema.org en `@graph` : Organization, SoftwareApplication, Person, FAQPage, BreadcrumbList, WebSite, ItemList : au format JSON-LD.
 - Format answer-first : chaque section commence par la réponse directe à la question implicite.
-- Stats vérifiables : « 14 modules natifs », « 15 états IA », « 26 langues lyrics », « DMG ~ 12 Mo · installé ~ 30 Mo », « macOS 15.0+ ».
+- Stats vérifiables : « 14 modules natifs », « 15 états IA », « 26 langues lyrics », « DMG ~ 14 Mo · installé ~ 30 Mo », « macOS 15.0+ ».
 - Hreflang complet : fr, en, es, de + x-default.
 - IndexNow activé : clé `f59d5c27ad39419c97195b2f973cd75f`, ping post-deploy via `scripts/indexnow.sh`.
 - E-E-A-T visible : auteur indépendant, date publication/modification, contact email, mentions légales.
