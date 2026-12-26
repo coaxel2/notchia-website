@@ -88,7 +88,7 @@
       <span class="text-orange text-xl">✓</span>
       <div>
         <p class="font-semibold mb-1" data-i18n="success.title">Paiement reçu : merci !</p>
-        <p class="text-cream/70" data-i18n="success.body">Ta clé de licence part par email à ton adresse d'achat. Si tu ne la vois pas d'ici quelques minutes, vérifie tes spams, puis écris-nous.</p>
+        <p class="text-cream/70" data-i18n="success.body">Ta clé de licence part par email à ton adresse d'achat. Si tu ne la vois pas d'ici quelques minutes, vérifie tes spams ou demande un renvoi ci-dessous.</p>
       </div>
     </div>
   </div>
@@ -96,8 +96,12 @@
   <!-- Renvoi de la clé -->
   <section class="card rounded-2xl p-7">
     <h2 class="font-display text-2xl mb-2" data-i18n="activate.title">Récupérer ma clé</h2>
-    <p class="text-cream/60 text-sm mb-5" data-i18n="activate.sub">Ta clé est dans l'email reçu juste après ton achat (objet « Ta clé NotchIA Pro »). Introuvable, même dans les spams ? Écris-nous avec ton email d'achat, on te la renvoie.</p>
-    <a href="/contact" class="cta-primary inline-block py-2.5 px-5 rounded-full text-sm" data-i18n="activate.cta">Demander ma clé</a>
+    <p class="text-cream/60 text-sm mb-5" data-i18n="activate.sub">Entre ton email d'achat : on t'y renvoie ta clé en cours de validité.</p>
+    <form id="activateForm" class="space-y-4">
+      <input type="email" name="email" placeholder="ton@email.com" required autocomplete="email" data-i18n-placeholder="portal.email_ph" aria-label="Email" />
+      <button type="submit" class="cta-primary py-2.5 px-5 rounded-full text-sm w-full md:w-auto" data-i18n="activate.cta">M'envoyer ma clé</button>
+      <p id="activateMessage" role="status" class="text-sm text-cream/70 hidden"></p>
+    </form>
   </section>
 
   <!-- Customer Portal -->
@@ -126,10 +130,12 @@
       'h1':'Mon <span class="grad-text">compte</span>',
       'lead':'Retrouver ta clé, gérer ton abonnement.',
       'success.title':'Paiement reçu : merci !',
-      'success.body':"Ta clé de licence part par email à ton adresse d'achat. Si tu ne la vois pas d'ici quelques minutes, vérifie tes spams, puis écris-nous.",
+      'success.body':"Ta clé de licence part par email à ton adresse d'achat. Si tu ne la vois pas d'ici quelques minutes, vérifie tes spams ou demande un renvoi ci-dessous.",
       'activate.title':'Récupérer ma clé',
-      'activate.sub':"Ta clé est dans l'email reçu juste après ton achat (objet « Ta clé NotchIA Pro »). Introuvable, même dans les spams ? Écris-nous avec ton email d'achat, on te la renvoie.",
-      'activate.cta':"Demander ma clé",
+      'activate.sub':"Entre ton email d'achat : on t'y renvoie ta clé en cours de validité.",
+      'activate.cta':"M'envoyer ma clé",
+      'activate.ok':"Si une licence active existe pour cet email, la clé arrive dans quelques minutes. Vérifie tes spams.",
+      'err_rate':"Trop de demandes. Réessaie plus tard, ou écris à notchia.app@gmail.com.",
       'portal.title':'Gérer mon abonnement',
       'portal.sub':"Annuler, changer de carte, voir tes factures. On t'envoie un lien sécurisé par email (valable 15 minutes).",
       'portal.email_ph':'ton@email.com',
@@ -148,10 +154,12 @@
       'h1':'My <span class="grad-text">account</span>',
       'lead':'Retrieve your key, manage your subscription.',
       'success.title':'Payment received: thank you!',
-      'success.body':"Your license key is on its way to your purchase email. If you don't see it within a few minutes, check your spam folder, then write to us.",
+      'success.body':"Your license key is on its way to your purchase email. If you don't see it within a few minutes, check your spam folder or ask for it again below.",
       'activate.title':'Retrieve my key',
-      'activate.sub':"Your key is in the email you received right after your purchase (subject: \"Your NotchIA Pro key\"). Can't find it, even in spam? Write to us with your purchase email and we'll resend it.",
-      'activate.cta':"Ask for my key",
+      'activate.sub':"Enter your purchase email: we'll resend your current key to it.",
+      'activate.cta':"Send me my key",
+      'activate.ok':"If an active license exists for this email, the key will arrive within a few minutes. Check your spam.",
+      'err_rate':"Too many requests. Try again later or email notchia.app@gmail.com.",
       'portal.title':'Manage my subscription',
       'portal.sub':"Cancel, change card, view invoices. We'll email you a secure link (valid for 15 minutes).",
       'portal.email_ph':'you@email.com',
@@ -170,10 +178,12 @@
       'h1':'Mi <span class="grad-text">cuenta</span>',
       'lead':'Recupera tu clave, gestiona tu suscripción.',
       'success.title':'¡Pago recibido: gracias!',
-      'success.body':"Tu clave de licencia va camino de tu email de compra. Si no la ves en unos minutos, revisa el spam y luego escríbenos.",
+      'success.body':"Tu clave de licencia va camino de tu email de compra. Si no la ves en unos minutos, revisa el spam o pídela de nuevo abajo.",
       'activate.title':'Recuperar mi clave',
-      'activate.sub':"Tu clave está en el email que recibiste justo después de la compra (asunto: «Tu clave NotchIA Pro»). ¿No la encuentras, ni en el spam? Escríbenos con tu email de compra y te la reenviamos.",
-      'activate.cta':"Pedir mi clave",
+      'activate.sub':"Introduce tu email de compra: te reenviamos allí tu clave vigente.",
+      'activate.cta':"Enviarme mi clave",
+      'activate.ok':"Si existe una licencia activa para este email, la clave llegará en unos minutos. Revisa el spam.",
+      'err_rate':"Demasiadas solicitudes. Inténtalo más tarde o escribe a notchia.app@gmail.com.",
       'portal.title':'Gestionar mi suscripción',
       'portal.sub':'Cancela, cambia de tarjeta, ve tus facturas. Te enviamos un enlace seguro por email (válido 15 minutos).',
       'portal.email_ph':'tu@email.com',
@@ -192,10 +202,12 @@
       'h1':'Mein <span class="grad-text">Konto</span>',
       'lead':'Schlüssel abrufen, Abo verwalten.',
       'success.title':'Zahlung erhalten: danke!',
-      'success.body':"Dein Lizenzschlüssel ist unterwegs an deine Kauf-E-Mail. Falls er in ein paar Minuten nicht da ist, prüfe den Spam-Ordner und schreib uns dann.",
+      'success.body':"Dein Lizenzschlüssel ist unterwegs an deine Kauf-E-Mail. Falls er in ein paar Minuten nicht da ist, prüfe den Spam-Ordner oder fordere ihn unten erneut an.",
       'activate.title':'Meinen Schlüssel abrufen',
-      'activate.sub':"Dein Schlüssel steht in der E-Mail, die du direkt nach dem Kauf erhalten hast (Betreff: „Dein NotchIA-Pro-Schlüssel“). Nicht auffindbar, auch nicht im Spam? Schreib uns mit deiner Kauf-E-Mail, wir senden ihn erneut.",
-      'activate.cta':"Schlüssel anfordern",
+      'activate.sub':"Gib deine Kauf-E-Mail ein: Wir senden dir deinen aktuellen Schlüssel erneut dorthin.",
+      'activate.cta':"Schlüssel senden",
+      'activate.ok':"Wenn es für diese E-Mail eine aktive Lizenz gibt, kommt der Schlüssel in ein paar Minuten. Prüfe den Spam-Ordner.",
+      'err_rate':"Zu viele Anfragen. Versuche es später erneut oder schreib an notchia.app@gmail.com.",
       'portal.title':'Mein Abo verwalten',
       'portal.sub':'Kündigen, Karte ändern, Rechnungen ansehen. Wir senden dir per E-Mail einen sicheren Link (15 Minuten gültig).',
       'portal.email_ph':'du@email.com',
@@ -268,35 +280,39 @@
     el.style.color = ok ? '#FF7A2D' : '#FF4D88';
   }
 
-  document.getElementById('portalForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const btn = form.querySelector('button');
-    const original = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = dictNow()['portal.sending'];
-    const email = new FormData(form).get('email');
-    try {
-      // Étape 1 du flow magic-link : on demande l'envoi du lien par email.
-      // L'API renvoie toujours { ok: true } pour éviter l'énumération.
-      const res = await fetch('/api/stripe/portal/request', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, lang: CURRENT_LANG }),
-      });
-      if (!res.ok) {
-        showMessage('portalMessage', dictNow()['portal.err_send'], false);
-        return;
+  // Les deux formulaires demandent un envoi par email. L'API répond pareil que
+  // le compte existe ou non ; seules une panne et la limite de débit se disent.
+  function mailForm(formId, messageId, url, okKey) {
+    document.getElementById(formId).addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const btn = form.querySelector('button');
+      const original = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = dictNow()['portal.sending'];
+      const email = new FormData(form).get('email');
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, lang: CURRENT_LANG }),
+        });
+        if (!res.ok) {
+          showMessage(messageId, dictNow()[res.status === 429 ? 'err_rate' : 'portal.err_send'], false);
+          return;
+        }
+        showMessage(messageId, dictNow()[okKey], true);
+        form.reset();
+      } catch (err) {
+        showMessage(messageId, dictNow()['portal.err_net'], false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = original;
       }
-      showMessage('portalMessage', dictNow()['portal.ok'], true);
-      form.reset();
-    } catch (err) {
-      showMessage('portalMessage', dictNow()['portal.err_net'], false);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = original;
-    }
-  });
+    });
+  }
+  mailForm('activateForm', 'activateMessage', '/api/license/resend', 'activate.ok');
+  mailForm('portalForm', 'portalMessage', '/api/stripe/portal/request', 'portal.ok');
 </script>
 
 </body>

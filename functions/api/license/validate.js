@@ -22,6 +22,7 @@
  */
 
 import { verifyLicenseKey } from "./_crypto.js";
+import { findLicense } from "./_licences.js";
 
 function corsHeaders() {
   return {
@@ -43,24 +44,26 @@ export async function onRequestPost({ request, env }) {
   let payload;
   try { payload = await request.json(); } catch { return json({ valid: false, reason: "invalid_json" }, 400); }
 
-  const key = (payload?.key || "").trim();
-  const deviceId = (payload?.device_id || "").trim().slice(0, 64);
+  const key = typeof payload?.key === "string" ? payload.key.trim() : "";
+  const deviceId = typeof payload?.device_id === "string" ? payload.device_id.trim().slice(0, 64) : "";
   if (!key || !key.startsWith("nia_live_")) {
     return json({ valid: false, reason: "format" }, 400);
   }
 
   // 1. Vérif signature Ed25519
   const sigCheck = await verifyLicenseKey(key, env.LICENSE_PUBLIC_KEY);
-  if (!sigCheck.valid) {
+  // Une clé mensuelle garde sa première échéance après un renouvellement : si
+  // elle est authentique et seulement périmée, c'est la base qui décide.
+  const keyExpired = sigCheck.reason === "expired" && sigCheck.payload?.plan === "monthly";
+  if (!sigCheck.valid && !keyExpired) {
     return json({ valid: false, reason: sigCheck.reason });
   }
 
   // 2. Lookup status en base
-  const row = await env.DB
-    .prepare("SELECT email, plan, status, active_devices, max_devices, expires_at, activation_log FROM licenses WHERE key = ?")
-    .bind(key).first();
+  let row = await findLicense(env.DB, key, sigCheck.payload);
 
   if (!row) {
+    if (keyExpired) return json({ valid: false, reason: "expired" });
     return json({ valid: false, reason: "not_found" }, 404);
   }
   // 'past_due' reste valide tant que expires_at n'est pas dépassé : c'est le
@@ -70,34 +73,37 @@ export async function onRequestPost({ request, env }) {
   if (row.status !== "active" && row.status !== "past_due") {
     return json({ valid: false, reason: `status_${row.status}`, status: row.status });
   }
-  if (row.expires_at && Math.floor(Date.now() / 1000) > row.expires_at) {
+  // Sans échéance en base, rien ne prouve qu'une clé périmée a été renouvelée.
+  if (row.expires_at ? Math.floor(Date.now() / 1000) > row.expires_at : keyExpired) {
     return json({ valid: false, reason: "expired", expires_at: row.expires_at });
   }
 
-  // 3. Gestion des devices : si device_id fourni et inconnu, on incrémente
+  // 3. Gestion des devices : si device_id fourni et inconnu, on l'enregistre.
+  // L'écriture ne passe que si la ligne n'a pas bougé depuis la lecture : deux
+  // Mac activés au même instant ne peuvent pas dépasser le quota.
   let activeDevices = row.active_devices;
-  if (deviceId) {
+  for (let essai = 0; deviceId; essai++) {
     let log = [];
     try { log = JSON.parse(row.activation_log || "[]"); } catch {}
-    const known = log.some(e => e.device_id === deviceId);
-    if (!known) {
-      if (activeDevices >= row.max_devices) {
-        return json({
-          valid: false,
-          reason: "device_limit",
-          active_devices: activeDevices,
-          max_devices: row.max_devices,
-        });
-      }
-      activeDevices += 1;
-      log.push({ device_id: deviceId, first_seen: Math.floor(Date.now() / 1000) });
-      // Garde max 5 entrées dans le log
-      if (log.length > 5) log = log.slice(-5);
-      await env.DB
-        .prepare("UPDATE licenses SET active_devices = ?, activation_log = ?, updated_at = ? WHERE key = ?")
-        .bind(activeDevices, JSON.stringify(log), Math.floor(Date.now() / 1000), key)
-        .run();
+    activeDevices = row.active_devices;
+    if (log.some(e => e.device_id === deviceId)) break;
+    if (activeDevices >= row.max_devices) {
+      return json({
+        valid: false,
+        reason: "device_limit",
+        active_devices: activeDevices,
+        max_devices: row.max_devices,
+      });
     }
+    if (essai === 5) return json({ valid: false, reason: "busy" }, 503);
+    const now = Math.floor(Date.now() / 1000);
+    log.push({ device_id: deviceId, first_seen: now });
+    const res = await env.DB
+      .prepare("UPDATE licenses SET active_devices = active_devices + 1, activation_log = ?, updated_at = ? WHERE key = ? AND active_devices = ?")
+      .bind(JSON.stringify(log.slice(-5)), now, row.key, activeDevices)
+      .run();
+    if (res.meta.changes === 1) { activeDevices += 1; break; }
+    row = await env.DB.prepare("SELECT * FROM licenses WHERE key = ?").bind(row.key).first();
   }
 
   return json({

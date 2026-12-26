@@ -65,3 +65,13 @@ CREATE TABLE IF NOT EXISTS webhook_events (
 );
 
 CREATE INDEX IF NOT EXISTS idx_webhook_type ON webhook_events(type);
+
+-- Limitation de débit (functions/api/_ratelimit.js). Sans cette table, le code
+-- se rabat sur un compteur en mémoire, propre à chaque isolate.
+CREATE TABLE IF NOT EXISTS rate_limits (
+  bucket        TEXT NOT NULL,
+  k             TEXT NOT NULL,             -- IP, ou empreinte de l'email
+  window_start  INTEGER NOT NULL,
+  hits          INTEGER NOT NULL,
+  PRIMARY KEY (bucket, k, window_start)
+);
