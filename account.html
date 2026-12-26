@@ -104,6 +104,18 @@
     </form>
   </section>
 
+  <!-- Mac de la licence : liste affichée depuis le lien reçu par email (#mac=…) -->
+  <section class="card rounded-2xl p-7" aria-labelledby="macTitle">
+    <h2 id="macTitle" class="font-display text-2xl mb-2" data-i18n="mac.title">Mes Mac</h2>
+    <p class="text-cream/60 text-sm mb-5" data-i18n="mac.sub">Tu changes de Mac ? Retire l'ancien pour libérer sa place. On t'envoie un lien sécurisé par email (valable 15 minutes).</p>
+    <div id="macList" class="space-y-6 mb-5" hidden></div>
+    <form id="macForm" class="space-y-4">
+      <input type="email" name="email" placeholder="ton@email.com" required autocomplete="email" data-i18n-placeholder="portal.email_ph" aria-label="Email" />
+      <button type="submit" class="cta-secondary py-2.5 px-5 rounded-full text-sm w-full md:w-auto" data-i18n="portal.cta">M'envoyer le lien d'accès</button>
+    </form>
+    <p id="macMessage" role="status" tabindex="-1" class="text-sm text-cream/70 mt-4 hidden"></p>
+  </section>
+
   <!-- Customer Portal -->
   <section class="card rounded-2xl p-7">
     <h2 class="font-display text-2xl mb-2" data-i18n="portal.title">Gérer mon abonnement</h2>
@@ -148,6 +160,27 @@
       'portal.err_invalid':"Ce lien n'est pas valide. Redemande-en un.",
       'portal.err_generic':"Impossible d'ouvrir le portail. Réessaie.",
       'footnote':'Une question ? <a href="/contact" class="underline">Contacte-nous</a>.',
+      'mac.title':"Mes Mac",
+      'mac.sub':"Tu changes de Mac ? Retire l'ancien pour libérer sa place. On t'envoie un lien sécurisé par email (valable 15 minutes).",
+      'mac.loading':"Chargement…",
+      'mac.monthly':"Pro mensuel",
+      'mac.lifetime':"Pro à vie",
+      'mac.count':"{n} Mac sur {max}",
+      'mac.none':"Aucun Mac activé pour l'instant.",
+      'mac.empty':"Aucune licence active pour cet email.",
+      'mac.first':"Activé le {a}",
+      'mac.seen':"Activé le {a}, vu le {b}",
+      'mac.removed':"Retiré le {a}",
+      'mac.remove':"Retirer",
+      'mac.remove_aria':"Retirer le Mac activé le {a}",
+      'mac.restore':"Rétablir",
+      'mac.restore_aria':"Rétablir le Mac activé le {a}",
+      'mac.confirm':"Retirer ce Mac ? NotchIA Pro s'y arrêtera à sa prochaine vérification, au plus tard sous 7 jours s'il est connecté. Retraits restants sur 30 jours : {n}.",
+      'mac.done':"Mac retiré, sa place est libre. Sur ton nouveau Mac, ouvre NotchIA, Réglages, Licence, puis clique sur « Vérifier maintenant ».",
+      'mac.restored':"Mac rétabli.",
+      'mac.limit':"Deux retraits au maximum par période de 30 jours. Prochain possible le {a}. Urgent ? Écris à notchia.app@gmail.com.",
+      'mac.full':"Toutes les places sont prises : retire d'abord un autre Mac.",
+      'mac.err_expired':"Ce lien a expiré. Redemande-en un ci-dessous.",
     },
     en: {
       'nav.home':'Home','nav.pricing':'Pricing','nav.pro':'Go Pro',
@@ -172,6 +205,27 @@
       'portal.err_invalid':'This link is not valid. Request a new one.',
       'portal.err_generic':"Couldn't open the portal. Try again.",
       'footnote':'A question? <a href="/contact" class="underline">Contact us</a>.',
+      'mac.title':"My Macs",
+      'mac.sub':"Switching Macs? Remove the old one to free its slot. We'll email you a secure link (valid for 15 minutes).",
+      'mac.loading':"Loading…",
+      'mac.monthly':"Pro monthly",
+      'mac.lifetime':"Pro lifetime",
+      'mac.count':"{n} of {max} Macs",
+      'mac.none':"No Mac activated yet.",
+      'mac.empty':"No active license for this email.",
+      'mac.first':"Activated on {a}",
+      'mac.seen':"Activated on {a}, seen on {b}",
+      'mac.removed':"Removed on {a}",
+      'mac.remove':"Remove",
+      'mac.remove_aria':"Remove the Mac activated on {a}",
+      'mac.restore':"Restore",
+      'mac.restore_aria':"Restore the Mac activated on {a}",
+      'mac.confirm':"Remove this Mac? NotchIA Pro will stop there at its next check, within 7 days at most if it is online. Removals left over 30 days: {n}.",
+      'mac.done':"Mac removed, its slot is free. On your new Mac, open NotchIA, Settings, License, then click “Check Now”.",
+      'mac.restored':"Mac restored.",
+      'mac.limit':"Two removals at most per 30-day period. Next one possible on {a}. Urgent? Email notchia.app@gmail.com.",
+      'mac.full':"All slots are taken: remove another Mac first.",
+      'mac.err_expired':"This link has expired. Request a new one below.",
     },
     es: {
       'nav.home':'Inicio','nav.pricing':'Precios','nav.pro':'Pasar a Pro',
@@ -196,6 +250,27 @@
       'portal.err_invalid':'Este enlace no es válido. Solicita uno nuevo.',
       'portal.err_generic':'No se pudo abrir el portal. Inténtalo de nuevo.',
       'footnote':'¿Una pregunta? <a href="/contact" class="underline">Contáctanos</a>.',
+      'mac.title':"Mis Mac",
+      'mac.sub':"¿Cambias de Mac? Quita el antiguo para liberar su plaza. Te enviamos un enlace seguro por email (válido 15 minutos).",
+      'mac.loading':"Cargando…",
+      'mac.monthly':"Pro mensual",
+      'mac.lifetime':"Pro de por vida",
+      'mac.count':"{n} de {max} Mac",
+      'mac.none':"Ningún Mac activado por ahora.",
+      'mac.empty':"Ninguna licencia activa para este email.",
+      'mac.first':"Activado el {a}",
+      'mac.seen':"Activado el {a}, visto el {b}",
+      'mac.removed':"Quitado el {a}",
+      'mac.remove':"Quitar",
+      'mac.remove_aria':"Quitar el Mac activado el {a}",
+      'mac.restore':"Restaurar",
+      'mac.restore_aria':"Restaurar el Mac activado el {a}",
+      'mac.confirm':"¿Quitar este Mac? NotchIA Pro se detendrá en él en su próxima comprobación, en 7 días como máximo si está conectado. Retiradas restantes en 30 días: {n}.",
+      'mac.done':"Mac quitado, su plaza está libre. En tu nuevo Mac, abre NotchIA, Ajustes, Licencia y pulsa «Comprobar ahora».",
+      'mac.restored':"Mac restaurado.",
+      'mac.limit':"Dos retiradas como máximo cada 30 días. La próxima será posible el {a}. ¿Urgente? Escribe a notchia.app@gmail.com.",
+      'mac.full':"Todas las plazas están ocupadas: quita antes otro Mac.",
+      'mac.err_expired':"Este enlace ha caducado. Solicita uno nuevo abajo.",
     },
     de: {
       'nav.home':'Startseite','nav.pricing':'Preise','nav.pro':'Pro holen',
@@ -220,6 +295,27 @@
       'portal.err_invalid':'Dieser Link ist nicht gültig. Fordere einen neuen an.',
       'portal.err_generic':'Portal konnte nicht geöffnet werden. Bitte erneut versuchen.',
       'footnote':'Eine Frage? <a href="/contact" class="underline">Kontaktiere uns</a>.',
+      'mac.title':"Meine Macs",
+      'mac.sub':"Neuer Mac? Entferne den alten, um seinen Platz freizugeben. Wir senden dir per E-Mail einen sicheren Link (15 Minuten gültig).",
+      'mac.loading':"Wird geladen…",
+      'mac.monthly':"Pro monatlich",
+      'mac.lifetime':"Pro lebenslang",
+      'mac.count':"{n} von {max} Macs",
+      'mac.none':"Noch kein Mac aktiviert.",
+      'mac.empty':"Keine aktive Lizenz für diese E-Mail.",
+      'mac.first':"Aktiviert am {a}",
+      'mac.seen':"Aktiviert am {a}, gesehen am {b}",
+      'mac.removed':"Entfernt am {a}",
+      'mac.remove':"Entfernen",
+      'mac.remove_aria':"Den am {a} aktivierten Mac entfernen",
+      'mac.restore':"Wiederherstellen",
+      'mac.restore_aria':"Den am {a} aktivierten Mac wiederherstellen",
+      'mac.confirm':"Diesen Mac entfernen? NotchIA Pro endet dort bei der nächsten Prüfung, spätestens nach 7 Tagen, wenn er online ist. Verbleibende Entfernungen in 30 Tagen: {n}.",
+      'mac.done':"Mac entfernt, sein Platz ist frei. Öffne auf deinem neuen Mac NotchIA, Einstellungen, Lizenz und klicke auf „Jetzt prüfen“.",
+      'mac.restored':"Mac wiederhergestellt.",
+      'mac.limit':"Höchstens zwei Entfernungen in 30 Tagen. Die nächste ist am {a} möglich. Dringend? Schreib an notchia.app@gmail.com.",
+      'mac.full':"Alle Plätze sind belegt: Entferne zuerst einen anderen Mac.",
+      'mac.err_expired':"Dieser Link ist abgelaufen. Fordere unten einen neuen an.",
     },
   };
 
@@ -313,6 +409,114 @@
   }
   mailForm('activateForm', 'activateMessage', '/api/license/resend', 'activate.ok');
   mailForm('portalForm', 'portalMessage', '/api/stripe/portal/request', 'portal.ok');
+  mailForm('macForm', 'macMessage', '/api/license/devices/request', 'portal.ok');
+
+  // ── Mes Mac ────────────────────────────────────────────────────────
+  let macToken = null;     // gardé en mémoire seulement, retiré de l'adresse
+  let macLicenses = null;
+  const macText = (k, v = {}) => dictNow()['mac.' + k].replace(/\{(\w+)\}/g, (_, n) => v[n]);
+  const macDate = (s) => new Date(s * 1000).toLocaleDateString(CURRENT_LANG, { day: 'numeric', month: 'long', year: 'numeric' });
+  const el = (tag, className, text) => {
+    const e = document.createElement(tag);
+    if (className) e.className = className;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+
+  function renderMacs() {
+    if (!macLicenses) return;
+    const list = document.getElementById('macList');
+    list.replaceChildren();
+    if (!macLicenses.length) list.append(el('p', 'text-sm', macText('empty')));
+    for (const l of macLicenses) {
+      const block = el('div');
+      const used = l.devices.filter((d) => !d.removed_at).length;
+      block.append(el('h3', 'text-sm font-semibold mb-2', macText(l.plan) + ' · ' + macText('count', { n: used, max: l.max })));
+      if (!l.devices.length) block.append(el('p', 'text-sm text-cream/70', macText('none')));
+      const ul = el('ul', 'space-y-2');
+      for (const d of l.devices) {
+        const li = el('li', 'flex flex-wrap items-center justify-between gap-3 text-sm');
+        const a = macDate(d.first_seen);
+        const label = macText(d.last_seen ? 'seen' : 'first', { a, b: d.last_seen && macDate(d.last_seen) });
+        li.append(el('span', d.removed_at ? 'text-cream/60' : '', d.removed_at ? label + '. ' + macText('removed', { a: macDate(d.removed_at) }) : label));
+        const action = d.removed_at ? 'restore' : 'remove';
+        const btn = el('button', 'cta-secondary py-2.5 px-5 rounded-full text-sm', macText(action));
+        btn.type = 'button';
+        btn.setAttribute('aria-label', macText(action + '_aria', { a }));
+        btn.addEventListener('click', () => changeMac(action, l, d));
+        li.append(btn);
+        ul.append(li);
+      }
+      block.append(ul);
+      list.append(block);
+    }
+    list.hidden = false;
+  }
+
+  async function callMacs(body) {
+    const res = await fetch('/api/license/devices', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: macToken, ...body }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) {
+      macLicenses = data.licenses;
+      document.getElementById('macForm').hidden = true;
+      renderMacs();
+      return true;
+    }
+    if (res.status === 401) { // lien périmé ou faux : retour au formulaire
+      macToken = macLicenses = null;
+      document.getElementById('macList').hidden = true;
+      document.getElementById('macForm').hidden = false;
+      showMessage('macMessage', data.error === 'expired' ? macText('err_expired') : dictNow()['portal.err_invalid'], false);
+    } else if (data.error === 'limit') showMessage('macMessage', macText('limit', { a: macDate(data.next) }), false);
+    else if (data.error === 'full') showMessage('macMessage', macText('full'), false);
+    else showMessage('macMessage', dictNow()[res.status === 429 ? 'err_rate' : 'portal.err_send'], false);
+    return false;
+  }
+
+  let macBusy = false;
+  async function changeMac(action, license, device) {
+    if (macBusy) return;
+    if (action === 'remove') {
+      if (!license.removals_left) {
+        showMessage('macMessage', macText('limit', { a: macDate(license.next_removal) }), false);
+        document.getElementById('macMessage').focus();
+        return;
+      }
+      if (!confirm(macText('confirm', { n: license.removals_left }))) return;
+    }
+    macBusy = true;
+    try {
+      if (await callMacs({ action, license: license.id, device: device.id })) {
+        showMessage('macMessage', macText(action === 'remove' ? 'done' : 'restored'), true);
+      }
+    } catch (e) {
+      showMessage('macMessage', dictNow()['portal.err_net'], false);
+    } finally {
+      macBusy = false;
+      document.getElementById('macMessage').focus(); // le bouton cliqué n'existe plus
+    }
+  }
+
+  async function openMacLink() {
+    const m = location.hash.match(/^#mac=([\w.-]+)$/);
+    if (!m) return;
+    macToken = m[1];
+    history.replaceState(null, '', location.pathname + location.search);
+    document.getElementById('macTitle').scrollIntoView({ block: 'start' });
+    showMessage('macMessage', macText('loading'), true);
+    try {
+      if (await callMacs({})) document.getElementById('macMessage').classList.add('hidden');
+    } catch (e) {
+      showMessage('macMessage', dictNow()['portal.err_net'], false);
+    }
+  }
+  openMacLink();
+  window.addEventListener('hashchange', openMacLink);
+  document.getElementById('lang-switch')?.addEventListener('change', renderMacs);
 </script>
 
 </body>

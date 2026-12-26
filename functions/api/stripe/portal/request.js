@@ -19,27 +19,14 @@
  *   CONTACT_FROM           — ex: "contact@notchia.app"
  */
 
+import { json, readEmailRequest } from "../../_email-request.js";
 import { signPortalToken } from "../_portal-token.js";
-import { checkRateD1, HOUR, DAY } from "../../_ratelimit.js";
-import { shortHash } from "../../license/_crypto.js";
-
-// Sans limite, n'importe qui pouvait inonder la boîte d'un client et vider le
-// quota Resend (100 mails/jour) dont dépend aussi la livraison des clés.
-const IP_LIMITS = [{ ms: HOUR, max: 5 }, { ms: DAY, max: 15 }];
-const EMAIL_LIMITS = [{ ms: HOUR, max: 3 }, { ms: DAY, max: 6 }];
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "https://notchia.app",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
 };
-
-function json(body, status = 200) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { "Content-Type": "application/json; charset=utf-8", ...CORS_HEADERS },
-  });
-}
 
 export async function onRequestOptions() {
   return new Response(null, { status: 204, headers: CORS_HEADERS });
@@ -56,35 +43,17 @@ export const onRequestPut = methodNotAllowed;
 export const onRequestDelete = methodNotAllowed;
 export const onRequestPatch = methodNotAllowed;
 
-export async function onRequestPost({ request, env, waitUntil }) {
+export async function onRequestPost(context) {
+  const { env, waitUntil } = context;
   // On répond toujours { ok: true } côté client pour éviter
   // l'énumération d'emails. On ne signale que les vraies erreurs de
-  // config service (503) — pas liées à l'existence d'un compte.
+  // config service (503), pas liées à l'existence d'un compte.
   if (!env.STRIPE_SECRET_KEY || !env.PORTAL_TOKEN_SECRET) {
     console.error("portal/request: missing STRIPE_SECRET_KEY or PORTAL_TOKEN_SECRET");
     return json({ error: "Service indisponible." }, 503);
   }
-
-  let payload;
-  try {
-    payload = await request.json();
-  } catch {
-    return json({ error: "JSON invalide." }, 400);
-  }
-
-  const email = typeof payload?.email === "string" ? payload.email.trim().toLowerCase() : "";
-  if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return json({ error: "Email invalide." }, 400);
-  }
-
-  const allowedLangs = ["fr", "en", "es", "de"];
-  let lang = (payload?.lang || "").toString().toLowerCase();
-  if (!allowedLangs.includes(lang)) lang = "fr";
-
-  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  let rate = await checkRateD1(env.DB, "portal-ip", ip, IP_LIMITS);
-  if (!rate.limited) rate = await checkRateD1(env.DB, "portal-email", await shortHash(email), EMAIL_LIMITS);
-  if (rate.limited) return json({ error: "Trop de demandes.", retryAfter: rate.retryAfter }, 429);
+  const { refused, email, lang } = await readEmailRequest(context, "portal");
+  if (refused) return refused;
 
   // Après la réponse : attendre Stripe puis l'envoi rendait la réponse plus
   // lente quand le compte existait, ce qui le révélait.
@@ -94,9 +63,16 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
 async function sendLink(env, email, lang) {
   const allowedLangs = ["fr", "en", "es", "de"];
-  // Lookup Stripe Customer par email. On NE révèle JAMAIS le résultat.
-  let customerId = null;
-  try {
+  // Stripe crée un client par achat : prendre le dernier cachait l'abonnement
+  // d'un client ayant acheté autre chose ensuite. Notre base sait lequel l'a.
+  const known = await env.DB?.prepare(`
+      SELECT stripe_customer_id AS id FROM licenses
+      WHERE lower(email) = ? AND plan = 'monthly' AND status IN ('active', 'past_due') AND stripe_customer_id IS NOT NULL
+      ORDER BY created_at DESC LIMIT 1
+    `).bind(email).first().catch(() => null);
+  let customerId = known?.id || null;
+  // Sinon, lookup Stripe Customer par email. On NE révèle JAMAIS le résultat.
+  if (!customerId) try {
     const lookupUrl = new URL("https://api.stripe.com/v1/customers");
     lookupUrl.searchParams.set("email", email);
     lookupUrl.searchParams.set("limit", "1");
@@ -126,7 +102,7 @@ async function sendLink(env, email, lang) {
     try {
       const token = await signPortalToken(customerId, env.PORTAL_TOKEN_SECRET);
       const link = `https://notchia.app/api/stripe/portal?token=${encodeURIComponent(token)}`;
-      await sendPortalEmail(env, email, link, lang);
+      await sendLinkEmail(env, email, link, lang, { subject: SUBJECTS[lang], ...BODY_TEXTS[lang] });
     } catch (e) {
       // On loggue côté serveur mais on ne propage RIEN au client :
       // toujours `{ ok: true }`.
@@ -173,13 +149,11 @@ const BODY_TEXTS = {
   },
 };
 
-function plainTextBody(link, lang) {
-  const t = BODY_TEXTS[lang] || BODY_TEXTS.en;
+function plainTextBody(link, t) {
   return `${t.intro}\n\n${link}\n\n${t.expires}\n\n${t.ignore}\n\nNotchIA`;
 }
 
-function htmlBody(link, lang) {
-  const t = BODY_TEXTS[lang] || BODY_TEXTS.en;
+function htmlBody(link, lang, t) {
   return `<!DOCTYPE html>
 <html lang="${lang}"><head><meta charset="UTF-8"><title>NotchIA</title></head>
 <body style="margin:0;padding:0;background:#F5F2EA;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0B0D12;">
@@ -209,14 +183,14 @@ function cleanResendKey(raw) {
   return i >= 0 ? s.slice(i) : s;
 }
 
-async function sendPortalEmail(env, email, link, lang) {
+/** Email d'un lien à usage court. `t` : { subject, intro, expires, ignore, cta }. */
+export async function sendLinkEmail(env, email, link, lang, t) {
   const apiKey = cleanResendKey(env.RESEND_API_KEY);
   if (!apiKey) {
     console.error("portal/request: RESEND_API_KEY missing, email not sent");
     return;
   }
   const from = (env.CONTACT_FROM || "contact@notchia.app").trim();
-  const subject = SUBJECTS[lang] || SUBJECTS.en;
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -227,13 +201,13 @@ async function sendPortalEmail(env, email, link, lang) {
     body: JSON.stringify({
       from: `NotchIA <${from}>`,
       to: [email],
-      subject,
-      text: plainTextBody(link, lang),
-      html: htmlBody(link, lang),
+      subject: t.subject,
+      text: plainTextBody(link, t),
+      html: htmlBody(link, lang, t),
     }),
   });
   if (!res.ok) {
-    const t = await res.text().catch(() => "");
-    console.error("portal/request: resend error", res.status, t.slice(0, 200));
+    const detail = await res.text().catch(() => "");
+    console.error("link email: resend error", res.status, detail.slice(0, 200));
   }
 }

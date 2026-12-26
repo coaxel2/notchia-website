@@ -33,3 +33,16 @@ export async function currentKey(row, privateKeyB64) {
   if (row.plan !== "monthly" || !row.expires_at || row.expires_at <= payload.exp) return row.key;
   return generateLicenseKey({ ...payload, exp: row.expires_at }, privateKeyB64);
 }
+
+/** Licences en cours d'une adresse d'achat, la plus récente d'abord. */
+export async function activeLicenses(db, email) {
+  const { results } = await db
+    .prepare(`
+      SELECT * FROM licenses
+      WHERE lower(email) = ? AND status IN ('active', 'past_due') AND (expires_at IS NULL OR expires_at > ?)
+      ORDER BY created_at DESC LIMIT 5
+    `)
+    .bind(email, Math.floor(Date.now() / 1000))
+    .all();
+  return results || [];
+}
