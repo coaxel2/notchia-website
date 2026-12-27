@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NotchIA 2.9.33 : tes rendez-vous rappelés dans l'encoche</title>
+<meta name="description" content="NotchIA 2.9.33 affiche tes rendez-vous dans l'encoche fermée 5 minutes avant, avec leur nom et le temps restant, et le chrono de Claude Code est juste quand Claude reprend tout seul." />
+<meta name="theme-color" content="#0B0D12" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#EDE8DC" media="(prefers-color-scheme: light)" />
+<meta name="author" content="NotchIA" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<link rel="icon" type="image/png" href="../favicon.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="canonical" href="https://notchia.app/blog/punctual-rooster-2-9-33" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="alternate" hreflang="fr" href="https://notchia.app/blog/punctual-rooster-2-9-33" />
+<link rel="alternate" hreflang="x-default" href="https://notchia.app/blog/punctual-rooster-2-9-33" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="NotchIA 2.9.33 : Punctual Rooster 🐓" />
+<meta property="og:description" content="NotchIA 2.9.33 affiche tes rendez-vous dans l'encoche fermée 5 minutes avant, avec leur nom et le temps restant, et le chrono de Claude Code est juste quand Claude reprend tout seul." />
+<meta property="og:url" content="https://notchia.app/blog/punctual-rooster-2-9-33" />
+<meta property="og:image" content="https://notchia.app/og-image.png?v=20260825" />
+<meta property="og:locale" content="fr_FR" />
+<meta property="article:published_time" content="2026-12-27" />
+<meta property="article:modified_time" content="2026-12-27" />
+<meta property="article:author" content="NotchIA" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="NotchIA 2.9.33 : Punctual Rooster 🐓" />
+<meta name="twitter:description" content="NotchIA 2.9.33 affiche tes rendez-vous dans l'encoche fermée 5 minutes avant, avec leur nom et le temps restant, et le chrono de Claude Code est juste quand Claude reprend tout seul." />
+<link rel="stylesheet" href="../fonts.css" />
+<link rel="stylesheet" href="../tailwind.css" />
+<style>
+  :root {
+    --ink: #0B0D12;
+    --cream: #EDE8DC;
+    --brand: linear-gradient(90deg, #A855F7 0%, #FF4D88 30%, #FF7A2D 60%, #4DA8FF 100%);
+  }
+  html, body { background: var(--ink); color: var(--cream); }
+  body { font-family: 'Instrument Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .grad-text { background-image: var(--brand); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+  h1 span.grad-text, h2 span.grad-text { display: inline-block; line-height: 1.15; padding-bottom: 0.08em; }
+  main h2 { font-family: 'Fraunces', serif; font-size: 1.75rem; margin-top: 2.5rem; margin-bottom: 0.75rem; }
+  main h3 { font-family: 'Instrument Sans', sans-serif; font-weight: 600; font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #EDE8DC; }
+  main p, main li { color: rgba(237,232,220,0.78); line-height: 1.65; }
+  main p { margin-bottom: 0.9rem; }
+  main ul { list-style: disc; padding-left: 1.4rem; margin-bottom: 0.9rem; }
+  main li { margin-bottom: 0.35rem; }
+  main a { color: #FF7A2D; text-decoration: underline; text-underline-offset: 3px; }
+  main a:hover { color: #FF4D88; }
+  .callout { background: linear-gradient(180deg, #14171F 0%, #0F1218 100%); border: 1px solid rgba(237,232,220,0.08); border-radius: 12px; padding: 1.1rem 1.25rem; margin: 1.5rem 0; }
+  .pro-badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: rgba(168,85,247,0.12); border: 1px solid rgba(168,85,247,0.35); color: #D6B4FE; vertical-align: middle; margin-left: 0.35rem; }
+  .btn-primary { background-image: var(--brand); color: #0B0D12 !important; padding: 0.7rem 1.3rem; border-radius: 10px; font-weight: 600; text-decoration: none !important; display: inline-block; }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-secondary { border: 1px solid rgba(237,232,220,0.25); color: #EDE8DC !important; padding: 0.7rem 1.3rem; border-radius: 10px; font-weight: 500; text-decoration: none !important; display: inline-block; }
+  .btn-secondary:hover { border-color: rgba(237,232,220,0.55); }
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; letter-spacing: 0.06em; color: rgba(237,232,220,0.55); text-transform: uppercase; }
+  code.inline { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: rgba(237,232,220,0.08); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+  details { border: 1px solid rgba(237,232,220,0.10); border-radius: 10px; padding: 1rem; margin: 0.8rem 0; background: #10131A; }
+  summary { cursor: pointer; color: #EDE8DC; font-weight: 600; }
+  details p { margin-top: 0.7rem; margin-bottom: 0; }
+  .shot { margin: 1.5rem 0; border: 1px solid rgba(237,232,220,0.10); border-radius: 12px; overflow: hidden; background: #10131A; }
+  .shot img, .shot video { width: 100%; height: auto; display: block; }
+  .shot figcaption { font-size: 0.85rem; line-height: 1.5; color: rgba(237,232,220,0.55); padding: 0.6rem 0.9rem; }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://notchia.app/blog/punctual-rooster-2-9-33#article",
+   "headline": "NotchIA 2.9.33 : tes rendez-vous rappelés dans l'encoche",
+   "description": "NotchIA 2.9.33 affiche tes rendez-vous dans l'encoche fermée 5 minutes avant, avec leur nom et le temps restant, et le chrono de Claude Code est juste quand Claude reprend tout seul.",
+   "datePublished": "2026-12-27",
+   "dateModified": "2026-12-27",
+   "inLanguage": "fr-FR",
+   "image": "https://notchia.app/og-image.png?v=20260825",
+   "author": {
+    "@type": "Organization",
+    "name": "NotchIA",
+    "url": "https://notchia.app/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "NotchIA",
+    "url": "https://notchia.app/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://notchia.app/logo-512.png"
+    }
+   },
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://notchia.app/blog/punctual-rooster-2-9-33"
+   },
+   "wordCount": 380
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://notchia.app/blog/punctual-rooster-2-9-33#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Quand le rappel d'un rendez-vous s'affiche-t-il ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "5 minutes avant le rendez-vous, pendant quelques secondes, dans l'encoche fermée. Tu vois son nom et le temps restant."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Que se passe-t-il si l'encoche est ouverte ou si je suis en plein écran ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Le rappel attend, tant que le rendez-vous n'a pas commencé. C'est pareil pendant un jeu."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Les événements sur toute la journée sont-ils rappelés ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Non. Seuls les rendez-vous qui ont une heure sont rappelés."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Comment couper les rappels ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Dans Réglages, Calendrier."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://notchia.app/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://notchia.app/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "2.9.33",
+     "item": "https://notchia.app/blog/punctual-rooster-2-9-33"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="font-sans min-h-screen">
+<header class="max-w-3xl mx-auto px-6 py-8 flex items-center justify-between">
+  <a href="/" class="flex items-center gap-2">
+    <img src="../logo.png" alt="NotchIA" class="h-8 w-8" />
+    <span class="font-display text-xl">NotchIA</span>
+  </a>
+  <nav class="flex flex-wrap justify-end items-center gap-3 sm:gap-6 text-sm text-cream/70">
+    <a href="/" class="hover:text-cream">Accueil</a>
+    <a href="/features" class="hover:text-cream">Fonctionnalités</a>
+    <a href="/pricing" class="hover:text-cream">Tarifs</a>
+  </nav>
+</header>
+<main class="max-w-3xl mx-auto px-6 pt-4 pb-24">
+  <section class="mb-6">
+    <p class="eyebrow mb-3">Notes de version · 2.9.33</p>
+    <h1 class="font-display text-4xl md:text-5xl mb-4 leading-tight">Punctual Rooster : tes rendez-vous rappelés dans <span class="grad-text">l'encoche</span></h1>
+    <p class="text-cream/55 text-sm">Par NotchIA · 27 décembre 2026 · 2 min de lecture</p>
+  </section>
+
+  <p>La 2.9.33, publiée le 27 décembre 2026, te rappelle tes rendez-vous <strong>dans l'encoche fermée, 5 minutes avant</strong>. Elle corrige aussi le chrono de Claude Code quand Claude reprend tout seul.</p>
+
+  <h2>Tes rendez-vous, rappelés 5 minutes avant</h2>
+  <p>L'encoche fermée affiche le nom du rendez-vous et le temps restant, pendant quelques secondes.</p>
+  <ul>
+    <li><strong>Deux rendez-vous à la même heure</strong> passent l'un après l'autre.</li>
+    <li><strong>Encoche ouverte, plein écran ou jeu</strong> : le rappel attend, tant que le rendez-vous n'a pas commencé.</li>
+    <li><strong>Événements sur toute la journée</strong> : ils ne sont pas rappelés.</li>
+    <li>Les rappels se coupent dans Réglages, Calendrier.</li>
+  </ul>
+  <p>Pour être honnête : ce rappel existait déjà dans l'app, mais il ne s'affichait pas avec les réglages d'origine. C'est corrigé.</p>
+
+  <h2>Claude Code : un chrono juste <span class="pro-badge">Pro</span></h2>
+  <p>Le chrono est maintenant juste quand Claude reprend tout seul, ou quand une autre session lui écrit.</p>
+
+  <h2>Questions fréquentes</h2>
+  <details>
+    <summary>Quand le rappel d'un rendez-vous s'affiche-t-il ?</summary>
+    <p>5 minutes avant le rendez-vous, pendant quelques secondes, dans l'encoche fermée. Tu vois son nom et le temps restant.</p>
+  </details>
+  <details>
+    <summary>Que se passe-t-il si l'encoche est ouverte ou si je suis en plein écran ?</summary>
+    <p>Le rappel attend, tant que le rendez-vous n'a pas commencé. C'est pareil pendant un jeu.</p>
+  </details>
+  <details>
+    <summary>Les événements sur toute la journée sont-ils rappelés ?</summary>
+    <p>Non. Seuls les rendez-vous qui ont une heure sont rappelés.</p>
+  </details>
+  <details>
+    <summary>Comment couper les rappels ?</summary>
+    <p>Dans Réglages, Calendrier.</p>
+  </details>
+
+  <h2>Comment l'obtenir</h2>
+  <p><strong>Déjà utilisateur ?</strong> L'auto-update Sparkle te propose la 2.9.33 automatiquement. Pour forcer : menu NotchIA → <em>Vérifier les mises à jour</em>.</p>
+  <p><strong>Nouvel utilisateur ?</strong> Prends le <a href="/install">.dmg depuis la page d'installation</a>, ou passe par Homebrew : <code class="inline">brew install --cask coaxel2/notchia/notchia</code>. L'app te propose ensuite elle-même la dernière version.</p>
+
+  <div class="callout">
+    <p><strong>L'auteur.</strong> L'auteur est développeur indépendant et créateur de NotchIA, app macOS qui transforme l'encoche du MacBook en centre de contrôle interactif. Ce changelog est rédigé à chaque release. Contact : <a href="mailto:notchia.app@gmail.com">notchia.app@gmail.com</a>.</p>
+  </div>
+  <div class="mt-10 flex flex-col sm:flex-row gap-3 sm:items-center">
+    <a href="/#telecharger" class="btn-primary">Télécharger NotchIA</a>
+    <a href="/changelog" class="btn-secondary">Changelog complet</a>
+  </div>
+  <p class="mt-10 text-sm"><a href="/blog/bright-dolphin-2-9-32" class="text-cream/55 hover:text-cream">← Version précédente : 2.9.32</a> · <a href="/blog/" class="text-cream/55 hover:text-cream">Tous les articles</a></p>
+  <!-- liens:debut -->
+  <aside class="nia-more" aria-label="À lire aussi">
+    <style>.nia-more{margin-top:3rem;padding-top:1.5rem;border-top:1px solid rgba(237,232,220,.1)}.nia-more h2{font-family:'Fraunces',serif;font-size:1.4rem;margin:0 0 .75rem}.nia-more ul{list-style:disc;padding-left:1.4rem;margin:0 0 1.5rem}.nia-more li{margin-bottom:.4rem;color:rgba(237,232,220,.78)}.nia-more li a{color:#FF7A2D;text-decoration:underline;text-underline-offset:3px}.nia-offer{background:linear-gradient(180deg,#14171F 0%,#0F1218 100%);border:1px solid rgba(168,85,247,.25);border-radius:14px;padding:1.2rem 1.3rem}.nia-offer p{margin:0 0 .9rem;color:rgba(237,232,220,.85)}.nia-offer .nia-btns{display:flex;flex-wrap:wrap;gap:.6rem}.nia-offer a{display:inline-block;padding:.65rem 1.2rem;border-radius:10px;font-weight:600;text-decoration:none!important}.nia-offer a.nia-p{background-image:linear-gradient(90deg,#A855F7 0%,#FF4D88 30%,#FF7A2D 60%,#4DA8FF 100%);color:#0B0D12!important}.nia-offer a.nia-s{border:1px solid rgba(237,232,220,.25);color:#EDE8DC!important}</style>
+    <h2>À lire aussi</h2>
+    <ul>
+      <li><a href="/blog/bright-dolphin-2-9-32">Version précédente : NotchIA 2.9.32 : tes services de vidéo, passés en revue un par un</a></li>
+      <li><a href="/blog/suivre-claude-code-encoche-macbook">Suivre Claude Code et Codex depuis l'encoche du Mac</a></li>
+      <li><a href="/blog/meilleure-app-encoche-macbook-2026">Meilleure app pour l'encoche du MacBook en 2026 : comparatif</a></li>
+      <li><a href="/changelog">Journal de toutes les versions</a></li>
+    </ul>
+    <div class="nia-offer">
+      <p>NotchIA est gratuit. Le Pro (IA en direct, fichiers, presse-papiers) coûte 2,99 €/mois ou 24,99 € à vie.</p>
+      <div class="nia-btns"><a class="nia-p" href="/install">Télécharger NotchIA</a><a class="nia-s" href="/pricing">Voir les tarifs</a></div>
+    </div>
+  </aside>
+  <!-- liens:fin -->
+</main>
+<footer class="border-t border-cream/10 mt-12">
+  <div class="max-w-3xl mx-auto px-6 py-10 text-sm text-cream/50 flex flex-col md:flex-row gap-4 md:gap-8 md:items-center md:justify-between">
+    <div>© 2026 NotchIA</div>
+    <nav class="flex flex-wrap gap-x-5 gap-y-2">
+      <a href="/mentions-legales" class="hover:text-cream">Mentions légales</a>
+      <a href="/cgv" class="hover:text-cream">CGV</a>
+      <a href="/privacy" class="hover:text-cream">Confidentialité</a>
+      <a href="/refund" class="hover:text-cream">Remboursement</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # NotchIA
 
-> NotchIA est une app macOS indépendante (éditeur en France) qui transforme l'encoche du MacBook en centre de contrôle : suivi en direct de Claude Code et ChatGPT Codex (15 états d'activité, jetons, quotas), médias, calendrier, étagère de fichiers, Digest d'actualité résumé par Apple Intelligence sur l'appareil, Concentration. Version actuelle : 2.9.32 « Bright Dolphin » (27 décembre 2026). Essentiel gratuit à vie ; Pro à 2,99 €/mois ou 24,99 € à vie, avec un essai gratuit de 3 jours depuis l'app.
+> NotchIA est une app macOS indépendante (éditeur en France) qui transforme l'encoche du MacBook en centre de contrôle : suivi en direct de Claude Code et ChatGPT Codex (15 états d'activité, jetons, quotas), médias, calendrier, étagère de fichiers, Digest d'actualité résumé par Apple Intelligence sur l'appareil, Concentration. Version actuelle : 2.9.33 « Punctual Rooster » (27 décembre 2026). Essentiel gratuit à vie ; Pro à 2,99 €/mois ou 24,99 € à vie, avec un essai gratuit de 3 jours depuis l'app.
 
 Faits clés, vérifiés dans l'app :
 
@@ -42,6 +42,7 @@ Faits clés, vérifiés dans l'app :
 
 ## Notes de version
 
+- [2.9.33 « Punctual Rooster »](https://notchia.app/blog/punctual-rooster-2-9-33) : rappel des rendez-vous dans l'encoche fermée 5 minutes avant (nom et temps restant) ; chrono de Claude Code juste quand Claude reprend tout seul ou qu'une autre session lui écrit.
 - [2.9.32 « Bright Dolphin »](https://notchia.app/blog/bright-dolphin-2-9-32) : services de vidéo passés en revue un par un ; image du programme dans plus de cas quand le site la publie, sinon logo du site ; YouTube reconnu pendant la publicité ; l'encoche ne clignote plus à la reprise.
 - [2.9.31 « Watchful Raccoon »](https://notchia.app/blog/watchful-raccoon-2-9-31) : image du programme quand HBO Max, Netflix, Disney+ ou Prime Video la publient, sinon logo du site ; image gardée pendant la publicité ; avec deux Chrome ouverts, lecture de celui qui joue ; catégories du Digest traduites.
 - [2.9.30 « Vivid Flamingo »](https://notchia.app/blog/vivid-flamingo-2-9-30) : pour une vidéo dans le navigateur, miniature du programme quand sa page en donne une, sinon logo du site, à la place du logo de Chrome.
