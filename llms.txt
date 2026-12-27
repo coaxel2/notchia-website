@@ -1,6 +1,6 @@
 # NotchIA
 
-> NotchIA est une app macOS indépendante (éditeur en France) qui transforme l'encoche du MacBook en centre de contrôle : suivi en direct de Claude Code et ChatGPT Codex (15 états d'activité, jetons, quotas), médias, calendrier, étagère de fichiers, Digest d'actualité résumé par Apple Intelligence sur l'appareil, Concentration. Version actuelle : 2.9.30 « Vivid Flamingo » (27 décembre 2026). Essentiel gratuit à vie ; Pro à 2,99 €/mois ou 24,99 € à vie, avec un essai gratuit de 3 jours depuis l'app.
+> NotchIA est une app macOS indépendante (éditeur en France) qui transforme l'encoche du MacBook en centre de contrôle : suivi en direct de Claude Code et ChatGPT Codex (15 états d'activité, jetons, quotas), médias, calendrier, étagère de fichiers, Digest d'actualité résumé par Apple Intelligence sur l'appareil, Concentration. Version actuelle : 2.9.31 « Watchful Raccoon » (27 décembre 2026). Essentiel gratuit à vie ; Pro à 2,99 €/mois ou 24,99 € à vie, avec un essai gratuit de 3 jours depuis l'app.
 
 Faits clés, vérifiés dans l'app :
 
@@ -42,6 +42,7 @@ Faits clés, vérifiés dans l'app :
 
 ## Notes de version
 
+- [2.9.31 « Watchful Raccoon »](https://notchia.app/blog/watchful-raccoon-2-9-31) : image du programme quand HBO Max, Netflix, Disney+ ou Prime Video la publient, sinon logo du site ; image gardée pendant la publicité ; avec deux Chrome ouverts, lecture de celui qui joue ; catégories du Digest traduites.
 - [2.9.30 « Vivid Flamingo »](https://notchia.app/blog/vivid-flamingo-2-9-30) : pour une vidéo dans le navigateur, miniature du programme quand sa page en donne une, sinon logo du site, à la place du logo de Chrome.
 - [2.9.29 « Faithful Koala »](https://notchia.app/blog/faithful-koala-2-9-29) : abonnement Pro actif après chaque renouvellement, mots de passe ignorés par l'historique du presse-papiers, accord demandé avant d'ajouter la ligne de statut à Claude Code, téléchargement de vidéos réparé.
 - [2.9.28 « Playful Fox »](https://notchia.app/blog/playful-fox-2-9-28) : onglet Jeux gratuit (jeux reconnus, parties chronométrées), encoche plus étroite quand on masque des onglets, essai de NotchIA Pro pendant 3 jours.
