@@ -190,10 +190,10 @@
    "applicationSubCategory": "MenuBarApp",
    "operatingSystem": "macOS 15.0+",
    "processorRequirements": "Apple Silicon or Intel",
-   "softwareVersion": "2.9.29",
+   "softwareVersion": "2.9.30",
    "releaseNotes": "https://notchia.app/changelog",
    "datePublished": "2026-04-12",
-   "dateModified": "2026-12-26",
+   "dateModified": "2026-12-27",
    "inLanguage": [
     "fr"
    ],
@@ -238,7 +238,7 @@
     "Mode LSUIElement (pas d'icône Dock)",
     "Auto-update Sparkle avec signature EdDSA",
     "Aucune télémétrie, traitement local",
-    "Logo du service de streaming (YouTube, Twitch, SoundCloud) sous la pochette, résolu localement",
+    "Vidéo dans le navigateur : miniature du programme quand sa page en donne une, sinon logo du site",
     "Notifications cliquables : retour direct au terminal ou à l'IDE de la session concernée",
     "Clic sur une session IA : la fenêtre où travaille l'agent passe au premier plan (terminal avec l'onglet exact dans Terminal et iTerm2, VS Code, app ChatGPT)",
     "Ouverture animée depuis l'encoche matérielle (ressort) et changement d'onglet en fondu enchaîné, simple fondu si « Réduire les animations » est activé",
@@ -344,7 +344,7 @@
      "name": "Does NotchIA collect data?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. NotchIA collects no usage data and sends no telemetry. The calendar, clipboard, Concentration, AI assistants, and Shelf summary modules all run 100% locally. Claude Code and Codex session logs are read from the local disk: never uploaded. The Shelf file summary is generated on-device by Apple Intelligence (Foundation Models). The Digest module fetches your public RSS feeds directly from your Mac, and the summary is also generated on-device: never sent to OpenAI, Anthropic, or our servers. Only outbound connections: Sparkle auto-update (EdDSA signed), license validation (email + key), and fetching of the RSS feeds you configured yourself."
+      "text": "No. NotchIA collects no usage data and sends no telemetry. The calendar, clipboard, Concentration, AI assistants, and Shelf summary modules all run 100% locally. Claude Code and Codex session logs are read from the local disk: never uploaded. The Shelf file summary is generated on-device by Apple Intelligence (Foundation Models). The Digest module fetches your public RSS feeds directly from your Mac, and the summary is also generated on-device: never sent to OpenAI, Anthropic, or our servers. Outbound connections: Sparkle auto-update (EdDSA signed), license validation (email + key), the RSS feeds you configured, lyrics (lrclib), weather (Open-Meteo) and, for a video in your browser, the site you are already watching, without your cookies."
      }
     },
     {
@@ -1033,7 +1033,7 @@
             <span class="absolute inline-flex h-full w-full rounded-full bg-magenta opacity-75 animate-ping"></span>
             <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-magenta"></span>
           </span>
-          <span class="font-mono" data-i18n="hero.build">build 2.9.29: available</span>
+          <span class="font-mono" data-i18n="hero.build">build 2.9.30: available</span>
         </span>
       </div>
       <div class="flex items-center gap-4 sm:gap-6 text-[11px] sm:text-xs text-mist font-mono">
@@ -1211,7 +1211,7 @@
         </h2>
       </div>
       <div class="lg:col-span-7 text-fog leading-relaxed">
-        <p class="text-base sm:text-lg" data-i18n-html="about.lede"><strong class="text-cream">NotchIA</strong> is an independent French macOS application, available since April 2026 in version <strong class="text-cream">2.9.29</strong> (December 2026). It turns the MacBook notch, or the menu bar on Macs without a physical notch, into an interactive control center, bundling 14 native modules: multi-source media player (Apple Music, Spotify, YouTube Music), calendar, on-device AI Digest powered by <strong class="text-cream">Apple Intelligence (Foundation Models)</strong>, Concentration with stats, clipboard history, real-time integration of <strong class="text-cream">Claude Code and ChatGPT Codex</strong> with fifteen activity states, file conversion, system HUD, and the Sneak Peek Engine. Freemium model: Essential free for life, Pro at <strong class="text-cream">€2.99/month</strong> or <strong class="text-cream">€24.99 lifetime</strong>. Runs <strong class="text-cream">100% locally</strong>, no telemetry, compatible with macOS 15 Sequoia or newer (Apple Silicon and Intel).</p>
+        <p class="text-base sm:text-lg" data-i18n-html="about.lede"><strong class="text-cream">NotchIA</strong> is an independent French macOS application, available since April 2026 in version <strong class="text-cream">2.9.30</strong> (December 2026). It turns the MacBook notch, or the menu bar on Macs without a physical notch, into an interactive control center, bundling 14 native modules: multi-source media player (Apple Music, Spotify, YouTube Music), calendar, on-device AI Digest powered by <strong class="text-cream">Apple Intelligence (Foundation Models)</strong>, Concentration with stats, clipboard history, real-time integration of <strong class="text-cream">Claude Code and ChatGPT Codex</strong> with fifteen activity states, file conversion, system HUD, and the Sneak Peek Engine. Freemium model: Essential free for life, Pro at <strong class="text-cream">€2.99/month</strong> or <strong class="text-cream">€24.99 lifetime</strong>. Runs <strong class="text-cream">100% locally</strong>, no telemetry, compatible with macOS 15 Sequoia or newer (Apple Silicon and Intel).</p>
       </div>
     </div>
 
@@ -1227,7 +1227,7 @@
       </div>
       <div class="bg-ink2 p-5">
         <div class="eyebrow text-mist mb-1" data-i18n="about.kf3.k">Version</div>
-        <div class="text-cream text-sm sm:text-base" data-i18n="about.kf3.v">2.9.29 · December 2026</div>
+        <div class="text-cream text-sm sm:text-base" data-i18n="about.kf3.v">2.9.30 · December 2026</div>
       </div>
       <div class="bg-ink2 p-5">
         <div class="eyebrow text-mist mb-1" data-i18n="about.kf4.k">Platform</div>
@@ -1980,7 +1980,7 @@
           <h3 class="font-medium text-cream text-base sm:text-lg pr-4" data-i18n="faq.q7">Does NotchIA collect data?</h3>
           <svg class="flex-none text-fog transition group-open:rotate-180" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"></path></svg>
         </summary>
-        <p class="mt-4 text-fog text-sm sm:text-base leading-relaxed" data-i18n-html="faq.a7"><span class="text-cream">No.</span> NotchIA collects no usage data and sends no telemetry. The calendar, clipboard, Concentration, AI assistants, and Shelf summary modules all run <span class="text-cream">100% locally</span>. Claude Code and Codex session logs are read from the local disk: never uploaded. The Shelf file summary is generated <span class="text-cream">on-device</span> by Apple Intelligence (Foundation Models). The Digest module fetches your public RSS feeds directly from your Mac, and the summary is also generated on-device: <span class="text-cream">never sent to OpenAI, Anthropic, or our servers</span>. Only outbound connections: Sparkle auto-update (EdDSA signed), license validation (email + key), and fetching of the RSS feeds you configured yourself.</p>
+        <p class="mt-4 text-fog text-sm sm:text-base leading-relaxed" data-i18n-html="faq.a7"><span class="text-cream">No.</span> NotchIA collects no usage data and sends no telemetry. The calendar, clipboard, Concentration, AI assistants, and Shelf summary modules all run <span class="text-cream">100% locally</span>. Claude Code and Codex session logs are read from the local disk: never uploaded. The Shelf file summary is generated <span class="text-cream">on-device</span> by Apple Intelligence (Foundation Models). The Digest module fetches your public RSS feeds directly from your Mac, and the summary is also generated on-device: <span class="text-cream">never sent to OpenAI, Anthropic, or our servers</span>. Outbound connections: Sparkle auto-update (EdDSA signed), license validation (email + key), the RSS feeds you configured, lyrics (lrclib), weather (Open-Meteo) and, for a video in your browser, the site you are already watching, without your cookies.</p>
       </details>
 
       <details class="group rounded-2xl border border-line bg-ink2 p-5 sm:p-6">
@@ -2185,7 +2185,7 @@
       <nav class="flex items-center gap-2" aria-label="Langues">
         <a href="/" data-no-lang-rewrite="" class="hover:text-cream">FR</a><span aria-hidden="true">·</span><a href="/en/" data-no-lang-rewrite="" class="hover:text-cream">EN</a><span aria-hidden="true">·</span><a href="/es/" data-no-lang-rewrite="" class="hover:text-cream">ES</a><span aria-hidden="true">·</span><a href="/de/" data-no-lang-rewrite="" class="hover:text-cream">DE</a>
       </nav>
-      <span>v2.9.29 · 2026-12-26</span>
+      <span>v2.9.30 · 2026-12-27</span>
     </div>
   </div>
 </footer>
@@ -2205,7 +2205,7 @@
     'shot.agenda':'L\'onglet Calendrier avec la grille du mois et les prochains rendez-vous.',
     'shot.digest':'L\'onglet Digest affichant un résumé d\'actualité généré en local par Apple Intelligence.',
     'shot.prod':'L\'onglet Étagère avec ses zones de dépôt : conversion, résumé de PDF et téléchargement de vidéo.', 'shot.focus':'L\'onglet Concentration avec le minuteur en cours et les statistiques de sessions.',
-    'hero.build':'build 2.9.29 : disponible',
+    'hero.build':'build 2.9.30 : disponible',
     'nav.ia':'IA', 'nav.medias': 'Médias', 'nav.agenda': 'Agenda', 'nav.digest': 'Digest',
     'nav.productivity':'Productivité', 'nav.system': 'Système',
     'nav.pricing':'Tarif', 'nav.faq': 'FAQ', 'nav.download': 'Télécharger',
@@ -2292,7 +2292,7 @@
     'faq.q6':'Quels lecteurs musicaux sont supportés ?',
     'faq.a6':'NotchIA supporte nativement <span class="text-cream">Apple Music, Spotify, YouTube Music</span> et toute application utilisant l\'API Now Playing de macOS. L\'encoche affiche la pochette avec couleur dominante extraite, les contrôles personnalisables et les paroles synchronisées en temps réel via lrclib (26 langues).',
     'faq.q7':'NotchIA collecte-t-il des données ?',
-    'faq.a7':'<span class="text-cream">Non.</span> NotchIA ne collecte aucune donnée d\'usage et n\'envoie aucune télémétrie. Les modules calendrier, presse-papiers, Concentration, assistants IA et résumé Shelf fonctionnent <span class="text-cream">100% localement</span>. Les journaux de session Claude Code / Codex sont lus depuis le disque local : jamais envoyés. Le résumé d\'un fichier dans le Shelf est généré <span class="text-cream">on-device</span> par Apple Intelligence (Foundation Models). Le module Digest fetch tes flux RSS publics directement depuis ton Mac, et le résumé est lui aussi généré on-device : <span class="text-cream">jamais d\'envoi vers OpenAI, Anthropic ou nos serveurs</span>. Seules connexions sortantes : auto-update Sparkle (signature EdDSA), validation de licence (email + clé), fetch des flux RSS que tu as toi-même configurés.',
+    'faq.a7':'<span class="text-cream">Non.</span> NotchIA ne collecte aucune donnée d\'usage et n\'envoie aucune télémétrie. Les modules calendrier, presse-papiers, Concentration, assistants IA et résumé Shelf fonctionnent <span class="text-cream">100% localement</span>. Les journaux de session Claude Code / Codex sont lus depuis le disque local : jamais envoyés. Le résumé d\'un fichier dans le Shelf est généré <span class="text-cream">on-device</span> par Apple Intelligence (Foundation Models). Le module Digest fetch tes flux RSS publics directement depuis ton Mac, et le résumé est lui aussi généré on-device : <span class="text-cream">jamais d\'envoi vers OpenAI, Anthropic ou nos serveurs</span>. Connexions sortantes : auto-update Sparkle (signature EdDSA), validation de licence (email + clé), flux RSS que tu as configurés, paroles (lrclib), météo (Open-Meteo) et, pour une vidéo dans ton navigateur, le site que tu regardes déjà, sans tes cookies.',
     'faq.q9':'Qu\'est-ce que Digest et comment fonctionne-t-il ?',
     'faq.a9':'<span class="text-cream">Digest</span> est un nouvel onglet <span class="text-cream">gratuit</span> ajouté en 2.8.0 (Wise Owl 🦉). Tu colles tes flux RSS/Atom préférés, tu écris en langage naturel ce qui t\'intéresse (ex&nbsp;: « IA vidéo, macOS 26, SwiftUI »), et Apple Intelligence, Foundation Models on-device, filtre, résume et priorise. Brief court à scanner en 30 secondes, directement dans l\'encoche. Le dernier brief est conservé pour éviter la régénération en boucle. <span class="text-cream">100% local</span> : les flux sont fetched depuis ton Mac, les résumés générés sur ton CPU/GPU, <b class="text-cream">jamais d\'appel</b> vers un fournisseur IA tiers ou nos serveurs. Requiert <span class="text-cream">macOS 26+</span> pour Apple Intelligence ; sur macOS 15, dégradation gracieuse (viewer brut sans résumé IA).',
     'faq.q10':'NotchIA fait-il partie des meilleures apps Mac à installer en 2026 ?',
@@ -2429,10 +2429,10 @@
     'about.eyebrow':'§à propos · 60 secondes',
     'about.title1':"Qu'est-ce que",
     'about.title2':'NotchIA ?',
-    'about.lede':'<strong class="text-cream">NotchIA</strong> est une application macOS indépendante française, disponible depuis avril 2026 dans sa version <strong class="text-cream">2.9.29</strong> (décembre 2026). Elle transforme l\'encoche du MacBook, ou la barre de menu sur les Mac sans encoche, en centre de contrôle interactif, avec 14 modules natifs : lecteur multi-source (Apple Music, Spotify, YouTube Music), calendrier, Digest IA on-device basé sur <strong class="text-cream">Apple Intelligence (Foundation Models)</strong>, Concentration avec statistiques, presse-papiers historique, intégration en direct de <strong class="text-cream">Claude Code et ChatGPT Codex</strong> avec quinze états d\'activité, conversion de fichiers, HUD système et Sneak Peek Engine. Modèle freemium : Essentiel gratuit à vie, Pro à <strong class="text-cream">2,99 €/mois</strong> ou <strong class="text-cream">24,99 € à vie</strong>. Fonctionnement <strong class="text-cream">100 % local</strong>, sans télémétrie, compatible macOS 15 Sequoia ou plus récent (Apple Silicon et Intel).',
+    'about.lede':'<strong class="text-cream">NotchIA</strong> est une application macOS indépendante française, disponible depuis avril 2026 dans sa version <strong class="text-cream">2.9.30</strong> (décembre 2026). Elle transforme l\'encoche du MacBook, ou la barre de menu sur les Mac sans encoche, en centre de contrôle interactif, avec 14 modules natifs : lecteur multi-source (Apple Music, Spotify, YouTube Music), calendrier, Digest IA on-device basé sur <strong class="text-cream">Apple Intelligence (Foundation Models)</strong>, Concentration avec statistiques, presse-papiers historique, intégration en direct de <strong class="text-cream">Claude Code et ChatGPT Codex</strong> avec quinze états d\'activité, conversion de fichiers, HUD système et Sneak Peek Engine. Modèle freemium : Essentiel gratuit à vie, Pro à <strong class="text-cream">2,99 €/mois</strong> ou <strong class="text-cream">24,99 € à vie</strong>. Fonctionnement <strong class="text-cream">100 % local</strong>, sans télémétrie, compatible macOS 15 Sequoia ou plus récent (Apple Silicon et Intel).',
     'about.kf1.k':'Catégorie', 'about.kf1.v': 'macOS notch utility · menu bar app',
     'about.kf2.k':'Développeur', 'about.kf2.v': 'Indépendant · France',
-    'about.kf3.k':'Version', 'about.kf3.v': '2.9.29 · décembre 2026',
+    'about.kf3.k':'Version', 'about.kf3.v': '2.9.30 · décembre 2026',
     'about.kf4.k':'Plateforme', 'about.kf4.v': 'macOS 15.0+ · Apple Silicon · Intel',
     'about.kf5.k':'Modules', 'about.kf5.v': '14 natifs · 15 états IA en direct',
     'about.kf6.k':'Tarif', 'about.kf6.v': 'Gratuit · 2,99 €/mois · 24,99 € à vie',
@@ -2578,7 +2578,7 @@
     'shot.agenda':'Calendar tab with the month grid and upcoming appointments.',
     'shot.digest':'Digest tab showing a news summary generated on-device by Apple Intelligence.',
     'shot.prod':'Shelf tab with its drop zones: conversion, PDF summary and video download.', 'shot.focus':'The Focus tab with the running timer and session statistics.',
-    'hero.build':'build 2.9.29: available',
+    'hero.build':'build 2.9.30: available',
     'nav.ia':'AI', 'nav.medias': 'Media', 'nav.agenda': 'Calendar', 'nav.digest': 'Digest',
     'nav.productivity':'Productivity', 'nav.system': 'System',
     'nav.pricing':'Pricing', 'nav.faq': 'FAQ', 'nav.download': 'Download',
@@ -2665,7 +2665,7 @@
     'faq.q6':'Which music players are supported?',
     'faq.a6':'NotchIA natively supports <span class="text-cream">Apple Music, Spotify, YouTube Music</span> and any app using the macOS Now Playing API. The notch displays the album art with extracted dominant color, customizable controls, and real-time synced lyrics via lrclib (26 languages).',
     'faq.q7':'Does NotchIA collect data?',
-    'faq.a7':'<span class="text-cream">No.</span> NotchIA collects no usage data and sends no telemetry. The calendar, clipboard, Concentration, AI assistants, and Shelf summary modules all run <span class="text-cream">100% locally</span>. Claude Code and Codex session logs are read from the local disk: never uploaded. The Shelf file summary is generated <span class="text-cream">on-device</span> by Apple Intelligence (Foundation Models). The Digest module fetches your public RSS feeds directly from your Mac, and the summary is also generated on-device: <span class="text-cream">never sent to OpenAI, Anthropic, or our servers</span>. Only outbound connections: Sparkle auto-update (EdDSA signed), license validation (email + key), and fetching of the RSS feeds you configured yourself.',
+    'faq.a7':'<span class="text-cream">No.</span> NotchIA collects no usage data and sends no telemetry. The calendar, clipboard, Concentration, AI assistants, and Shelf summary modules all run <span class="text-cream">100% locally</span>. Claude Code and Codex session logs are read from the local disk: never uploaded. The Shelf file summary is generated <span class="text-cream">on-device</span> by Apple Intelligence (Foundation Models). The Digest module fetches your public RSS feeds directly from your Mac, and the summary is also generated on-device: <span class="text-cream">never sent to OpenAI, Anthropic, or our servers</span>. Outbound connections: Sparkle auto-update (EdDSA signed), license validation (email + key), the RSS feeds you configured, lyrics (lrclib), weather (Open-Meteo) and, for a video in your browser, the site you are already watching, without your cookies.',
     'faq.q9':'What is Digest and how does it work?',
     'faq.a9':'<span class="text-cream">Digest</span> is a new <span class="text-cream">free</span> tab added in 2.8.0 (Wise Owl 🦉). You paste your favorite RSS/Atom feeds, you write what matters in plain language (e.g.&nbsp;"AI video, macOS 26, SwiftUI"), and Apple Intelligence, on-device Foundation Models, filters, summarizes, and prioritizes. A short brief to scan in 30 seconds, right in the notch. The latest brief is kept to avoid regenerating on every reopen. <span class="text-cream">100% local</span>: feeds are fetched from your Mac, summaries are generated on your CPU/GPU, <b class="text-cream">no call</b> to a third-party AI provider or our servers. Requires <span class="text-cream">macOS 26+</span> for Apple Intelligence; on macOS 15, graceful fallback (raw viewer without AI summary).',
     'faq.q10':'Is NotchIA one of the best Mac apps to install in 2026?',
@@ -2802,10 +2802,10 @@
     'about.eyebrow':'§about · 60 seconds',
     'about.title1':'What is',
     'about.title2':'NotchIA?',
-    'about.lede':'<strong class="text-cream">NotchIA</strong> is an independent French macOS application, available since April 2026 in version <strong class="text-cream">2.9.29</strong> (December 2026). It turns the MacBook notch, or the menu bar on Macs without a physical notch, into an interactive control center, bundling 14 native modules: multi-source media player (Apple Music, Spotify, YouTube Music), calendar, on-device AI Digest powered by <strong class="text-cream">Apple Intelligence (Foundation Models)</strong>, Concentration with stats, clipboard history, real-time integration of <strong class="text-cream">Claude Code and ChatGPT Codex</strong> with fifteen activity states, file conversion, system HUD, and the Sneak Peek Engine. Freemium model: Essential free for life, Pro at <strong class="text-cream">€2.99/month</strong> or <strong class="text-cream">€24.99 lifetime</strong>. Runs <strong class="text-cream">100% locally</strong>, no telemetry, compatible with macOS 15 Sequoia or newer (Apple Silicon and Intel).',
+    'about.lede':'<strong class="text-cream">NotchIA</strong> is an independent French macOS application, available since April 2026 in version <strong class="text-cream">2.9.30</strong> (December 2026). It turns the MacBook notch, or the menu bar on Macs without a physical notch, into an interactive control center, bundling 14 native modules: multi-source media player (Apple Music, Spotify, YouTube Music), calendar, on-device AI Digest powered by <strong class="text-cream">Apple Intelligence (Foundation Models)</strong>, Concentration with stats, clipboard history, real-time integration of <strong class="text-cream">Claude Code and ChatGPT Codex</strong> with fifteen activity states, file conversion, system HUD, and the Sneak Peek Engine. Freemium model: Essential free for life, Pro at <strong class="text-cream">€2.99/month</strong> or <strong class="text-cream">€24.99 lifetime</strong>. Runs <strong class="text-cream">100% locally</strong>, no telemetry, compatible with macOS 15 Sequoia or newer (Apple Silicon and Intel).',
     'about.kf1.k':'Category', 'about.kf1.v': 'macOS notch utility · menu bar app',
     'about.kf2.k':'Developer', 'about.kf2.v': 'Independent · France',
-    'about.kf3.k':'Version', 'about.kf3.v': '2.9.29 · December 2026',
+    'about.kf3.k':'Version', 'about.kf3.v': '2.9.30 · December 2026',
     'about.kf4.k':'Platform', 'about.kf4.v': 'macOS 15.0+ · Apple Silicon · Intel',
     'about.kf5.k':'Modules', 'about.kf5.v': '14 native · 15 live AI states',
     'about.kf6.k':'Pricing', 'about.kf6.v': 'Free · €2.99/mo · €24.99 lifetime',
@@ -2951,7 +2951,7 @@
     'shot.agenda':'La pestaña Calendario con la cuadrícula del mes y las próximas citas.',
     'shot.digest':'La pestaña Digest con un resumen de noticias generado localmente por Apple Intelligence.',
     'shot.prod':'La pestaña Estantería con sus zonas de arrastre: conversión, resumen de PDF y descarga de vídeo.', 'shot.focus':'La pestaña Concentración con el temporizador en curso y las estadísticas de sesiones.',
-    'hero.build':'build 2.9.29: disponible',
+    'hero.build':'build 2.9.30: disponible',
     'nav.ia':'IA', 'nav.medias': 'Medios', 'nav.agenda': 'Agenda', 'nav.digest': 'Digest',
     'nav.productivity':'Productividad', 'nav.system': 'Sistema',
     'nav.pricing':'Precio', 'nav.faq': 'FAQ', 'nav.download': 'Descargar',
@@ -3038,7 +3038,7 @@
     'faq.q6':'¿Qué reproductores de música son compatibles?',
     'faq.a6':'NotchIA admite de forma nativa <span class="text-cream">Apple Music, Spotify, YouTube Music</span> y cualquier app que use la API Now Playing de macOS. La muesca muestra la portada con color dominante extraído, controles personalizables y letras sincronizadas en tiempo real vía lrclib (26 idiomas).',
     'faq.q7':'¿NotchIA recopila datos?',
-    'faq.a7':'<span class="text-cream">No.</span> NotchIA no recopila datos de uso ni envía telemetría. Los módulos calendario, portapapeles, Concentration, asistentes IA y resumen Shelf funcionan <span class="text-cream">100% localmente</span>. Los registros de sesión de Claude Code y Codex se leen desde el disco local: nunca se envían. El resumen de un archivo en el Shelf se genera <span class="text-cream">on-device</span> por Apple Intelligence (Foundation Models). El módulo Digest hace fetch de tus feeds RSS públicos directamente desde tu Mac, y el resumen también se genera on-device: <span class="text-cream">jamás se envía a OpenAI, Anthropic ni nuestros servidores</span>. Conexiones salientes únicas: actualización Sparkle (firma EdDSA), validación de licencia (email + clave), fetch de los feeds RSS que tú mismo configuraste.',
+    'faq.a7':'<span class="text-cream">No.</span> NotchIA no recopila datos de uso ni envía telemetría. Los módulos calendario, portapapeles, Concentration, asistentes IA y resumen Shelf funcionan <span class="text-cream">100% localmente</span>. Los registros de sesión de Claude Code y Codex se leen desde el disco local: nunca se envían. El resumen de un archivo en el Shelf se genera <span class="text-cream">on-device</span> por Apple Intelligence (Foundation Models). El módulo Digest hace fetch de tus feeds RSS públicos directamente desde tu Mac, y el resumen también se genera on-device: <span class="text-cream">jamás se envía a OpenAI, Anthropic ni nuestros servidores</span>. Conexiones salientes: actualización Sparkle (firma EdDSA), validación de licencia (email + clave), los feeds RSS que configuraste, letras (lrclib), tiempo (Open-Meteo) y, para un vídeo en tu navegador, el sitio que ya estás viendo, sin tus cookies.',
     'faq.q9':'¿Qué es Digest y cómo funciona?',
     'faq.a9':'<span class="text-cream">Digest</span> es una nueva pestaña <span class="text-cream">gratuita</span> añadida en 2.8.0 (Wise Owl 🦉). Pegas tus feeds RSS/Atom preferidos, escribes en lenguaje natural lo que te interesa (ej.&nbsp;«IA vídeo, macOS 26, SwiftUI»), y Apple Intelligence, Foundation Models on-device, filtra, resume y prioriza. Briefing corto para escanear en 30 segundos, directamente en la muesca. El último brief se conserva para evitar regeneración en bucle. <span class="text-cream">100% local</span>: los feeds se fetched desde tu Mac, los resúmenes se generan en tu CPU/GPU, <b class="text-cream">cero llamadas</b> a un proveedor IA tercero o a nuestros servidores. Requiere <span class="text-cream">macOS 26+</span> para Apple Intelligence; en macOS 15, degradación elegante (viewer sin resumen IA).',
     'faq.q10':'¿NotchIA forma parte de las mejores apps Mac para instalar en 2026?',
@@ -3175,10 +3175,10 @@
     'about.eyebrow':'§acerca de · 60 segundos',
     'about.title1':'¿Qué es',
     'about.title2':'NotchIA?',
-    'about.lede':'<strong class="text-cream">NotchIA</strong> es una aplicación macOS independiente francesa, disponible desde abril de 2026 en su versión <strong class="text-cream">2.9.29</strong> (diciembre de 2026). Transforma la muesca del MacBook, o la barra de menú en los Mac sin muesca física, en un centro de control interactivo, con 14 módulos nativos: reproductor multifuente (Apple Music, Spotify, YouTube Music), calendario, Digest IA on-device basado en <strong class="text-cream">Apple Intelligence (Foundation Models)</strong>, Concentration con estadísticas, historial del portapapeles, integración en directo de <strong class="text-cream">Claude Code y ChatGPT Codex</strong> con quince estados de actividad, conversión de archivos, HUD del sistema y Sneak Peek Engine. Modelo freemium: Esencial gratis de por vida, Pro a <strong class="text-cream">2,99 €/mes</strong> o <strong class="text-cream">24,99 € de por vida</strong>. Funciona <strong class="text-cream">100 % localmente</strong>, sin telemetría, compatible con macOS 15 Sequoia o más reciente (Apple Silicon e Intel).',
+    'about.lede':'<strong class="text-cream">NotchIA</strong> es una aplicación macOS independiente francesa, disponible desde abril de 2026 en su versión <strong class="text-cream">2.9.30</strong> (diciembre de 2026). Transforma la muesca del MacBook, o la barra de menú en los Mac sin muesca física, en un centro de control interactivo, con 14 módulos nativos: reproductor multifuente (Apple Music, Spotify, YouTube Music), calendario, Digest IA on-device basado en <strong class="text-cream">Apple Intelligence (Foundation Models)</strong>, Concentration con estadísticas, historial del portapapeles, integración en directo de <strong class="text-cream">Claude Code y ChatGPT Codex</strong> con quince estados de actividad, conversión de archivos, HUD del sistema y Sneak Peek Engine. Modelo freemium: Esencial gratis de por vida, Pro a <strong class="text-cream">2,99 €/mes</strong> o <strong class="text-cream">24,99 € de por vida</strong>. Funciona <strong class="text-cream">100 % localmente</strong>, sin telemetría, compatible con macOS 15 Sequoia o más reciente (Apple Silicon e Intel).',
     'about.kf1.k':'Categoría', 'about.kf1.v': 'macOS notch utility · menu bar app',
     'about.kf2.k':'Desarrollador', 'about.kf2.v': 'Independiente · Francia',
-    'about.kf3.k':'Versión', 'about.kf3.v': '2.9.29 · diciembre 2026',
+    'about.kf3.k':'Versión', 'about.kf3.v': '2.9.30 · diciembre 2026',
     'about.kf4.k':'Plataforma', 'about.kf4.v': 'macOS 15.0+ · Apple Silicon · Intel',
     'about.kf5.k':'Módulos', 'about.kf5.v': '14 nativos · 15 estados IA en directo',
     'about.kf6.k':'Precio', 'about.kf6.v': 'Gratis · 2,99 €/mes · 24,99 € de por vida',
@@ -3324,7 +3324,7 @@
     'shot.agenda':'Der Kalender-Tab mit Monatsraster und den nächsten Terminen.',
     'shot.digest':'Der Digest-Tab mit einer lokal von Apple Intelligence erzeugten Nachrichtenzusammenfassung.',
     'shot.prod':'Der Ablage-Tab mit seinen Ablagezonen: Konvertierung, PDF-Zusammenfassung und Video-Download.', 'shot.focus':'Der Fokus-Tab mit laufendem Timer und Sitzungsstatistiken.',
-    'hero.build':'Build 2.9.29: verfügbar',
+    'hero.build':'Build 2.9.30: verfügbar',
     'nav.ia':'KI', 'nav.medias': 'Medien', 'nav.agenda': 'Kalender', 'nav.digest': 'Digest',
     'nav.productivity':'Produktivität', 'nav.system': 'System',
     'nav.pricing':'Preis', 'nav.faq': 'FAQ', 'nav.download': 'Laden',
@@ -3411,7 +3411,7 @@
     'faq.q6':'Welche Musikplayer werden unterstützt?',
     'faq.a6':'NotchIA unterstützt nativ <span class="text-cream">Apple Music, Spotify, YouTube Music</span> und jede App, die die Now Playing API von macOS verwendet. Die Aussparung zeigt das Albumbild mit extrahierter dominanter Farbe, anpassbaren Steuerelementen und in Echtzeit synchronisierten Songtexten über lrclib (26 Sprachen).',
     'faq.q7':'Sammelt NotchIA Daten?',
-    'faq.a7':'<span class="text-cream">Nein.</span> NotchIA sammelt keine Nutzungsdaten und sendet keine Telemetrie. Die Module Kalender, Zwischenablage, Concentration, KI-Assistenten und Shelf-Zusammenfassung laufen <span class="text-cream">100% lokal</span>. Die Sitzungsprotokolle von Claude Code und Codex werden von der lokalen Festplatte gelesen: nie gesendet. Die Datei-Zusammenfassung im Shelf wird <span class="text-cream">on-device</span> von Apple Intelligence (Foundation Models) erstellt. Das Digest-Modul fetcht Ihre öffentlichen RSS-Feeds direkt von Ihrem Mac, und die Zusammenfassung wird ebenfalls on-device erstellt: <span class="text-cream">nie an OpenAI, Anthropic oder unsere Server gesendet</span>. Einzige ausgehende Verbindungen: Sparkle-Auto-Update (EdDSA-Signatur), Lizenzvalidierung (E-Mail + Schlüssel), Fetch der RSS-Feeds, die Sie selbst konfiguriert haben.',
+    'faq.a7':'<span class="text-cream">Nein.</span> NotchIA sammelt keine Nutzungsdaten und sendet keine Telemetrie. Die Module Kalender, Zwischenablage, Concentration, KI-Assistenten und Shelf-Zusammenfassung laufen <span class="text-cream">100% lokal</span>. Die Sitzungsprotokolle von Claude Code und Codex werden von der lokalen Festplatte gelesen: nie gesendet. Die Datei-Zusammenfassung im Shelf wird <span class="text-cream">on-device</span> von Apple Intelligence (Foundation Models) erstellt. Das Digest-Modul fetcht Ihre öffentlichen RSS-Feeds direkt von Ihrem Mac, und die Zusammenfassung wird ebenfalls on-device erstellt: <span class="text-cream">nie an OpenAI, Anthropic oder unsere Server gesendet</span>. Ausgehende Verbindungen: Sparkle-Auto-Update (EdDSA-Signatur), Lizenzvalidierung (E-Mail + Schlüssel), die von Ihnen konfigurierten RSS-Feeds, Songtexte (lrclib), Wetter (Open-Meteo) und bei einem Video im Browser die Website, die Sie gerade ansehen, ohne Ihre Cookies.',
     'faq.q9':'Was ist Digest und wie funktioniert es?',
     'faq.a9':'<span class="text-cream">Digest</span> ist ein neuer <span class="text-cream">kostenloser</span> Tab, hinzugefügt in 2.8.0 (Wise Owl 🦉). Sie fügen Ihre bevorzugten RSS/Atom-Feeds ein, schreiben in natürlicher Sprache, was zählt (z.&nbsp;B. «KI-Video, macOS 26, SwiftUI»), und Apple Intelligence, On-Device-Foundation-Models, filtert, fasst zusammen und priorisiert. Kurzes Briefing zum Scannen in 30 Sekunden, direkt in der Aussparung. Das letzte Briefing wird behalten, um eine ständige Neugenerierung zu vermeiden. <span class="text-cream">100% lokal</span>: Feeds werden von Ihrem Mac gefetcht, Zusammenfassungen auf Ihrem CPU/GPU erstellt, <b class="text-cream">kein Aufruf</b> an einen KI-Drittanbieter oder unsere Server. Erfordert <span class="text-cream">macOS 26+</span> für Apple Intelligence; auf macOS 15 elegante Degradation (Roh-Viewer ohne KI-Zusammenfassung).',
     'faq.q10':'Gehört NotchIA zu den besten Mac-Apps, die man 2026 installieren sollte?',
@@ -3548,10 +3548,10 @@
     'about.eyebrow':'§über · 60 Sekunden',
     'about.title1':'Was ist',
     'about.title2':'NotchIA?',
-    'about.lede':'<strong class="text-cream">NotchIA</strong> ist eine unabhängige französische macOS-Anwendung, verfügbar seit April 2026 in der Version <strong class="text-cream">2.9.29</strong> (Dezember 2026). Sie verwandelt die Aussparung des MacBook, oder die Menüleiste auf Macs ohne physische Aussparung, in ein interaktives Kontrollzentrum mit 14 nativen Modulen: Multi-Source-Mediaplayer (Apple Music, Spotify, YouTube Music), Kalender, On-Device-KI-Digest mit <strong class="text-cream">Apple Intelligence (Foundation Models)</strong>, Concentration mit Statistik, Zwischenablage-Verlauf, Echtzeit-Integration von <strong class="text-cream">Claude Code und ChatGPT Codex</strong> mit fünfzehn Aktivitätszuständen, Dateikonvertierung, System-HUD und Sneak Peek Engine. Freemium-Modell: Essential kostenlos auf Lebenszeit, Pro für <strong class="text-cream">2,99 €/Monat</strong> oder <strong class="text-cream">24,99 € lebenslang</strong>. Funktioniert <strong class="text-cream">100 % lokal</strong>, ohne Telemetrie, kompatibel mit macOS 15 Sequoia oder neuer (Apple Silicon und Intel).',
+    'about.lede':'<strong class="text-cream">NotchIA</strong> ist eine unabhängige französische macOS-Anwendung, verfügbar seit April 2026 in der Version <strong class="text-cream">2.9.30</strong> (Dezember 2026). Sie verwandelt die Aussparung des MacBook, oder die Menüleiste auf Macs ohne physische Aussparung, in ein interaktives Kontrollzentrum mit 14 nativen Modulen: Multi-Source-Mediaplayer (Apple Music, Spotify, YouTube Music), Kalender, On-Device-KI-Digest mit <strong class="text-cream">Apple Intelligence (Foundation Models)</strong>, Concentration mit Statistik, Zwischenablage-Verlauf, Echtzeit-Integration von <strong class="text-cream">Claude Code und ChatGPT Codex</strong> mit fünfzehn Aktivitätszuständen, Dateikonvertierung, System-HUD und Sneak Peek Engine. Freemium-Modell: Essential kostenlos auf Lebenszeit, Pro für <strong class="text-cream">2,99 €/Monat</strong> oder <strong class="text-cream">24,99 € lebenslang</strong>. Funktioniert <strong class="text-cream">100 % lokal</strong>, ohne Telemetrie, kompatibel mit macOS 15 Sequoia oder neuer (Apple Silicon und Intel).',
     'about.kf1.k':'Kategorie', 'about.kf1.v': 'macOS notch utility · Menüleisten-App',
     'about.kf2.k':'Entwickler', 'about.kf2.v': 'Unabhängig · Frankreich',
-    'about.kf3.k':'Version', 'about.kf3.v': '2.9.29 · Dezember 2026',
+    'about.kf3.k':'Version', 'about.kf3.v': '2.9.30 · Dezember 2026',
     'about.kf4.k':'Plattform', 'about.kf4.v': 'macOS 15.0+ · Apple Silicon · Intel',
     'about.kf5.k':'Module', 'about.kf5.v': '14 nativ · 15 Live-KI-Zustände',
     'about.kf6.k':'Preis', 'about.kf6.v': 'Kostenlos · 2,99 €/Monat · 24,99 € lebenslang',

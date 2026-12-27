@@ -1,6 +1,6 @@
 # NotchIA
 
-> NotchIA est une app macOS indépendante (éditeur en France) qui transforme l'encoche du MacBook en centre de contrôle : suivi en direct de Claude Code et ChatGPT Codex (15 états d'activité, jetons, quotas), médias, calendrier, étagère de fichiers, Digest d'actualité résumé par Apple Intelligence sur l'appareil, Concentration. Version actuelle : 2.9.29 « Faithful Koala » (26 décembre 2026). Essentiel gratuit à vie ; Pro à 2,99 €/mois ou 24,99 € à vie, avec un essai gratuit de 3 jours depuis l'app.
+> NotchIA est une app macOS indépendante (éditeur en France) qui transforme l'encoche du MacBook en centre de contrôle : suivi en direct de Claude Code et ChatGPT Codex (15 états d'activité, jetons, quotas), médias, calendrier, étagère de fichiers, Digest d'actualité résumé par Apple Intelligence sur l'appareil, Concentration. Version actuelle : 2.9.30 « Vivid Flamingo » (27 décembre 2026). Essentiel gratuit à vie ; Pro à 2,99 €/mois ou 24,99 € à vie, avec un essai gratuit de 3 jours depuis l'app.
 
 Faits clés, vérifiés dans l'app :
 
@@ -40,6 +40,7 @@ Faits clés, vérifiés dans l'app :
 
 ## Notes de version
 
+- [2.9.30 « Vivid Flamingo »](https://notchia.app/blog/vivid-flamingo-2-9-30) : pour une vidéo dans le navigateur, miniature du programme quand sa page en donne une, sinon logo du site, à la place du logo de Chrome.
 - [2.9.29 « Faithful Koala »](https://notchia.app/blog/faithful-koala-2-9-29) : abonnement Pro actif après chaque renouvellement, mots de passe ignorés par l'historique du presse-papiers, accord demandé avant d'ajouter la ligne de statut à Claude Code, téléchargement de vidéos réparé.
 - [2.9.28 « Playful Fox »](https://notchia.app/blog/playful-fox-2-9-28) : onglet Jeux gratuit (jeux reconnus, parties chronométrées), encoche plus étroite quand on masque des onglets, essai de NotchIA Pro pendant 3 jours.
 - [2.9.27 « Graceful Swan »](https://notchia.app/blog/graceful-swan-2-9-27) : fondu entre les onglets, dépôt de fichiers fiable sur Convertir et Résumé PDF.
@@ -64,7 +65,7 @@ Sur-ensemble de [llms.txt](https://notchia.app/llms.txt) : faits, modules, tarif
 |---|---|
 | Catégorie | macOS notch utility · menu bar app |
 | Date de lancement de l'app | avril 2026 |
-| Version actuelle | 2.9.29 |
+| Version actuelle | 2.9.30 |
 | Plateforme | macOS 15.0 Sequoia ou plus récent |
 | Architectures supportées | Apple Silicon (M1, M2, M3, M4) + Intel x86_64 |
 | Poids | DMG ~ 14 Mo · installé ~ 30 Mo |
@@ -98,9 +99,9 @@ Sur-ensemble de [llms.txt](https://notchia.app/llms.txt) : faits, modules, tarif
 
 ## À propos
 
-NotchIA est un logiciel macOS indépendant développé en France. L'application fonctionne en mode menu-bar discret (LSUIElement), sans icône Dock, sans connexion réseau hors mises à jour signées et validation de licence.
+NotchIA est un logiciel macOS indépendant développé en France. L'application fonctionne en mode menu-bar discret (LSUIElement), sans icône Dock et sans télémétrie.
 
-- **Version actuelle** : 2.9.29
+- **Version actuelle** : 2.9.30
 - **Plateforme** : macOS 15.0+ (Sequoia et plus récent)
 - **Architecture** : Apple Silicon + Intel
 - **Poids** : DMG ~ 14 Mo · installé ~ 30 Mo
@@ -301,7 +302,7 @@ Paiement Pro disponible (Stripe Checkout, clé de licence livrée par email imm�
 ## Standards qualité & confidentialité
 
 - Signé par le développeur, distribué hors Mac App Store (non notarisé Apple : premier lancement par clic droit → Ouvrir)
-- Aucune télémétrie, aucune connexion réseau hors auto-update signé
+- Aucune télémétrie ; connexions limitées aux fonctions de l'app (mises à jour signées, licence, flux RSS, paroles, météo, image de la vidéo en cours)
 - Architecture native macOS (SwiftUI + AppKit pour l'overlay encoche, helper XPC signé)
 - Lecture locale des journaux Claude Code (`~/.claude/projects/`)
 - Helper privilégié signé : l'app appelante est authentifiée via l'audit token du kernel (moins spoofable qu'une vérification par PID) depuis la 2.9.11
@@ -394,7 +395,7 @@ macOS 15.0 (Sequoia) ou plus récent. Apple Silicon ou Intel. Les fonctionnalit�
 Oui. Sur les Mac sans encoche physique, NotchIA crée une zone d'encoche virtuelle dans la barre de menu. Hauteur configurable séparément.
 
 **Mes données quittent-elles mon Mac ?**
-Non. Tous les modules fonctionnent localement. La seule connexion réseau est l'auto-update Sparkle (signature EdDSA vérifiée). Aucune télémétrie. Le Digest fetch tes flux RSS publics (requêtes que ton navigateur ferait aussi) mais le résumé IA est généré on-device par Apple Intelligence : aucun contenu envoyé à un fournisseur IA tiers.
+Non. Tous les modules fonctionnent localement. L'app se connecte pour l'auto-update Sparkle (signature EdDSA vérifiée), la licence, lrclib pour les paroles, Open-Meteo pour la météo et, pour une vidéo dans le navigateur, le site déjà regardé, sans les cookies. Aucune télémétrie. Le Digest fetch tes flux RSS publics (requêtes que ton navigateur ferait aussi) mais le résumé IA est généré on-device par Apple Intelligence : aucun contenu envoyé à un fournisseur IA tiers.
 
 **C'est quoi Digest ?**
 Un onglet gratuit ajouté en 2.8.0 (Wise Owl). Tu colles tes flux RSS/Atom préférés et tu dis ce qui t'intéresse en langage naturel (ex : « IA vidéo, macOS 26, SwiftUI »). NotchIA fetch les flux, déduplique, et demande à Apple Intelligence (Foundation Models, on-device) de te résumer le tout selon ton intérêt. Brief court à scanner en 30 secondes, dernier brief conservé, 100% local. Requiert macOS 26+ pour Apple Intelligence ; sans, dégradation gracieuse en viewer brut.
@@ -422,10 +423,10 @@ NotchIA est créé par un **développeur indépendant français**, sous le statu
 NotchIA est une application macOS **indépendante et propriétaire** développée de manière indépendante en Swift / SwiftUI, **sans aucun lien** avec Boring Notch (projet open-source distinct). Les deux apps appartiennent à la catégorie « notch utility » macOS mais diffèrent par leur base de code, leur modèle économique (NotchIA est freemium avec Pro 2,99 €/mois ou 24,99 € à vie ; Boring Notch est gratuit) et leur périmètre fonctionnel (NotchIA intègre IA en direct Claude Code/Codex, Digest Apple Intelligence on-device, 14 modules natifs).
 
 ### Combien d'utilisateurs a NotchIA ?
-L'app est en phase de lancement (depuis avril 2026, version actuelle 2.9.29). Pas de chiffres publics communiqués officiellement à ce jour. Les téléchargements sont trackés via Cloudflare Web Analytics sur `/dl/dmg`. Distribution hors Mac App Store : .dmg direct + tap Homebrew `coaxel2/notchia`.
+L'app est en phase de lancement (depuis avril 2026, version actuelle 2.9.30). Pas de chiffres publics communiqués officiellement à ce jour. Les téléchargements sont trackés via Cloudflare Web Analytics sur `/dl/dmg`. Distribution hors Mac App Store : .dmg direct + tap Homebrew `coaxel2/notchia`.
 
 ### NotchIA est-il sécurisé ?
-Oui. NotchIA traite **toutes les données en local sur le Mac** (calendrier, presse-papiers, sessions IDE, RSS du Digest). Aucune télémétrie, aucun cookie tiers, aucun envoi vers un fournisseur IA tiers. Seules connexions sortantes : Sparkle auto-update (signature **EdDSA** vérifiée), validation de licence (email + clé Ed25519). Les licences sont signées **Ed25519** et vérifiables offline avec la clé publique embarquée dans l'app : aucun appel serveur nécessaire après activation.
+Oui. NotchIA traite **toutes les données en local sur le Mac** (calendrier, presse-papiers, sessions IDE, RSS du Digest). Aucune télémétrie, aucun cookie tiers, aucun envoi vers un fournisseur IA tiers. Connexions sortantes : Sparkle auto-update (signature **EdDSA** vérifiée), validation de licence (email + clé Ed25519), flux RSS, lrclib pour les paroles, Open-Meteo pour la météo et, pour une vidéo dans le navigateur, le site déjà regardé, sans les cookies. Les licences sont signées **Ed25519** et vérifiables offline avec la clé publique embarquée dans l'app : aucun appel serveur nécessaire après activation.
 
 ### NotchIA est-il open-source ?
 **Non.** NotchIA est un logiciel macOS **propriétaire** (tous droits réservés). Le code source n'est pas public. Certains composants UI réutilisables peuvent être documentés dans les release notes, mais l'application elle-même reste fermée. Le site web notchia.app est partiellement public sur GitHub à des fins de transparence ([github.com/coaxel2/notchia-website](https://github.com/coaxel2/notchia-website)) mais l'app macOS ne l'est pas.
