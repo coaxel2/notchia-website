@@ -81,7 +81,7 @@
 
   <section class="mb-2">
     <h1 class="font-display text-4xl md:text-5xl mb-3" data-i18n-html="h1">Politique de <span class="grad-text">confidentialité</span></h1>
-    <p class="text-cream/60 text-sm font-mono" data-i18n="updated">Dernière mise à jour : 22 août 2026</p>
+    <p class="text-cream/60 text-sm font-mono" data-i18n="updated">Dernière mise à jour : 27 décembre 2026</p>
   </section>
 
   <div class="callout">
@@ -120,9 +120,19 @@
     <li data-i18n="data.lc3">Ton statut Focus / Ne pas déranger.</li>
     <li data-i18n-html="data.lc4">Les sessions et logs de Claude Code, Codex lus depuis <code class="font-mono text-xs">~/.claude</code>, <code class="font-mono text-xs">~/.codex</code>.</li>
     <li data-i18n="data.lc5">Le contenu de ton presse-papiers ou de tes fichiers.</li>
-    <li data-i18n="data.lc6">Tes habitudes d'utilisation, ta navigation, tes clics — aucune télémétrie, aucun analytics tiers, aucun pixel.</li>
+    <li data-i18n="data.lc6">Tes habitudes d'utilisation, ta navigation, tes clics : aucune télémétrie, aucun analytics tiers, aucun pixel. Seule exception : la vidéo que tu regardes dans ton navigateur, expliquée juste après.</li>
   </ul>
   <p data-i18n-html="data.pc2">Les résumés IA générés par NotchIA passent par <a href="https://developer.apple.com/documentation/foundationmodels" target="_blank" rel="noopener">Apple Intelligence (Foundation Models)</a>, qui tourne <strong>entièrement sur ton appareil</strong> (macOS 26+). Aucun appel réseau n'est fait vers nos serveurs ou vers un fournisseur IA tiers pour ces résumés.</p>
+
+  <h3 data-i18n="net.h">4. Services contactés directement par l'application</h3>
+  <p data-i18n-html="net.p">Pour certaines fonctions, NotchIA contacte des services extérieurs <strong>depuis ton Mac, sans passer par nos serveurs</strong> :</p>
+  <ul>
+    <li data-i18n-html="net.l1"><strong>lrclib.net</strong>, pour les paroles, si tu les actives : le titre et l'artiste du morceau.</li>
+    <li data-i18n-html="net.l2"><strong>Open-Meteo</strong>, pour la météo, si tu autorises la localisation : ta position, à environ un kilomètre près.</li>
+    <li data-i18n-html="net.l3"><strong>Le site que tu regardes dans ton navigateur</strong>, pour sa miniature ou son logo : l'adresse de la page est redemandée à ce même site, sans tes cookies, et n'est jamais enregistrée.</li>
+    <li data-i18n-html="net.l4"><strong>Les sites d'actualité du Digest</strong>, pour lire leurs flux RSS : aucune information sur toi n'est ajoutée à la demande.</li>
+  </ul>
+  <p data-i18n="net.e">Comme pour toute connexion à Internet, ces services voient ton adresse IP.</p>
 
   <h2 data-i18n="sub.title">Qui voit tes données (sous-traitants)</h2>
   <p data-i18n="sub.p1">On utilise des sous-traitants techniques au sens du RGPD (art. 28). Chacun est lié par ses propres engagements de conformité :</p>
@@ -190,7 +200,7 @@
     fr: {
       'nav.home':'Accueil','nav.pricing':'Tarifs',
       'h1':'Politique de <span class="grad-text">confidentialité</span>',
-      'updated':'Dernière mise à jour : 22 août 2026',
+      'updated':'Dernière mise à jour : 27 décembre 2026',
       'tldr':'<strong>En une phrase.</strong> Quand tu achètes NotchIA, on stocke ton email et ta clé de licence. C\'est tout. Aucune donnée de ton Mac — calendrier, rappels, Bluetooth, statut Focus, sessions Claude/Codex — n\'est jamais envoyée vers nos serveurs.',
       'who.title':'Qui est responsable de tes données',
       'who.p1':'Le responsable de traitement au sens du RGPD (art. 4-7) est :',
@@ -213,8 +223,15 @@
       'data.lc3':'Ton statut Focus / Ne pas déranger.',
       'data.lc4':'Les sessions et logs de Claude Code, Codex lus depuis <code class="font-mono text-xs">~/.claude</code>, <code class="font-mono text-xs">~/.codex</code>.',
       'data.lc5':'Le contenu de ton presse-papiers ou de tes fichiers.',
-      'data.lc6':'Tes habitudes d\'utilisation, ta navigation, tes clics — aucune télémétrie, aucun analytics tiers, aucun pixel.',
+      'data.lc6':'Tes habitudes d\'utilisation, ta navigation, tes clics : aucune télémétrie, aucun analytics tiers, aucun pixel. Seule exception : la vidéo que tu regardes dans ton navigateur, expliquée juste après.',
       'data.pc2':'Les résumés IA générés par NotchIA passent par <a href="https://developer.apple.com/documentation/foundationmodels" target="_blank" rel="noopener">Apple Intelligence (Foundation Models)</a>, qui tourne <strong>entièrement sur ton appareil</strong> (macOS 26+). Aucun appel réseau n\'est fait vers nos serveurs ou vers un fournisseur IA tiers pour ces résumés.',
+      'net.h':'4. Services contactés directement par l\'application',
+      'net.p':'Pour certaines fonctions, NotchIA contacte des services extérieurs <strong>depuis ton Mac, sans passer par nos serveurs</strong> :',
+      'net.l1':'<strong>lrclib.net</strong>, pour les paroles, si tu les actives : le titre et l\'artiste du morceau.',
+      'net.l2':'<strong>Open-Meteo</strong>, pour la météo, si tu autorises la localisation : ta position, à environ un kilomètre près.',
+      'net.l3':'<strong>Le site que tu regardes dans ton navigateur</strong>, pour sa miniature ou son logo : l\'adresse de la page est redemandée à ce même site, sans tes cookies, et n\'est jamais enregistrée.',
+      'net.l4':'<strong>Les sites d\'actualité du Digest</strong>, pour lire leurs flux RSS : aucune information sur toi n\'est ajoutée à la demande.',
+      'net.e':'Comme pour toute connexion à Internet, ces services voient ton adresse IP.',
       'sub.title':'Qui voit tes données (sous-traitants)',
       'sub.p1':'On utilise des sous-traitants techniques au sens du RGPD (art. 28). Chacun est lié par ses propres engagements de conformité :',
       'sub.li1':'<strong>Stripe Payments Europe Limited</strong> (Irlande) — traitement des paiements et abonnements. <a href="https://stripe.com/fr/privacy" target="_blank" rel="noopener">Politique de confidentialité Stripe</a>.',
@@ -253,7 +270,7 @@
     en: {
       'nav.home':'Home','nav.pricing':'Pricing',
       'h1':'<span class="grad-text">Privacy</span> policy',
-      'updated':'Last updated: 22 August 2026',
+      'updated':'Last updated: 27 December 2026',
       'tldr':'<strong>In one sentence.</strong> When you buy NotchIA, we store your email and your license key. That\'s it. No data from your Mac — calendar, reminders, Bluetooth, Focus status, Claude/Codex sessions — is ever sent to our servers.',
       'who.title':'Who is responsible for your data',
       'who.p1':'The data controller within the meaning of the GDPR (art. 4-7) is:',
@@ -276,8 +293,15 @@
       'data.lc3':'Your Focus / Do Not Disturb status.',
       'data.lc4':'Sessions and logs from Claude Code, Codex read from <code class="font-mono text-xs">~/.claude</code>, <code class="font-mono text-xs">~/.codex</code>.',
       'data.lc5':'The contents of your clipboard or your files.',
-      'data.lc6':'Your usage habits, browsing, clicks — no telemetry, no third-party analytics, no pixels.',
+      'data.lc6':'Your usage habits, browsing, clicks: no telemetry, no third-party analytics, no pixels. One exception: the video you are watching in your browser, explained just below.',
       'data.pc2':'AI summaries generated by NotchIA go through <a href="https://developer.apple.com/documentation/foundationmodels" target="_blank" rel="noopener">Apple Intelligence (Foundation Models)</a>, which runs <strong>entirely on your device</strong> (macOS 26+). No network call is made to our servers or to any third-party AI provider for these summaries.',
+      'net.h':'4. Services the app contacts directly',
+      'net.p':'For some features, NotchIA contacts outside services <strong>from your Mac, without going through our servers</strong>:',
+      'net.l1':'<strong>lrclib.net</strong>, for lyrics, if you turn them on: the track title and artist.',
+      'net.l2':'<strong>Open-Meteo</strong>, for the weather, if you allow location access: your position, to within about one kilometre.',
+      'net.l3':'<strong>The site you are watching in your browser</strong>, for its thumbnail or logo: the page address is requested again from that same site, without your cookies, and is never saved.',
+      'net.l4':'<strong>The Digest news sites</strong>, to read their RSS feeds: no information about you is added to the request.',
+      'net.e':'As with any Internet connection, these services see your IP address.',
       'sub.title':'Who sees your data (processors)',
       'sub.p1':'We use technical processors within the meaning of the GDPR (art. 28). Each is bound by its own compliance commitments:',
       'sub.li1':'<strong>Stripe Payments Europe Limited</strong> (Ireland) — payment and subscription processing. <a href="https://stripe.com/fr/privacy" target="_blank" rel="noopener">Stripe privacy policy</a>.',
@@ -316,7 +340,7 @@
     es: {
       'nav.home':'Inicio','nav.pricing':'Precio',
       'h1':'Política de <span class="grad-text">privacidad</span>',
-      'updated':'Última actualización: 22 de agosto de 2026',
+      'updated':'Última actualización: 27 de diciembre de 2026',
       'tldr':'<strong>En una frase.</strong> Cuando compras NotchIA, almacenamos tu email y tu clave de licencia. Eso es todo. Ningún dato de tu Mac — calendario, recordatorios, Bluetooth, estado Focus, sesiones Claude/Codex — se envía nunca a nuestros servidores.',
       'who.title':'Quién es responsable de tus datos',
       'who.p1':'El responsable del tratamiento en el sentido del RGPD (art. 4-7) es:',
@@ -339,8 +363,15 @@
       'data.lc3':'Tu estado Focus / No molestar.',
       'data.lc4':'Las sesiones y logs de Claude Code, Codex leídos desde <code class="font-mono text-xs">~/.claude</code>, <code class="font-mono text-xs">~/.codex</code>.',
       'data.lc5':'El contenido de tu portapapeles o de tus archivos.',
-      'data.lc6':'Tus hábitos de uso, tu navegación, tus clics — sin telemetría, sin analíticas de terceros, sin píxeles.',
+      'data.lc6':'Tus hábitos de uso, tu navegación, tus clics: sin telemetría, sin analíticas de terceros, sin píxeles. Única excepción: el vídeo que estás viendo en tu navegador, explicada justo después.',
       'data.pc2':'Los resúmenes IA generados por NotchIA pasan por <a href="https://developer.apple.com/documentation/foundationmodels" target="_blank" rel="noopener">Apple Intelligence (Foundation Models)</a>, que se ejecuta <strong>enteramente en tu dispositivo</strong> (macOS 26+). No se realiza ninguna llamada de red a nuestros servidores ni a ningún proveedor IA tercero para estos resúmenes.',
+      'net.h':'4. Servicios que la aplicación contacta directamente',
+      'net.p':'Para algunas funciones, NotchIA contacta con servicios externos <strong>desde tu Mac, sin pasar por nuestros servidores</strong>:',
+      'net.l1':'<strong>lrclib.net</strong>, para las letras, si las activas: el título y el artista de la canción.',
+      'net.l2':'<strong>Open-Meteo</strong>, para el tiempo, si permites la localización: tu posición, con una precisión de un kilómetro aproximadamente.',
+      'net.l3':'<strong>El sitio que estás viendo en tu navegador</strong>, para su miniatura o su logo: la dirección de la página se vuelve a pedir a ese mismo sitio, sin tus cookies, y nunca se guarda.',
+      'net.l4':'<strong>Los sitios de noticias del Digest</strong>, para leer sus canales RSS: no se añade ninguna información sobre ti a la petición.',
+      'net.e':'Como en cualquier conexión a Internet, estos servicios ven tu dirección IP.',
       'sub.title':'Quién ve tus datos (encargados del tratamiento)',
       'sub.p1':'Utilizamos encargados del tratamiento técnicos en el sentido del RGPD (art. 28). Cada uno está obligado por sus propios compromisos de conformidad:',
       'sub.li1':'<strong>Stripe Payments Europe Limited</strong> (Irlanda) — procesamiento de pagos y suscripciones. <a href="https://stripe.com/fr/privacy" target="_blank" rel="noopener">Política de privacidad de Stripe</a>.',
@@ -379,7 +410,7 @@
     de: {
       'nav.home':'Startseite','nav.pricing':'Preis',
       'h1':'<span class="grad-text">Datenschutz</span>erklärung',
-      'updated':'Letzte Aktualisierung: 22. August 2026',
+      'updated':'Letzte Aktualisierung: 27. Dezember 2026',
       'tldr':'<strong>In einem Satz.</strong> Wenn du NotchIA kaufst, speichern wir deine E-Mail und deinen Lizenzschlüssel. Das war\'s. Keine Daten von deinem Mac — Kalender, Erinnerungen, Bluetooth, Focus-Status, Claude-/Codex-Sitzungen — werden jemals an unsere Server gesendet.',
       'who.title':'Wer ist für deine Daten verantwortlich',
       'who.p1':'Der Verantwortliche im Sinne der DSGVO (Art. 4-7) ist:',
@@ -402,8 +433,15 @@
       'data.lc3':'Dein Focus-/Bitte-nicht-stören-Status.',
       'data.lc4':'Sitzungen und Logs von Claude Code, Codex, gelesen aus <code class="font-mono text-xs">~/.claude</code>, <code class="font-mono text-xs">~/.codex</code>.',
       'data.lc5':'Der Inhalt deiner Zwischenablage oder deiner Dateien.',
-      'data.lc6':'Deine Nutzungsgewohnheiten, dein Browsen, deine Klicks — keine Telemetrie, keine Drittanbieter-Analytics, keine Pixel.',
+      'data.lc6':'Deine Nutzungsgewohnheiten, dein Browsen, deine Klicks: keine Telemetrie, keine Drittanbieter-Analytics, keine Pixel. Einzige Ausnahme: das Video, das du gerade im Browser ansiehst, gleich im Anschluss erklärt.',
       'data.pc2':'Die von NotchIA generierten KI-Zusammenfassungen laufen über <a href="https://developer.apple.com/documentation/foundationmodels" target="_blank" rel="noopener">Apple Intelligence (Foundation Models)</a>, das <strong>vollständig auf deinem Gerät</strong> läuft (macOS 26+). Es erfolgt kein Netzwerkaufruf an unsere Server oder an einen Drittanbieter-KI-Anbieter für diese Zusammenfassungen.',
+      'net.h':'4. Dienste, die die App direkt kontaktiert',
+      'net.p':'Für einige Funktionen kontaktiert NotchIA externe Dienste <strong>von deinem Mac aus, ohne Umweg über unsere Server</strong>:',
+      'net.l1':'<strong>lrclib.net</strong>, für Songtexte, falls du sie aktivierst: Titel und Interpret des Songs.',
+      'net.l2':'<strong>Open-Meteo</strong>, für das Wetter, falls du den Standortzugriff erlaubst: deine Position, auf etwa einen Kilometer genau.',
+      'net.l3':'<strong>Die Website, die du gerade im Browser ansiehst</strong>, für ihr Vorschaubild oder Logo: Die Adresse der Seite wird bei derselben Website erneut abgerufen, ohne deine Cookies, und nie gespeichert.',
+      'net.l4':'<strong>Die Nachrichtenseiten des Digest</strong>, um ihre RSS-Feeds zu lesen: Der Anfrage werden keine Informationen über dich hinzugefügt.',
+      'net.e':'Wie bei jeder Internetverbindung sehen diese Dienste deine IP-Adresse.',
       'sub.title':'Wer deine Daten sieht (Auftragsverarbeiter)',
       'sub.p1':'Wir nutzen technische Auftragsverarbeiter im Sinne der DSGVO (Art. 28). Jeder ist an seine eigenen Compliance-Verpflichtungen gebunden:',
       'sub.li1':'<strong>Stripe Payments Europe Limited</strong> (Irland) — Zahlungs- und Abo-Verarbeitung. <a href="https://stripe.com/fr/privacy" target="_blank" rel="noopener">Stripe-Datenschutzerklärung</a>.',
