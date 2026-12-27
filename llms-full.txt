@@ -40,7 +40,7 @@ Faits clés, vérifiés dans l'app :
 
 ## Notes de version
 
-- [2.9.32 « Bright Dolphin »](https://notchia.app/blog/bright-dolphin-2-9-32) : services de vidéo contrôlés un par un ; image du programme dans plus de cas quand le site la publie, sinon logo du site ; YouTube reconnu pendant la publicité ; l'encoche ne clignote plus à la reprise.
+- [2.9.32 « Bright Dolphin »](https://notchia.app/blog/bright-dolphin-2-9-32) : services de vidéo passés en revue un par un ; image du programme dans plus de cas quand le site la publie, sinon logo du site ; YouTube reconnu pendant la publicité ; l'encoche ne clignote plus à la reprise.
 - [2.9.31 « Watchful Raccoon »](https://notchia.app/blog/watchful-raccoon-2-9-31) : image du programme quand HBO Max, Netflix, Disney+ ou Prime Video la publient, sinon logo du site ; image gardée pendant la publicité ; avec deux Chrome ouverts, lecture de celui qui joue ; catégories du Digest traduites.
 - [2.9.30 « Vivid Flamingo »](https://notchia.app/blog/vivid-flamingo-2-9-30) : pour une vidéo dans le navigateur, miniature du programme quand sa page en donne une, sinon logo du site, à la place du logo de Chrome.
 - [2.9.29 « Faithful Koala »](https://notchia.app/blog/faithful-koala-2-9-29) : abonnement Pro actif après chaque renouvellement, mots de passe ignorés par l'historique du presse-papiers, accord demandé avant d'ajouter la ligne de statut à Claude Code, téléchargement de vidéos réparé.
